@@ -1,0 +1,527 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useAppData } from '../context/AppDataContext';
+import StatsView from './StatsView';
+import { Play, Volume2, VolumeX, RefreshCw, Plus, Trash2, RotateCcw, AlertTriangle } from 'lucide-react';
+
+export default function PlayView() {
+  const {
+    languages,
+    hiddenLanguages,
+    words,
+    selectedLanguage,
+    setSelectedLanguage,
+    soundOn,
+    setSoundOn,
+    wordSpacing,
+    listSize,
+    hintTime,
+    addNewLanguage,
+    removeLanguage,
+    recoverLanguage,
+    logAction,
+    importWordPairs,
+    refreshData
+  } = useAppData();
+
+  // Quiz state
+  const [currentWord, setCurrentWord] = useState(null); // { wordPair, hintShown }
+  const [userInput, setUserInput] = useState("");
+  const [score, setScore] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [maxProgress, setMaxProgress] = useState(20);
+  const [showHint, setShowHint] = useState(false);
+  const [canProgress, setCanProgress] = useState(true);
+  const [wordPairsToReview, setWordPairsToReview] = useState([]);
+  const [feedbackText, setFeedbackText] = useState(null);
+  const [feedbackColor, setFeedbackColor] = useState("green");
+  const [isCheckingAnswer, setIsCheckingAnswer] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
+
+  // Modal dialog states
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [newLangName, setNewLangName] = useState("");
+  const [showRemoveModal, setShowRemoveModal] = useState(false);
+  const [showRecoverModal, setShowRecoverModal] = useState(false);
+
+  const inputRef = useRef(null);
+  const hintTimerRef = useRef(null);
+
+  const determinants = ["der", "die", "das"];
+
+  // Play Sound helper
+  const playSound = (soundName) => {
+    if (!soundOn) return;
+    const audio = new Audio(`/sounds/${soundName}.mp3`);
+    audio.play().catch(e => console.warn("Audio play blocked by browser:", e));
+  };
+
+  // Load default vocabulary list
+  const loadDefaultLanguage = async (name, url) => {
+    setIsImporting(true);
+    try {
+      const success = await addNewLanguage(name);
+      if (!success) {
+        setIsImporting(false);
+        return;
+      }
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to load default vocab file.");
+      const list = await res.json();
+      await importWordPairs(name, list);
+      alert(`Successfully imported ${list.length} words for ${name}!`);
+      await refreshData();
+    } catch (e) {
+      alert("Error loading default language: " + e.message);
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
+  // Start game / quiz
+  const startGame = () => {
+    if (!selectedLanguage) return;
+    
+    // 1. Refresh words from state
+    const langWords = words[selectedLanguage] || [];
+    if (langWords.length === 0) {
+      alert("This language has no vocab yet. Add vocab in the Words section.");
+      return;
+    }
+
+    // 2. Sort words by memory score ascending
+    const sorted = [...langWords].sort((a, b) => a.memoryScore - b.memoryScore);
+    const selected = sorted.slice(0, listSize).map(w => ({ wordPair: w, hintShown: false }));
+    
+    // 3. Shuffle
+    for (let i = selected.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [selected[i], selected[j]] = [selected[j], selected[i]];
+    }
+
+    setWordPairsToReview(selected);
+    setMaxProgress(selected.length);
+    setProgress(0);
+    setScore(0);
+    setCanProgress(true);
+
+    const first = selected[0];
+    if (first) {
+      setCurrentWord(first);
+      setWordPairsToReview(selected.slice(1));
+    }
+    setUserInput("");
+    setShowHint(false);
+  };
+
+  // Next word
+  const nextWord = (remainingList = wordPairsToReview) => {
+    if (remainingList.length === 0) {
+      setCurrentWord(null);
+    } else {
+      const next = remainingList[0];
+      setCurrentWord(next);
+      setWordPairsToReview(remainingList.slice(1));
+    }
+    setUserInput("");
+  };
+
+  // Check Answer
+  const checkAnswer = () => {
+    if (!currentWord || showHint || isCheckingAnswer) return;
+
+    setIsCheckingAnswer(true);
+    setTimeout(() => setIsCheckingAnswer(false), 500);
+
+    const correctAnswer = currentWord.wordPair.wordB;
+    const isCorrect = userInput.trim() === correctAnswer.trim();
+
+    if (isCorrect) {
+      playSound("applepay");
+      
+      let nextScore = score;
+      if (!currentWord.hintShown) {
+        nextScore += 1;
+        setScore(nextScore);
+        // Log correct first try
+        logAction(selectedLanguage, currentWord.wordPair, true);
+      }
+
+      let nextProgress = progress;
+      if (canProgress) {
+        nextProgress += 1;
+        setProgress(nextProgress);
+      } else {
+        setCanProgress(true);
+      }
+
+      setFeedbackColor("feedback-correct");
+      setFeedbackText("Correct!");
+      setTimeout(() => setFeedbackText(null), 1000);
+      nextWord();
+    } else {
+      playSound("wrong");
+      setFeedbackColor("feedback-incorrect");
+
+      // Diagnostics matching SwiftUI version
+      const userSplit = userInput.trim().split(" ");
+      const correctSplit = correctAnswer.trim().split(" ");
+
+      if (
+        userSplit.length === correctSplit.length &&
+        determinants.includes(userSplit[0]) &&
+        determinants.includes(correctSplit[0]) &&
+        userSplit[0] !== correctSplit[0]
+      ) {
+        setFeedbackText("Incorrect gender!");
+      } else if (
+        userInput.replace(/\s+/g, "") === correctAnswer.replace(/\s+/g, "")
+      ) {
+        setFeedbackText("Mind the spaces!");
+      } else if (userInput.toLowerCase() === correctAnswer.toLowerCase()) {
+        setFeedbackText("Case sensitive!");
+      } else if (
+        userInput.replace(/\s+/g, "").toLowerCase() ===
+        correctAnswer.replace(/\s+/g, "").toLowerCase()
+      ) {
+        setFeedbackText("Careful with spaces and case sensitivity!");
+      } else {
+        setFeedbackText("Try again!");
+      }
+
+      setUserInput("");
+      setTimeout(() => setFeedbackText(null), 1000);
+    }
+  };
+
+  // Show Hint / Answer
+  const triggerShowHint = () => {
+    if (showHint || !currentWord) return;
+
+    setShowHint(true);
+    // Log wrong action
+    logAction(selectedLanguage, currentWord.wordPair, false);
+
+    if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+    
+    hintTimerRef.current = setTimeout(() => {
+      setShowHint(false);
+      
+      const updatedWord = {
+        ...currentWord,
+        hintShown: true
+      };
+
+      setCanProgress(false); // Repeated word won't count as progress
+
+      // Insert word back into review queue at wordSpacing index
+      const newReviewQueue = [...wordPairsToReview];
+      if (wordSpacing >= newReviewQueue.length) {
+        newReviewQueue.push(updatedWord);
+      } else {
+        newReviewQueue.splice(wordSpacing, 0, updatedWord);
+      }
+
+      setWordPairsToReview(newReviewQueue);
+      nextWord(newReviewQueue);
+
+      // Restore focus to input
+      if (inputRef.current) inputRef.current.focus();
+    }, hintTime * 1000);
+  };
+
+  // Auto-focus input when current word changes
+  useEffect(() => {
+    if (currentWord && inputRef.current && !showHint) {
+      inputRef.current.focus();
+    }
+  }, [currentWord, showHint]);
+
+  // Keyboard Shortcuts hook
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const activeEl = document.activeElement;
+      const isInput = activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA';
+
+      if (e.key.toLowerCase() === 'j' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        triggerShowHint();
+      } else if (e.key.toLowerCase() === 's' && !isInput && !currentWord) {
+        setSelectedLanguage(null);
+      } else if (e.key.toLowerCase() === 'n' && !isInput && !currentWord) {
+        startGame();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+    };
+  }, [currentWord, wordPairsToReview, showHint, isCheckingAnswer, wordSpacing, hintTime, selectedLanguage]);
+
+  return (
+    <div className="tab-container play-tab">
+      {/* LANGUAGE SELECTION SCREEN */}
+      {!selectedLanguage ? (
+        <div className="language-selector-view">
+          <div className="selector-main">
+            <h2>Vocab Practice</h2>
+            {languages.length === 0 ? (
+              <p className="subtitle">Start using the app by adding a language</p>
+            ) : (
+              <p className="subtitle">Select a language to start practicing</p>
+            )}
+
+            <div className="languages-grid">
+              {languages.map((lang) => (
+                <button
+                  key={lang}
+                  className="btn btn-language glow-hover"
+                  onClick={() => {
+                    const langWords = words[lang] || [];
+                    if (langWords.length === 0) {
+                      alert("This language has no vocab yet. Add vocab in the Words section.");
+                    } else {
+                      setSelectedLanguage(lang);
+                    }
+                  }}
+                >
+                  <Play size={18} fill="currentColor" />
+                  {lang}
+                </button>
+              ))}
+            </div>
+
+            {languages.length === 0 && (
+              <div className="onboarding-box glass" style={{ marginTop: '10px', padding: '24px', maxWidth: '380px', width: '100%', borderRadius: '12px' }}>
+                <h4 style={{ marginBottom: '12px', fontSize: '1rem', color: 'var(--secondary)' }}>
+                  Pre-load Default Vocabularies
+                </h4>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '16px', lineHeight: '1.4' }}>
+                  Quickly start practicing by seeding the app with default JSON lists.
+                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <button
+                    className="btn btn-primary"
+                    disabled={isImporting}
+                    onClick={() => loadDefaultLanguage("Deutsch", "/data/Deutsch.json")}
+                  >
+                    {isImporting ? "Seeding..." : "Load German (Deutsch)"}
+                  </button>
+                  <button
+                    className="btn btn-primary"
+                    disabled={isImporting}
+                    onClick={() => loadDefaultLanguage("Slovensky", "/data/slovensky_raw.json")}
+                  >
+                    {isImporting ? "Seeding..." : "Load Slovak (Slovensky)"}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="selector-actions" style={{ marginTop: '30px' }}>
+              <button className="btn btn-secondary" onClick={() => setShowAddModal(true)} disabled={isImporting}>
+                <Plus size={16} /> Add Language
+              </button>
+              
+              {languages.length > 0 && (
+                <button className="btn btn-danger-outline" onClick={() => setShowRemoveModal(true)} disabled={isImporting}>
+                  <Trash2 size={16} /> Remove Language
+                </button>
+              )}
+
+              {hiddenLanguages.length > 0 && (
+                <button className="btn btn-secondary" onClick={() => setShowRecoverModal(true)} disabled={isImporting}>
+                  <RotateCcw size={16} /> Recover Language
+                </button>
+              )}
+            </div>
+          </div>
+          
+          <StatsView />
+        </div>
+      ) : (
+        /* ONGOING QUIZ SCREEN */
+        <div className="quiz-view">
+          <div className="quiz-main">
+            {currentWord ? (
+              <div className="quiz-card glass">
+                <div className="language-indicator">{selectedLanguage}</div>
+                <div className="word-a">{currentWord.wordPair.wordA}</div>
+
+                <div className="input-container">
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    className="quiz-input"
+                    placeholder={showHint ? "Please wait..." : "Enter translation"}
+                    value={userInput}
+                    onChange={(e) => setUserInput(e.target.value)}
+                    disabled={showHint}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        checkAnswer();
+                      }
+                    }}
+                  />
+                  {feedbackText && (
+                    <div className={`feedback-overlay ${feedbackColor}`}>
+                      {feedbackText}
+                    </div>
+                  )}
+                </div>
+
+                <div className="hint-container">
+                  {showHint ? (
+                    <div className="word-b-hint glow-text">{currentWord.wordPair.wordB}</div>
+                  ) : (
+                    <div className="word-b-hint empty">&nbsp;</div>
+                  )}
+                </div>
+
+                <div className="progress-container">
+                  <progress value={progress} max={maxProgress} className="quiz-progress" />
+                  <div className="progress-labels">
+                    <span>Progress: {progress} / {maxProgress}</span>
+                    <span>Score: {score}</span>
+                  </div>
+                </div>
+
+                <div className="quiz-actions">
+                  <button
+                    className="btn btn-hint"
+                    onClick={triggerShowHint}
+                    disabled={showHint}
+                  >
+                    Show Answer (⌘+J)
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* QUIZ END / RESULTS SCREEN */
+              <div className="quiz-results-card glass">
+                <h2>Quiz Completed!</h2>
+                <div className="score-badge">
+                  <div className="score-num">{score}</div>
+                  <div className="score-total">out of {maxProgress}</div>
+                </div>
+
+                <div className="results-actions">
+                  <button className="btn btn-primary btn-large" onClick={startGame}>
+                    <Play size={18} fill="currentColor" /> Start New Quiz
+                  </button>
+                  <button className="btn btn-secondary btn-large" onClick={() => {
+                    setSelectedLanguage(null);
+                    setProgress(0);
+                  }}>
+                    Switch Language (S)
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+          {!currentWord && <StatsView />}
+        </div>
+      )}
+
+      {/* MODALS */}
+      {/* 1. ADD LANGUAGE MODAL */}
+      {showAddModal && (
+        <div className="modal-backdrop">
+          <div className="modal-content glass">
+            <h3>Add New Language</h3>
+            <p>Enter the name of the language (letters, numbers, underscores only):</p>
+            <input
+              type="text"
+              className="modal-input"
+              value={newLangName}
+              onChange={(e) => setNewLangName(e.target.value)}
+              placeholder="e.g. Deutsch"
+              autoFocus
+            />
+            <div className="modal-actions">
+              <button
+                className="btn btn-primary"
+                onClick={async () => {
+                  const success = await addNewLanguage(newLangName);
+                  if (success) {
+                    setShowAddModal(false);
+                    setNewLangName("");
+                  }
+                }}
+              >
+                Create
+              </button>
+              <button className="btn btn-secondary" onClick={() => {
+                setShowAddModal(false);
+                setNewLangName("");
+              }}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 2. REMOVE LANGUAGE MODAL */}
+      {showRemoveModal && (
+        <div className="modal-backdrop">
+          <div className="modal-content glass">
+            <h3>Remove Language</h3>
+            <p>Select a language to remove. This will hide it from the active list but preserve its data in the database:</p>
+            <div className="modal-list">
+              {languages.map(lang => (
+                <button
+                  key={lang}
+                  className="btn btn-danger-outline modal-list-item"
+                  onClick={async () => {
+                    if (confirm(`Are you sure you want to remove ${lang}?`)) {
+                      await removeLanguage(lang);
+                      setShowRemoveModal(false);
+                    }
+                  }}
+                >
+                  Remove {lang}
+                </button>
+              ))}
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-secondary" onClick={() => setShowRemoveModal(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 3. RECOVER LANGUAGE MODAL */}
+      {showRecoverModal && (
+        <div className="modal-backdrop">
+          <div className="modal-content glass">
+            <h3>Recover Language</h3>
+            <p>Select a previously hidden language to restore:</p>
+            <div className="modal-list">
+              {hiddenLanguages.map(lang => (
+                <button
+                  key={lang}
+                  className="btn btn-secondary modal-list-item"
+                  onClick={async () => {
+                    await recoverLanguage(lang);
+                    setShowRecoverModal(false);
+                  }}
+                >
+                  Recover {lang}
+                </button>
+              ))}
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-secondary" onClick={() => setShowRecoverModal(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

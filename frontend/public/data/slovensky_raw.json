@@ -1,0 +1,6030 @@
+[
+    {
+        "wordA": "maison",
+        "wordB": "dom"
+    },
+    {
+        "wordA": "appartement",
+        "wordB": "byt"
+    },
+    {
+        "wordA": "université",
+        "wordB": "univerzita"
+    },
+    {
+        "wordA": "école",
+        "wordB": "škola"
+    },
+    {
+        "wordA": "mairie",
+        "wordB": "obecný úrad"
+    },
+    {
+        "wordA": "poste",
+        "wordB": "pošta"
+    },
+    {
+        "wordA": "ville",
+        "wordB": "mesto"
+    },
+    {
+        "wordA": "village",
+        "wordB": "dedina"
+    },
+    {
+        "wordA": "rue",
+        "wordB": "ulica"
+    },
+    {
+        "wordA": "bâtiment",
+        "wordB": "budova"
+    },
+    {
+        "wordA": "voiture",
+        "wordB": "auto"
+    },
+    {
+        "wordA": "train",
+        "wordB": "vlak"
+    },
+    {
+        "wordA": "vélo",
+        "wordB": "bicykel"
+    },
+    {
+        "wordA": "avion",
+        "wordB": "lietadlo"
+    },
+    {
+        "wordA": "bus",
+        "wordB": "autobus"
+    },
+    {
+        "wordA": "tram",
+        "wordB": "električka"
+    },
+    {
+        "wordA": "camion",
+        "wordB": "nákladné auto"
+    },
+    {
+        "wordA": "aéroport",
+        "wordB": "letisko"
+    },
+    {
+        "wordA": "station",
+        "wordB": "stanica"
+    },
+    {
+        "wordA": "route",
+        "wordB": "cesta"
+    },
+    {
+        "wordA": "tasse",
+        "wordB": "šálka"
+    },
+    {
+        "wordA": "rideau",
+        "wordB": "záves"
+    },
+    {
+        "wordA": "étagère",
+        "wordB": "polička"
+    },
+    {
+        "wordA": "toilettes",
+        "wordB": "záchod"
+    },
+    {
+        "wordA": "matelas",
+        "wordB": "matrac"
+    },
+    {
+        "wordA": "oreiller",
+        "wordB": "vankúš"
+    },
+    {
+        "wordA": "placard",
+        "wordB": "skriňa"
+    },
+    {
+        "wordA": "frigo",
+        "wordB": "chladnička"
+    },
+    {
+        "wordA": "four",
+        "wordB": "rúra"
+    },
+    {
+        "wordA": "micro-ondes",
+        "wordB": "mikrovlnka"
+    },
+    {
+        "wordA": "grille-pain",
+        "wordB": "hriankovač"
+    },
+    {
+        "wordA": "boîte",
+        "wordB": "škatula"
+    },
+    {
+        "wordA": "couverts",
+        "wordB": "príbory"
+    },
+    {
+        "wordA": "couteau",
+        "wordB": "nôž"
+    },
+    {
+        "wordA": "fourchette",
+        "wordB": "vidlička"
+    },
+    {
+        "wordA": "cuillère",
+        "wordB": "lyžička"
+    },
+    {
+        "wordA": "planche",
+        "wordB": "doska"
+    },
+    {
+        "wordA": "assiette",
+        "wordB": "tanier"
+    },
+    {
+        "wordA": "bol",
+        "wordB": "misa"
+    },
+    {
+        "wordA": "verre",
+        "wordB": "pohár"
+    },
+    {
+        "wordA": "carafe",
+        "wordB": "džbán"
+    },
+    {
+        "wordA": "eau",
+        "wordB": "voda"
+    },
+    {
+        "wordA": "robinet",
+        "wordB": "kohútik"
+    },
+    {
+        "wordA": "évier",
+        "wordB": "drez"
+    },
+    {
+        "wordA": "radiateur",
+        "wordB": "radiátor"
+    },
+    {
+        "wordA": "douche",
+        "wordB": "sprcha"
+    },
+    {
+        "wordA": "miroir",
+        "wordB": "zrkadlo"
+    },
+    {
+        "wordA": "canapé",
+        "wordB": "gauč"
+    },
+    {
+        "wordA": "chaise",
+        "wordB": "stolička"
+    },
+    {
+        "wordA": "fauteuil",
+        "wordB": "kreslo"
+    },
+    {
+        "wordA": "lit",
+        "wordB": "posteľ"
+    },
+    {
+        "wordA": "table",
+        "wordB": "stôl"
+    },
+    {
+        "wordA": "bureau",
+        "wordB": "písací stôl"
+    },
+    {
+        "wordA": "lampe",
+        "wordB": "lampa"
+    },
+    {
+        "wordA": "tabouret",
+        "wordB": "taburetka"
+    },
+    {
+        "wordA": "poubelle",
+        "wordB": "smetný kôš"
+    },
+    {
+        "wordA": "sac",
+        "wordB": "vrece"
+    },
+    {
+        "wordA": "étui",
+        "wordB": "púzdro"
+    },
+    {
+        "wordA": "batterie (de téléphone)",
+        "wordB": "batéria"
+    },
+    {
+        "wordA": "page",
+        "wordB": "strana"
+    },
+    {
+        "wordA": "travail",
+        "wordB": "práca"
+    },
+    {
+        "wordA": "climat",
+        "wordB": "klíma"
+    },
+    {
+        "wordA": "cuisine",
+        "wordB": "kuchyňa"
+    },
+    {
+        "wordA": "pièce (salle)",
+        "wordB": "izba"
+    },
+    {
+        "wordA": "chambre",
+        "wordB": "spálňa"
+    },
+    {
+        "wordA": "salle d'attente",
+        "wordB": "čakáreň"
+    },
+    {
+        "wordA": "salle de bain",
+        "wordB": "kúpeľňa"
+    },
+    {
+        "wordA": "salle à manger",
+        "wordB": "jedáleň"
+    },
+    {
+        "wordA": "salon",
+        "wordB": "obývačka"
+    },
+    {
+        "wordA": "porte",
+        "wordB": "dvere"
+    },
+    {
+        "wordA": "fenêtre",
+        "wordB": "okno"
+    },
+    {
+        "wordA": "poignée",
+        "wordB": "kľučka"
+    },
+    {
+        "wordA": "mur",
+        "wordB": "stena"
+    },
+    {
+        "wordA": "sol",
+        "wordB": "zem"
+    },
+    {
+        "wordA": "plafond",
+        "wordB": "strop"
+    },
+    {
+        "wordA": "toît",
+        "wordB": "strecha"
+    },
+    {
+        "wordA": "étage",
+        "wordB": "poschodie"
+    },
+    {
+        "wordA": "bouton",
+        "wordB": "gombík"
+    },
+    {
+        "wordA": "goutte",
+        "wordB": "kvapka"
+    },
+    {
+        "wordA": "seau",
+        "wordB": "vedro"
+    },
+    {
+        "wordA": "chaussure",
+        "wordB": "topánka"
+    },
+    {
+        "wordA": "chaussette",
+        "wordB": "ponožka"
+    },
+    {
+        "wordA": "pantalon",
+        "wordB": "nohavice"
+    },
+    {
+        "wordA": "t-shirt",
+        "wordB": "tričko"
+    },
+    {
+        "wordA": "pull",
+        "wordB": "sveter"
+    },
+    {
+        "wordA": "manteau",
+        "wordB": "kabát"
+    },
+    {
+        "wordA": "chapeau",
+        "wordB": "klobúk"
+    },
+    {
+        "wordA": "casquette",
+        "wordB": "čiapka"
+    },
+    {
+        "wordA": "gant",
+        "wordB": "rukavice"
+    },
+    {
+        "wordA": "téléphone",
+        "wordB": "telefón"
+    },
+    {
+        "wordA": "chargeur",
+        "wordB": "nabíjačka"
+    },
+    {
+        "wordA": "écouteur",
+        "wordB": "slúchadlá"
+    },
+    {
+        "wordA": "écran (d'affichage)",
+        "wordB": "obrazovka"
+    },
+    {
+        "wordA": "microphone",
+        "wordB": "mikrofón"
+    },
+    {
+        "wordA": "caméra",
+        "wordB": "kamera"
+    },
+    {
+        "wordA": "site web",
+        "wordB": "webová stránka"
+    },
+    {
+        "wordA": "souris (d'ordi)",
+        "wordB": "myš"
+    },
+    {
+        "wordA": "clavier (d'ordi)",
+        "wordB": "klávesnica"
+    },
+    {
+        "wordA": "touche (d'ordi)",
+        "wordB": "kláves"
+    },
+    {
+        "wordA": "navigateur (internet)",
+        "wordB": "prehliadač"
+    },
+    {
+        "wordA": "être",
+        "wordB": "byť"
+    },
+    {
+        "wordA": "avoir",
+        "wordB": "mať"
+    },
+    {
+        "wordA": "aller",
+        "wordB": "ísť"
+    },
+    {
+        "wordA": "faire",
+        "wordB": "robiť"
+    },
+    {
+        "wordA": "dire",
+        "wordB": "povedať"
+    },
+    {
+        "wordA": "parler",
+        "wordB": "hovoriť"
+    },
+    {
+        "wordA": "comprendre",
+        "wordB": "rozumieť"
+    },
+    {
+        "wordA": "écouter",
+        "wordB": "počúvať"
+    },
+    {
+        "wordA": "entendre",
+        "wordB": "počuť"
+    },
+    {
+        "wordA": "savoir",
+        "wordB": "vedieť"
+    },
+    {
+        "wordA": "voir",
+        "wordB": "vidieť"
+    },
+    {
+        "wordA": "regarder",
+        "wordB": "pozrieť"
+    },
+    {
+        "wordA": "mettre",
+        "wordB": "dať"
+    },
+    {
+        "wordA": "prendre",
+        "wordB": "brať"
+    },
+    {
+        "wordA": "donner",
+        "wordB": "dať"
+    },
+    {
+        "wordA": "acheter",
+        "wordB": "kupiť"
+    },
+    {
+        "wordA": "vendre",
+        "wordB": "predať"
+    },
+    {
+        "wordA": "payer",
+        "wordB": "platiť"
+    },
+    {
+        "wordA": "gagner",
+        "wordB": "vyhrať"
+    },
+    {
+        "wordA": "perdre",
+        "wordB": "prehrať"
+    },
+    {
+        "wordA": "il est",
+        "wordB": "je"
+    },
+    {
+        "wordA": "il a",
+        "wordB": "má"
+    },
+    {
+        "wordA": "il va",
+        "wordB": "ide"
+    },
+    {
+        "wordA": "il fait",
+        "wordB": "robí"
+    },
+    {
+        "wordA": "il dit",
+        "wordB": "povie"
+    },
+    {
+        "wordA": "il parle",
+        "wordB": "hovorí"
+    },
+    {
+        "wordA": "il comprend",
+        "wordB": "rozumie"
+    },
+    {
+        "wordA": "il écoute",
+        "wordB": "počúva"
+    },
+    {
+        "wordA": "il entend",
+        "wordB": "počuje"
+    },
+    {
+        "wordA": "il sait",
+        "wordB": "vie"
+    },
+    {
+        "wordA": "il voit",
+        "wordB": "vidí"
+    },
+    {
+        "wordA": "il regarde",
+        "wordB": "pozerá"
+    },
+    {
+        "wordA": "il met",
+        "wordB": "dá"
+    },
+    {
+        "wordA": "il prend",
+        "wordB": "berie"
+    },
+    {
+        "wordA": "il donne",
+        "wordB": "dáva"
+    },
+    {
+        "wordA": "il achète",
+        "wordB": "kúpi"
+    },
+    {
+        "wordA": "il vend",
+        "wordB": "predá"
+    },
+    {
+        "wordA": "il paie",
+        "wordB": "platí"
+    },
+    {
+        "wordA": "il gagne",
+        "wordB": "vyhrá"
+    },
+    {
+        "wordA": "il perd",
+        "wordB": "prehrá"
+    },
+    {
+        "wordA": "négocier",
+        "wordB": "vyjednávať"
+    },
+    {
+        "wordA": "marcher",
+        "wordB": "chodiť"
+    },
+    {
+        "wordA": "courir",
+        "wordB": "bežať"
+    },
+    {
+        "wordA": "nager",
+        "wordB": "plávať"
+    },
+    {
+        "wordA": "sauter",
+        "wordB": "skočiť"
+    },
+    {
+        "wordA": "grimper",
+        "wordB": "liezť"
+    },
+    {
+        "wordA": "pouvoir (autorisation)",
+        "wordB": "smieť"
+    },
+    {
+        "wordA": "pouvoir (capacité)",
+        "wordB": "môcť"
+    },
+    {
+        "wordA": "vouloir",
+        "wordB": "chcieť"
+    },
+    {
+        "wordA": "devoir",
+        "wordB": "musieť"
+    },
+    {
+        "wordA": "commencer",
+        "wordB": "začať"
+    },
+    {
+        "wordA": "finir",
+        "wordB": "končiť"
+    },
+    {
+        "wordA": "porter",
+        "wordB": "niesť"
+    },
+    {
+        "wordA": "apprendre (à faire)",
+        "wordB": "učiť sa"
+    },
+    {
+        "wordA": "enseigner",
+        "wordB": "učiť"
+    },
+    {
+        "wordA": "étudier",
+        "wordB": "študovať"
+    },
+    {
+        "wordA": "venir, arriver",
+        "wordB": "prísť"
+    },
+    {
+        "wordA": "partir",
+        "wordB": "odísť"
+    },
+    {
+        "wordA": "sortir",
+        "wordB": "vyjsť"
+    },
+    {
+        "wordA": "travailler",
+        "wordB": "pracovať"
+    },
+    {
+        "wordA": "il négocie",
+        "wordB": "vyjednáva"
+    },
+    {
+        "wordA": "il marche",
+        "wordB": "chodí"
+    },
+    {
+        "wordA": "il court",
+        "wordB": "beží"
+    },
+    {
+        "wordA": "il nage",
+        "wordB": "pláva"
+    },
+    {
+        "wordA": "il saute",
+        "wordB": "skočí"
+    },
+    {
+        "wordA": "il grimpe",
+        "wordB": "lezie"
+    },
+    {
+        "wordA": "il peut (autorisation)",
+        "wordB": "smie"
+    },
+    {
+        "wordA": "il peut (capacité)",
+        "wordB": "môže"
+    },
+    {
+        "wordA": "il veut",
+        "wordB": "chce"
+    },
+    {
+        "wordA": "il doit",
+        "wordB": "musí"
+    },
+    {
+        "wordA": "il commence",
+        "wordB": "začne"
+    },
+    {
+        "wordA": "il finit",
+        "wordB": "končí"
+    },
+    {
+        "wordA": "il porte",
+        "wordB": "nesie"
+    },
+    {
+        "wordA": "il apprend (à faire)",
+        "wordB": "učí sa"
+    },
+    {
+        "wordA": "il enseigne",
+        "wordB": "učí"
+    },
+    {
+        "wordA": "il étudie",
+        "wordB": "študuje"
+    },
+    {
+        "wordA": "il arrive",
+        "wordB": "príde"
+    },
+    {
+        "wordA": "il part",
+        "wordB": "odíde"
+    },
+    {
+        "wordA": "il sort",
+        "wordB": "vyjde"
+    },
+    {
+        "wordA": "il travaille",
+        "wordB": "pracuje"
+    },
+    {
+        "wordA": "trouver",
+        "wordB": "nájsť"
+    },
+    {
+        "wordA": "vivre",
+        "wordB": "žiť"
+    },
+    {
+        "wordA": "mourir",
+        "wordB": "umrieť"
+    },
+    {
+        "wordA": "conduire",
+        "wordB": "riadiť"
+    },
+    {
+        "wordA": "nécessiter",
+        "wordB": "potrebovať"
+    },
+    {
+        "wordA": "nettoyer",
+        "wordB": "čistiť"
+    },
+    {
+        "wordA": "laver",
+        "wordB": "umývať"
+    },
+    {
+        "wordA": "cuisiner",
+        "wordB": "variť"
+    },
+    {
+        "wordA": "manger",
+        "wordB": "jesť"
+    },
+    {
+        "wordA": "boire",
+        "wordB": "piť"
+    },
+    {
+        "wordA": "habiter",
+        "wordB": "bývať"
+    },
+    {
+        "wordA": "s'appeler",
+        "wordB": "volať sa"
+    },
+    {
+        "wordA": "aller, se porter",
+        "wordB": "mať sa"
+    },
+    {
+        "wordA": "cuire",
+        "wordB": "piecť"
+    },
+    {
+        "wordA": "dormir",
+        "wordB": "spáť"
+    },
+    {
+        "wordA": "connaître",
+        "wordB": "poznať"
+    },
+    {
+        "wordA": "sentir",
+        "wordB": "cítiť"
+    },
+    {
+        "wordA": "tomber",
+        "wordB": "padnúť"
+    },
+    {
+        "wordA": "aimer (bien)",
+        "wordB": "mať rád"
+    },
+    {
+        "wordA": "détester",
+        "wordB": "nenávidieť"
+    },
+    {
+        "wordA": "il trouve",
+        "wordB": "nájde"
+    },
+    {
+        "wordA": "il vit",
+        "wordB": "žije"
+    },
+    {
+        "wordA": "il meurt",
+        "wordB": "umrie"
+    },
+    {
+        "wordA": "il conduit",
+        "wordB": "riadi"
+    },
+    {
+        "wordA": "il nécessite",
+        "wordB": "potrebuje"
+    },
+    {
+        "wordA": "il nettoie",
+        "wordB": "čistí"
+    },
+    {
+        "wordA": "il lave",
+        "wordB": "umýva"
+    },
+    {
+        "wordA": "il cuisine",
+        "wordB": "varí"
+    },
+    {
+        "wordA": "il mange",
+        "wordB": "je"
+    },
+    {
+        "wordA": "il boit",
+        "wordB": "pije"
+    },
+    {
+        "wordA": "il habite",
+        "wordB": "býva"
+    },
+    {
+        "wordA": "il s'appelle",
+        "wordB": "volá sa"
+    },
+    {
+        "wordA": "il va, se porte",
+        "wordB": "má sa"
+    },
+    {
+        "wordA": "il cuit",
+        "wordB": "pečie"
+    },
+    {
+        "wordA": "il dort",
+        "wordB": "spí"
+    },
+    {
+        "wordA": "il connaît",
+        "wordB": "pozná"
+    },
+    {
+        "wordA": "il sent",
+        "wordB": "cíti"
+    },
+    {
+        "wordA": "il tombe",
+        "wordB": "padne"
+    },
+    {
+        "wordA": "il aime",
+        "wordB": "má rád"
+    },
+    {
+        "wordA": "il déteste",
+        "wordB": "nenávidí"
+    },
+    {
+        "wordA": "prévoir",
+        "wordB": "predvidať"
+    },
+    {
+        "wordA": "attendre",
+        "wordB": "čakať"
+    },
+    {
+        "wordA": "demander",
+        "wordB": "pýtať sa"
+    },
+    {
+        "wordA": "pleuvoir",
+        "wordB": "pršať"
+    },
+    {
+        "wordA": "neiger",
+        "wordB": "snežiť"
+    },
+    {
+        "wordA": "couler",
+        "wordB": "tiecť"
+    },
+    {
+        "wordA": "essuyer",
+        "wordB": "utrieť"
+    },
+    {
+        "wordA": "lancer, jeter",
+        "wordB": "hodiť"
+    },
+    {
+        "wordA": "cliquer",
+        "wordB": "kliknuť"
+    },
+    {
+        "wordA": "ouvrir",
+        "wordB": "otvoriť"
+    },
+    {
+        "wordA": "fermer",
+        "wordB": "zavrieť"
+    },
+    {
+        "wordA": "verrouiller",
+        "wordB": "zamknúť"
+    },
+    {
+        "wordA": "appuyer",
+        "wordB": "tlačiť"
+    },
+    {
+        "wordA": "rêver",
+        "wordB": "snívať"
+    },
+    {
+        "wordA": "frapper",
+        "wordB": "udrieť"
+    },
+    {
+        "wordA": "voler (en l'air)",
+        "wordB": "lietať"
+    },
+    {
+        "wordA": "casser",
+        "wordB": "rozbiť"
+    },
+    {
+        "wordA": "réparer",
+        "wordB": "opraviť"
+    },
+    {
+        "wordA": "poser",
+        "wordB": "položiť"
+    },
+    {
+        "wordA": "chercher",
+        "wordB": "hľadať"
+    },
+    {
+        "wordA": "il prévoit",
+        "wordB": "predvída"
+    },
+    {
+        "wordA": "il attend",
+        "wordB": "čaká"
+    },
+    {
+        "wordA": "il demande",
+        "wordB": "pýta sa"
+    },
+    {
+        "wordA": "il pleut",
+        "wordB": "prší"
+    },
+    {
+        "wordA": "il neige",
+        "wordB": "sneží"
+    },
+    {
+        "wordA": "il coule",
+        "wordB": "tečie"
+    },
+    {
+        "wordA": "il essuie",
+        "wordB": "utrie"
+    },
+    {
+        "wordA": "il lance, jette",
+        "wordB": "hodí"
+    },
+    {
+        "wordA": "il clique",
+        "wordB": "klikne"
+    },
+    {
+        "wordA": "il ouvre",
+        "wordB": "otvorí"
+    },
+    {
+        "wordA": "il ferme",
+        "wordB": "zavrie"
+    },
+    {
+        "wordA": "il verrouille",
+        "wordB": "zamkne"
+    },
+    {
+        "wordA": "il appuie",
+        "wordB": "tlačí"
+    },
+    {
+        "wordA": "il rêve",
+        "wordB": "sníva"
+    },
+    {
+        "wordA": "il frappe",
+        "wordB": "udrie"
+    },
+    {
+        "wordA": "il vole (en l'air)",
+        "wordB": "lieta"
+    },
+    {
+        "wordA": "il casse",
+        "wordB": "rozbije"
+    },
+    {
+        "wordA": "il répare",
+        "wordB": "opraví"
+    },
+    {
+        "wordA": "il pose",
+        "wordB": "položí"
+    },
+    {
+        "wordA": "il cherche",
+        "wordB": "hľadá"
+    },
+    {
+        "wordA": "sourire",
+        "wordB": "usmiať sa"
+    },
+    {
+        "wordA": "rire",
+        "wordB": "smiať sa"
+    },
+    {
+        "wordA": "pleurer",
+        "wordB": "plakať"
+    },
+    {
+        "wordA": "proposer",
+        "wordB": "navrhnuť"
+    },
+    {
+        "wordA": "recevoir",
+        "wordB": "dostať"
+    },
+    {
+        "wordA": "construire",
+        "wordB": "postaviť"
+    },
+    {
+        "wordA": "se reposer",
+        "wordB": "oddýchnuť"
+    },
+    {
+        "wordA": "enlever",
+        "wordB": "odobrať"
+    },
+    {
+        "wordA": "vider",
+        "wordB": "vyprázdniť"
+    },
+    {
+        "wordA": "remplir",
+        "wordB": "naplniť"
+    },
+    {
+        "wordA": "vérifier",
+        "wordB": "overiť"
+    },
+    {
+        "wordA": "lire",
+        "wordB": "čítať"
+    },
+    {
+        "wordA": "écrire",
+        "wordB": "písať"
+    },
+    {
+        "wordA": "réserver",
+        "wordB": "rezervovať"
+    },
+    {
+        "wordA": "jouer",
+        "wordB": "hrať"
+    },
+    {
+        "wordA": "s'entraîner",
+        "wordB": "cvičiť"
+    },
+    {
+        "wordA": "chanter",
+        "wordB": "spievať"
+    },
+    {
+        "wordA": "danser",
+        "wordB": "tancovať"
+    },
+    {
+        "wordA": "s'inscrire",
+        "wordB": "prihlásiť"
+    },
+    {
+        "wordA": "participer",
+        "wordB": "zúčastniť sa"
+    },
+    {
+        "wordA": "il sourit",
+        "wordB": "usmeje sa"
+    },
+    {
+        "wordA": "il rit",
+        "wordB": "smeje sa"
+    },
+    {
+        "wordA": "il pleure",
+        "wordB": "plače"
+    },
+    {
+        "wordA": "il propose",
+        "wordB": "navrhne"
+    },
+    {
+        "wordA": "il reçoit",
+        "wordB": "dostane"
+    },
+    {
+        "wordA": "il construit",
+        "wordB": "postaví"
+    },
+    {
+        "wordA": "il se repose",
+        "wordB": "oddýchne"
+    },
+    {
+        "wordA": "il enlève",
+        "wordB": "zoberie"
+    },
+    {
+        "wordA": "il vide",
+        "wordB": "vyprázdni"
+    },
+    {
+        "wordA": "il remplit",
+        "wordB": "naplní"
+    },
+    {
+        "wordA": "il vérifie",
+        "wordB": "overí"
+    },
+    {
+        "wordA": "il lit",
+        "wordB": "číta"
+    },
+    {
+        "wordA": "il écrit",
+        "wordB": "píše"
+    },
+    {
+        "wordA": "il réserve",
+        "wordB": "rezervuje"
+    },
+    {
+        "wordA": "il joue",
+        "wordB": "hrá"
+    },
+    {
+        "wordA": "il s'entraîne",
+        "wordB": "cvičí"
+    },
+    {
+        "wordA": "il chante",
+        "wordB": "spieva"
+    },
+    {
+        "wordA": "il danse",
+        "wordB": "tancuje"
+    },
+    {
+        "wordA": "il s'inscrit",
+        "wordB": "prihlási"
+    },
+    {
+        "wordA": "il participe",
+        "wordB": "zúčastní sa"
+    },
+    {
+        "wordA": "mais",
+        "wordB": "ale"
+    },
+    {
+        "wordA": "où (statique)",
+        "wordB": "kde"
+    },
+    {
+        "wordA": "tellement",
+        "wordB": "tak"
+    },
+    {
+        "wordA": "et",
+        "wordB": "a"
+    },
+    {
+        "wordA": "ou",
+        "wordB": "alebo"
+    },
+    {
+        "wordA": "si",
+        "wordB": "ak"
+    },
+    {
+        "wordA": "comme, comment",
+        "wordB": "ako"
+    },
+    {
+        "wordA": "ainsi, de cette manière",
+        "wordB": "tak"
+    },
+    {
+        "wordA": "devant, avant",
+        "wordB": "pred"
+    },
+    {
+        "wordA": "après (préposition)",
+        "wordB": "po"
+    },
+    {
+        "wordA": "tôt",
+        "wordB": "skoro"
+    },
+    {
+        "wordA": "tard",
+        "wordB": "neskoro"
+    },
+    {
+        "wordA": "jusque",
+        "wordB": "až"
+    },
+    {
+        "wordA": "pour",
+        "wordB": "pre"
+    },
+    {
+        "wordA": "pourquoi",
+        "wordB": "prečo"
+    },
+    {
+        "wordA": "qui",
+        "wordB": "kto"
+    },
+    {
+        "wordA": "quoi",
+        "wordB": "čo"
+    },
+    {
+        "wordA": "quand",
+        "wordB": "keď"
+    },
+    {
+        "wordA": "de (endroit)",
+        "wordB": "zo"
+    },
+    {
+        "wordA": "sans",
+        "wordB": "bez"
+    },
+    {
+        "wordA": "avec",
+        "wordB": "s"
+    },
+    {
+        "wordA": "sur",
+        "wordB": "na"
+    },
+    {
+        "wordA": "sous",
+        "wordB": "pod"
+    },
+    {
+        "wordA": "dans",
+        "wordB": "v"
+    },
+    {
+        "wordA": "en",
+        "wordB": "za"
+    },
+    {
+        "wordA": "entre, parmi",
+        "wordB": "medzi"
+    },
+    {
+        "wordA": "suivant (nom)",
+        "wordB": "ďalší"
+    },
+    {
+        "wordA": "derrière",
+        "wordB": "za"
+    },
+    {
+        "wordA": "ici",
+        "wordB": "tu"
+    },
+    {
+        "wordA": "là",
+        "wordB": "tam"
+    },
+    {
+        "wordA": "dès, à partir de",
+        "wordB": "od"
+    },
+    {
+        "wordA": "beaucoup",
+        "wordB": "veľa"
+    },
+    {
+        "wordA": "peu",
+        "wordB": "málo"
+    },
+    {
+        "wordA": "à",
+        "wordB": "do"
+    },
+    {
+        "wordA": "vers",
+        "wordB": "ku"
+    },
+    {
+        "wordA": "autant",
+        "wordB": "toľko"
+    },
+    {
+        "wordA": "même (pareil)",
+        "wordB": "rovnaký"
+    },
+    {
+        "wordA": "malgré",
+        "wordB": "napriek"
+    },
+    {
+        "wordA": "autour",
+        "wordB": "okolo"
+    },
+    {
+        "wordA": "donc",
+        "wordB": "teda"
+    },
+    {
+        "wordA": "ni",
+        "wordB": "ani"
+    },
+    {
+        "wordA": "sauf",
+        "wordB": "okrem"
+    },
+    {
+        "wordA": "sinon",
+        "wordB": "inak"
+    },
+    {
+        "wordA": "soit ... soit",
+        "wordB": "buď ... alebo"
+    },
+    {
+        "wordA": "pendant",
+        "wordB": "kým"
+    },
+    {
+        "wordA": "parce que, à cause de",
+        "wordB": "lebo"
+    },
+    {
+        "wordA": "à côté",
+        "wordB": "vedľa"
+    },
+    {
+        "wordA": "un peu",
+        "wordB": "trochu"
+    },
+    {
+        "wordA": "à cause de",
+        "wordB": "kvôli"
+    },
+    {
+        "wordA": "tout le",
+        "wordB": "celý"
+    },
+    {
+        "wordA": "en partie",
+        "wordB": "čiastočne"
+    },
+    {
+        "wordA": "l'un sur l'autre",
+        "wordB": "na seba"
+    },
+    {
+        "wordA": "certains",
+        "wordB": "niektoré"
+    },
+    {
+        "wordA": "moins",
+        "wordB": "menej"
+    },
+    {
+        "wordA": "la plupart de",
+        "wordB": "väščina"
+    },
+    {
+        "wordA": "certes",
+        "wordB": "veru"
+    },
+    {
+        "wordA": "de plus",
+        "wordB": "okrem toho"
+    },
+    {
+        "wordA": "par contre",
+        "wordB": "naopak"
+    },
+    {
+        "wordA": "chaque",
+        "wordB": "každý"
+    },
+    {
+        "wordA": "quelque chose",
+        "wordB": "niečo"
+    },
+    {
+        "wordA": "quelqu'un",
+        "wordB": "niekto"
+    },
+    {
+        "wordA": "plus (quantité)",
+        "wordB": "viac"
+    },
+    {
+        "wordA": "au lieu de",
+        "wordB": "namiesto"
+    },
+    {
+        "wordA": "au dessus",
+        "wordB": "nad"
+    },
+    {
+        "wordA": "les autres",
+        "wordB": "ostatný"
+    },
+    {
+        "wordA": "toujours",
+        "wordB": "vždy"
+    },
+    {
+        "wordA": "jamais",
+        "wordB": "nikdy"
+    },
+    {
+        "wordA": "souvent",
+        "wordB": "často"
+    },
+    {
+        "wordA": "pardon?",
+        "wordB": "čo prosím?"
+    },
+    {
+        "wordA": "il y a",
+        "wordB": "je"
+    },
+    {
+        "wordA": "encore",
+        "wordB": "ešte"
+    },
+    {
+        "wordA": "toujours, encore",
+        "wordB": "stále"
+    },
+    {
+        "wordA": "déjà",
+        "wordB": "už"
+    },
+    {
+        "wordA": "au cas où",
+        "wordB": "v prípade"
+    },
+    {
+        "wordA": "enfin",
+        "wordB": "konečne"
+    },
+    {
+        "wordA": "où (dynamique)",
+        "wordB": "kam"
+    },
+    {
+        "wordA": "d'où",
+        "wordB": "odkiaľ"
+    },
+    {
+        "wordA": "alors, ensuite",
+        "wordB": "takže"
+    },
+    {
+        "wordA": "si (doute)",
+        "wordB": "keby"
+    },
+    {
+        "wordA": "quand même",
+        "wordB": "predsa len"
+    },
+    {
+        "wordA": "d'abord",
+        "wordB": "najprv"
+    },
+    {
+        "wordA": "pourtant",
+        "wordB": "predsa"
+    },
+    {
+        "wordA": "puisque (parce que)",
+        "wordB": "pretože"
+    },
+    {
+        "wordA": "pour que",
+        "wordB": "aby"
+    },
+    {
+        "wordA": "même si, bien que",
+        "wordB": "hoci"
+    },
+    {
+        "wordA": "depuis (moment)",
+        "wordB": "od"
+    },
+    {
+        "wordA": "tant que",
+        "wordB": "kým"
+    },
+    {
+        "wordA": "c'est pourquoi",
+        "wordB": "preto"
+    },
+    {
+        "wordA": "en même temps, pourtant",
+        "wordB": "súčasne"
+    },
+    {
+        "wordA": "cependant, toutefois",
+        "wordB": "jednako"
+    },
+    {
+        "wordA": "zéro",
+        "wordB": "nula"
+    },
+    {
+        "wordA": "un",
+        "wordB": "jeden"
+    },
+    {
+        "wordA": "deux",
+        "wordB": "dva"
+    },
+    {
+        "wordA": "trois",
+        "wordB": "tri"
+    },
+    {
+        "wordA": "quatre",
+        "wordB": "štyri"
+    },
+    {
+        "wordA": "cinq",
+        "wordB": "päť"
+    },
+    {
+        "wordA": "six",
+        "wordB": "šesť"
+    },
+    {
+        "wordA": "sept",
+        "wordB": "sedem"
+    },
+    {
+        "wordA": "huit",
+        "wordB": "osem"
+    },
+    {
+        "wordA": "neuf",
+        "wordB": "deväť"
+    },
+    {
+        "wordA": "dix",
+        "wordB": "desať"
+    },
+    {
+        "wordA": "onze",
+        "wordB": "jedenásť"
+    },
+    {
+        "wordA": "douze",
+        "wordB": "dvanásť"
+    },
+    {
+        "wordA": "treize",
+        "wordB": "trinásť"
+    },
+    {
+        "wordA": "quatorze",
+        "wordB": "štrnásť"
+    },
+    {
+        "wordA": "quinze",
+        "wordB": "päťnásť"
+    },
+    {
+        "wordA": "seize",
+        "wordB": "šestnásť"
+    },
+    {
+        "wordA": "dix-sept",
+        "wordB": "sedemnásť"
+    },
+    {
+        "wordA": "dix-huit",
+        "wordB": "osemnásť"
+    },
+    {
+        "wordA": "dix-neuf",
+        "wordB": "deväťnásť"
+    },
+    {
+        "wordA": "vingt",
+        "wordB": "dvadsať"
+    },
+    {
+        "wordA": "trente",
+        "wordB": "tridsať"
+    },
+    {
+        "wordA": "quarante",
+        "wordB": "štyridsať"
+    },
+    {
+        "wordA": "cinquante",
+        "wordB": "päťdesiat"
+    },
+    {
+        "wordA": "soixante",
+        "wordB": "šesťdesiat"
+    },
+    {
+        "wordA": "soixante-dix",
+        "wordB": "sedemdesiat"
+    },
+    {
+        "wordA": "quatre-vingts",
+        "wordB": "osemdesiat"
+    },
+    {
+        "wordA": "quatre-vingts-dix",
+        "wordB": "deväťdesiat"
+    },
+    {
+        "wordA": "cent",
+        "wordB": "sto"
+    },
+    {
+        "wordA": "deux-cents",
+        "wordB": "dvesto"
+    },
+    {
+        "wordA": "trois-cents",
+        "wordB": "tristo"
+    },
+    {
+        "wordA": "mille",
+        "wordB": "tisíc"
+    },
+    {
+        "wordA": "deux-mille",
+        "wordB": "dvetisíc"
+    },
+    {
+        "wordA": "trois-mille",
+        "wordB": "tritisíc"
+    },
+    {
+        "wordA": "dix-mille",
+        "wordB": "desaťtisíc"
+    },
+    {
+        "wordA": "cent mille",
+        "wordB": "stotisíc"
+    },
+    {
+        "wordA": "un million",
+        "wordB": "milión"
+    },
+    {
+        "wordA": "un milliard",
+        "wordB": "miliarda"
+    },
+    {
+        "wordA": "zérotième",
+        "wordB": "nulté"
+    },
+    {
+        "wordA": "premier",
+        "wordB": "prvé"
+    },
+    {
+        "wordA": "deuxième",
+        "wordB": "druhé"
+    },
+    {
+        "wordA": "troisième",
+        "wordB": "treté"
+    },
+    {
+        "wordA": "quatrième",
+        "wordB": "štvrté"
+    },
+    {
+        "wordA": "cinquième",
+        "wordB": "piate"
+    },
+    {
+        "wordA": "sixième",
+        "wordB": "šieste"
+    },
+    {
+        "wordA": "septième",
+        "wordB": "siedme"
+    },
+    {
+        "wordA": "huitième",
+        "wordB": "ôsme"
+    },
+    {
+        "wordA": "neuvième",
+        "wordB": "deviate"
+    },
+    {
+        "wordA": "dixième",
+        "wordB": "desiate"
+    },
+    {
+        "wordA": "onzième",
+        "wordB": "jedenáste"
+    },
+    {
+        "wordA": "midi",
+        "wordB": "poludnie"
+    },
+    {
+        "wordA": "minuit",
+        "wordB": "polnoc"
+    },
+    {
+        "wordA": "double",
+        "wordB": "dvojitý"
+    },
+    {
+        "wordA": "triple",
+        "wordB": "trojitý"
+    },
+    {
+        "wordA": "moitié",
+        "wordB": "polovica"
+    },
+    {
+        "wordA": "quart",
+        "wordB": "štvrť"
+    },
+    {
+        "wordA": "partie",
+        "wordB": "časť"
+    },
+    {
+        "wordA": "tout",
+        "wordB": "všetko"
+    },
+    {
+        "wordA": "plusieurs",
+        "wordB": "niekoľko"
+    },
+    {
+        "wordA": "multiple",
+        "wordB": "viacnásobný"
+    },
+    {
+        "wordA": "chaud",
+        "wordB": "horúcy"
+    },
+    {
+        "wordA": "froid",
+        "wordB": "chladný"
+    },
+    {
+        "wordA": "bon",
+        "wordB": "dobrý"
+    },
+    {
+        "wordA": "mauvais",
+        "wordB": "zlý"
+    },
+    {
+        "wordA": "grand",
+        "wordB": "veľký"
+    },
+    {
+        "wordA": "petit",
+        "wordB": "malý"
+    },
+    {
+        "wordA": "long",
+        "wordB": "dlhý"
+    },
+    {
+        "wordA": "court",
+        "wordB": "krátky"
+    },
+    {
+        "wordA": "haut",
+        "wordB": "vysoký"
+    },
+    {
+        "wordA": "bas",
+        "wordB": "nízky"
+    },
+    {
+        "wordA": "joli",
+        "wordB": "pekný"
+    },
+    {
+        "wordA": "beau",
+        "wordB": "krásny"
+    },
+    {
+        "wordA": "nouveau",
+        "wordB": "nový"
+    },
+    {
+        "wordA": "vieux",
+        "wordB": "starý"
+    },
+    {
+        "wordA": "moderne",
+        "wordB": "moderný"
+    },
+    {
+        "wordA": "moche",
+        "wordB": "škaredý"
+    },
+    {
+        "wordA": "bizarre",
+        "wordB": "zvláštny"
+    },
+    {
+        "wordA": "normal",
+        "wordB": "normálny"
+    },
+    {
+        "wordA": "dur",
+        "wordB": "tvrdý"
+    },
+    {
+        "wordA": "mou",
+        "wordB": "mäkký"
+    },
+    {
+        "wordA": "agréable",
+        "wordB": "príjemný"
+    },
+    {
+        "wordA": "désagéable",
+        "wordB": "nepríjemný"
+    },
+    {
+        "wordA": "propre",
+        "wordB": "čistý"
+    },
+    {
+        "wordA": "sale",
+        "wordB": "špinavý"
+    },
+    {
+        "wordA": "lumineux",
+        "wordB": "svetlý"
+    },
+    {
+        "wordA": "sombre",
+        "wordB": "tmavý"
+    },
+    {
+        "wordA": "douloureux",
+        "wordB": "bolestivý"
+    },
+    {
+        "wordA": "content",
+        "wordB": "šťastný"
+    },
+    {
+        "wordA": "triste",
+        "wordB": "smutný"
+    },
+    {
+        "wordA": "divertissant",
+        "wordB": "zábavný"
+    },
+    {
+        "wordA": "drôle",
+        "wordB": "vtipný"
+    },
+    {
+        "wordA": "intéressant",
+        "wordB": "zaujímavý"
+    },
+    {
+        "wordA": "spécial",
+        "wordB": "špeciálny"
+    },
+    {
+        "wordA": "ordinaire",
+        "wordB": "obyčajný"
+    },
+    {
+        "wordA": "cher",
+        "wordB": "drahý"
+    },
+    {
+        "wordA": "pas cher",
+        "wordB": "lacný"
+    },
+    {
+        "wordA": "écologique",
+        "wordB": "ekologický"
+    },
+    {
+        "wordA": "frais",
+        "wordB": "čerstvý"
+    },
+    {
+        "wordA": "pourri",
+        "wordB": "zhnitý"
+    },
+    {
+        "wordA": "blanc",
+        "wordB": "biely"
+    },
+    {
+        "wordA": "jaune",
+        "wordB": "žltý"
+    },
+    {
+        "wordA": "bleu",
+        "wordB": "modrý"
+    },
+    {
+        "wordA": "vert",
+        "wordB": "zelený"
+    },
+    {
+        "wordA": "noir",
+        "wordB": "čierny"
+    },
+    {
+        "wordA": "rouge",
+        "wordB": "červený"
+    },
+    {
+        "wordA": "rose",
+        "wordB": "ružový"
+    },
+    {
+        "wordA": "orange",
+        "wordB": "oranžový"
+    },
+    {
+        "wordA": "violet",
+        "wordB": "fialový"
+    },
+    {
+        "wordA": "gris",
+        "wordB": "sivý"
+    },
+    {
+        "wordA": "marron",
+        "wordB": "hnedý"
+    },
+    {
+        "wordA": "anonyme",
+        "wordB": "anonymný"
+    },
+    {
+        "wordA": "semblable",
+        "wordB": "podobný"
+    },
+    {
+        "wordA": "commun, collectif",
+        "wordB": "spoločný"
+    },
+    {
+        "wordA": "suivant",
+        "wordB": "ďalší"
+    },
+    {
+        "wordA": "loin",
+        "wordB": "ďaleko"
+    },
+    {
+        "wordA": "requis",
+        "wordB": "požadovaný"
+    },
+    {
+        "wordA": "permanent",
+        "wordB": "stály"
+    },
+    {
+        "wordA": "complet",
+        "wordB": "úplný"
+    },
+    {
+        "wordA": "nécessaire",
+        "wordB": "potrebný"
+    },
+    {
+        "wordA": "fréquent",
+        "wordB": "častný"
+    },
+    {
+        "wordA": "sage",
+        "wordB": "múdry"
+    },
+    {
+        "wordA": "autre",
+        "wordB": "iný"
+    },
+    {
+        "wordA": "libre",
+        "wordB": "slobodný"
+    },
+    {
+        "wordA": "volontaire",
+        "wordB": "úmyselný"
+    },
+    {
+        "wordA": "pratique",
+        "wordB": "praktický"
+    },
+    {
+        "wordA": "avec plaisir",
+        "wordB": "rado sa stalo"
+    },
+    {
+        "wordA": "précieux",
+        "wordB": "cenný"
+    },
+    {
+        "wordA": "malade",
+        "wordB": "chorý"
+    },
+    {
+        "wordA": "sain",
+        "wordB": "zdravý"
+    },
+    {
+        "wordA": "marié (à une femme)",
+        "wordB": "ženatý"
+    },
+    {
+        "wordA": "mariée (à un homme)",
+        "wordB": "vydatá"
+    },
+    {
+        "wordA": "fier",
+        "wordB": "pyšný"
+    },
+    {
+        "wordA": "typique",
+        "wordB": "typický"
+    },
+    {
+        "wordA": "suffisant",
+        "wordB": "dostatočný"
+    },
+    {
+        "wordA": "utile",
+        "wordB": "užitočný"
+    },
+    {
+        "wordA": "fatigué",
+        "wordB": "unavený"
+    },
+    {
+        "wordA": "meilleur",
+        "wordB": "lepší"
+    },
+    {
+        "wordA": "pire",
+        "wordB": "horší"
+    },
+    {
+        "wordA": "n'importe quel",
+        "wordB": "čokoľvek"
+    },
+    {
+        "wordA": "surprenant",
+        "wordB": "prekvapujúci"
+    },
+    {
+        "wordA": "fragile",
+        "wordB": "krehký"
+    },
+    {
+        "wordA": "solide",
+        "wordB": "pevný"
+    },
+    {
+        "wordA": "liquide",
+        "wordB": "tekutý"
+    },
+    {
+        "wordA": "pointu",
+        "wordB": "špicatý"
+    },
+    {
+        "wordA": "lisse",
+        "wordB": "hladký"
+    },
+    {
+        "wordA": "disponible, libre",
+        "wordB": "voľný"
+    },
+    {
+        "wordA": "ouvert",
+        "wordB": "otvorený"
+    },
+    {
+        "wordA": "fermé",
+        "wordB": "zatvorený"
+    },
+    {
+        "wordA": "courant, fluide",
+        "wordB": "plynulý"
+    },
+    {
+        "wordA": "étranger",
+        "wordB": "cudzí"
+    },
+    {
+        "wordA": "célèbre",
+        "wordB": "slávny"
+    },
+    {
+        "wordA": "politique",
+        "wordB": "politický"
+    },
+    {
+        "wordA": "jeune",
+        "wordB": "mladý"
+    },
+    {
+        "wordA": "stupide",
+        "wordB": "hlúpy"
+    },
+    {
+        "wordA": "gentil",
+        "wordB": "milý"
+    },
+    {
+        "wordA": "méchant",
+        "wordB": "protivný"
+    },
+    {
+        "wordA": "passé",
+        "wordB": "minulý"
+    },
+    {
+        "wordA": "intérieur",
+        "wordB": "vnútorný"
+    },
+    {
+        "wordA": "extérieur",
+        "wordB": "vonkajší"
+    },
+    {
+        "wordA": "récent",
+        "wordB": "nedávny"
+    },
+    {
+        "wordA": "nourriture",
+        "wordB": "potrava"
+    },
+    {
+        "wordA": "repas",
+        "wordB": "jedlo"
+    },
+    {
+        "wordA": "petit-déjeuner",
+        "wordB": "raňajky"
+    },
+    {
+        "wordA": "déjeuner",
+        "wordB": "obed"
+    },
+    {
+        "wordA": "dîner",
+        "wordB": "večera"
+    },
+    {
+        "wordA": "goûter",
+        "wordB": "olovrant"
+    },
+    {
+        "wordA": "boisson",
+        "wordB": "nápoj"
+    },
+    {
+        "wordA": "patate",
+        "wordB": "zemiak"
+    },
+    {
+        "wordA": "riz",
+        "wordB": "ryža"
+    },
+    {
+        "wordA": "courgette",
+        "wordB": "cuketa"
+    },
+    {
+        "wordA": "haricot",
+        "wordB": "fazuľa"
+    },
+    {
+        "wordA": "poulet",
+        "wordB": "kura"
+    },
+    {
+        "wordA": "bœuf",
+        "wordB": "hovädzina"
+    },
+    {
+        "wordA": "porc",
+        "wordB": "bravčové"
+    },
+    {
+        "wordA": "viande",
+        "wordB": "mäso"
+    },
+    {
+        "wordA": "poisson",
+        "wordB": "ryba"
+    },
+    {
+        "wordA": "sauce",
+        "wordB": "omáčka"
+    },
+    {
+        "wordA": "jus",
+        "wordB": "džus"
+    },
+    {
+        "wordA": "lait",
+        "wordB": "mlieko"
+    },
+    {
+        "wordA": "café",
+        "wordB": "káva"
+    },
+    {
+        "wordA": "thé",
+        "wordB": "čaj"
+    },
+    {
+        "wordA": "bière",
+        "wordB": "pivo"
+    },
+    {
+        "wordA": "vin",
+        "wordB": "víno"
+    },
+    {
+        "wordA": "fruit",
+        "wordB": "ovocie"
+    },
+    {
+        "wordA": "légume",
+        "wordB": "zelenina"
+    },
+    {
+        "wordA": "céréale",
+        "wordB": "obilnina"
+    },
+    {
+        "wordA": "noix",
+        "wordB": "orech"
+    },
+    {
+        "wordA": "pain",
+        "wordB": "chlieb"
+    },
+    {
+        "wordA": "farine",
+        "wordB": "múka"
+    },
+    {
+        "wordA": "huile",
+        "wordB": "olej"
+    },
+    {
+        "wordA": "oignon",
+        "wordB": "cibuľa"
+    },
+    {
+        "wordA": "ail",
+        "wordB": "cesnak"
+    },
+    {
+        "wordA": "gâteau",
+        "wordB": "koláč"
+    },
+    {
+        "wordA": "dessert",
+        "wordB": "dezert"
+    },
+    {
+        "wordA": "sucre",
+        "wordB": "cukor"
+    },
+    {
+        "wordA": "sel",
+        "wordB": "soľ"
+    },
+    {
+        "wordA": "poivre",
+        "wordB": "čierne korenie"
+    },
+    {
+        "wordA": "tarte",
+        "wordB": "koláč"
+    },
+    {
+        "wordA": "sandwich",
+        "wordB": "sendvič"
+    },
+    {
+        "wordA": "frite",
+        "wordB": "hranolky"
+    },
+    {
+        "wordA": "pomme",
+        "wordB": "jablko"
+    },
+    {
+        "wordA": "banane",
+        "wordB": "banán"
+    },
+    {
+        "wordA": "raisin",
+        "wordB": "hrozno"
+    },
+    {
+        "wordA": "soupe",
+        "wordB": "polievka"
+    },
+    {
+        "wordA": "tranche",
+        "wordB": "krajec"
+    },
+    {
+        "wordA": "saumon",
+        "wordB": "losos"
+    },
+    {
+        "wordA": "crème",
+        "wordB": "smotana"
+    },
+    {
+        "wordA": "épice",
+        "wordB": "korenie"
+    },
+    {
+        "wordA": "nouille",
+        "wordB": "rezance"
+    },
+    {
+        "wordA": "crêpe",
+        "wordB": "palacinka"
+    },
+    {
+        "wordA": "fromage",
+        "wordB": "syr"
+    },
+    {
+        "wordA": "salade",
+        "wordB": "šalát"
+    },
+    {
+        "wordA": "miel",
+        "wordB": "med"
+    },
+    {
+        "wordA": "chocolat",
+        "wordB": "čokoláda"
+    },
+    {
+        "wordA": "pizza",
+        "wordB": "pizza"
+    },
+    {
+        "wordA": "omelette",
+        "wordB": "omeleta"
+    },
+    {
+        "wordA": "yaourt",
+        "wordB": "jogurt"
+    },
+    {
+        "wordA": "tomate",
+        "wordB": "paradajka"
+    },
+    {
+        "wordA": "pâte",
+        "wordB": "cesto"
+    },
+    {
+        "wordA": "glace",
+        "wordB": "zmrzlina"
+    },
+    {
+        "wordA": "corps",
+        "wordB": "telo"
+    },
+    {
+        "wordA": "tête",
+        "wordB": "hlava"
+    },
+    {
+        "wordA": "peau",
+        "wordB": "koža"
+    },
+    {
+        "wordA": "poil",
+        "wordB": "chlp"
+    },
+    {
+        "wordA": "bras",
+        "wordB": "ruka"
+    },
+    {
+        "wordA": "doigt",
+        "wordB": "prst"
+    },
+    {
+        "wordA": "épaule",
+        "wordB": "plece"
+    },
+    {
+        "wordA": "coude",
+        "wordB": "lakeť"
+    },
+    {
+        "wordA": "poignet",
+        "wordB": "zápästie"
+    },
+    {
+        "wordA": "pouce",
+        "wordB": "palec"
+    },
+    {
+        "wordA": "paume",
+        "wordB": "dlaň"
+    },
+    {
+        "wordA": "cheveu",
+        "wordB": "vlas"
+    },
+    {
+        "wordA": "front",
+        "wordB": "čelo"
+    },
+    {
+        "wordA": "menton",
+        "wordB": "brada"
+    },
+    {
+        "wordA": "joue",
+        "wordB": "líce"
+    },
+    {
+        "wordA": "oreille",
+        "wordB": "ucho"
+    },
+    {
+        "wordA": "œil",
+        "wordB": "oko"
+    },
+    {
+        "wordA": "nez",
+        "wordB": "nos"
+    },
+    {
+        "wordA": "narine",
+        "wordB": "nosná dierka"
+    },
+    {
+        "wordA": "sourcil",
+        "wordB": "obočie"
+    },
+    {
+        "wordA": "cil",
+        "wordB": "mihalnica"
+    },
+    {
+        "wordA": "paupière",
+        "wordB": "viečko"
+    },
+    {
+        "wordA": "bouche",
+        "wordB": "ústa"
+    },
+    {
+        "wordA": "lèvre",
+        "wordB": "pery"
+    },
+    {
+        "wordA": "dent",
+        "wordB": "zub"
+    },
+    {
+        "wordA": "langue",
+        "wordB": "jazyk"
+    },
+    {
+        "wordA": "gorge",
+        "wordB": "hrdlo"
+    },
+    {
+        "wordA": "cou",
+        "wordB": "krk"
+    },
+    {
+        "wordA": "nuque",
+        "wordB": "šija"
+    },
+    {
+        "wordA": "torse",
+        "wordB": "trup"
+    },
+    {
+        "wordA": "dos",
+        "wordB": "chrbát"
+    },
+    {
+        "wordA": "ventre",
+        "wordB": "brucho"
+    },
+    {
+        "wordA": "nombril",
+        "wordB": "pupok"
+    },
+    {
+        "wordA": "côte",
+        "wordB": "rebro"
+    },
+    {
+        "wordA": "hanche",
+        "wordB": "bok"
+    },
+    {
+        "wordA": "bassin",
+        "wordB": "panva"
+    },
+    {
+        "wordA": "fesse",
+        "wordB": "zadok"
+    },
+    {
+        "wordA": "jambe",
+        "wordB": "noha"
+    },
+    {
+        "wordA": "cuisse",
+        "wordB": "stehno"
+    },
+    {
+        "wordA": "mollet",
+        "wordB": "lýtko"
+    },
+    {
+        "wordA": "genou",
+        "wordB": "koleno"
+    },
+    {
+        "wordA": "cheville",
+        "wordB": "členok"
+    },
+    {
+        "wordA": "pied",
+        "wordB": "noha"
+    },
+    {
+        "wordA": "orteil",
+        "wordB": "prst"
+    },
+    {
+        "wordA": "ongle",
+        "wordB": "necht"
+    },
+    {
+        "wordA": "poumon",
+        "wordB": "pľúca"
+    },
+    {
+        "wordA": "cœur",
+        "wordB": "srdce"
+    },
+    {
+        "wordA": "cerveau",
+        "wordB": "mozog"
+    },
+    {
+        "wordA": "os",
+        "wordB": "kosť"
+    },
+    {
+        "wordA": "muscle",
+        "wordB": "sval"
+    },
+    {
+        "wordA": "foie",
+        "wordB": "pečeň"
+    },
+    {
+        "wordA": "estomac",
+        "wordB": "žalúdok"
+    },
+    {
+        "wordA": "intestin",
+        "wordB": "vnútornosti"
+    },
+    {
+        "wordA": "rein",
+        "wordB": "oblička"
+    },
+    {
+        "wordA": "vessie",
+        "wordB": "mechúr"
+    },
+    {
+        "wordA": "ligament",
+        "wordB": "väz"
+    },
+    {
+        "wordA": "veine",
+        "wordB": "žila"
+    },
+    {
+        "wordA": "artère",
+        "wordB": "tepna"
+    },
+    {
+        "wordA": "tendon",
+        "wordB": "šľacha"
+    },
+    {
+        "wordA": "nerf",
+        "wordB": "nerv"
+    },
+    {
+        "wordA": "jour",
+        "wordB": "deň"
+    },
+    {
+        "wordA": "nuit",
+        "wordB": "noc"
+    },
+    {
+        "wordA": "matin",
+        "wordB": "ráno"
+    },
+    {
+        "wordA": "après-midi",
+        "wordB": "poobedie"
+    },
+    {
+        "wordA": "soir",
+        "wordB": "večer"
+    },
+    {
+        "wordA": "temps",
+        "wordB": "čas"
+    },
+    {
+        "wordA": "présent",
+        "wordB": "prítomnosť"
+    },
+    {
+        "wordA": "futur",
+        "wordB": "budúcnosť"
+    },
+    {
+        "wordA": "﻿heure",
+        "wordB": "hodina"
+    },
+    {
+        "wordA": "minute",
+        "wordB": "minúta"
+    },
+    {
+        "wordA": "seconde",
+        "wordB": "sekunda"
+    },
+    {
+        "wordA": "semaine",
+        "wordB": "týždeň"
+    },
+    {
+        "wordA": "mois",
+        "wordB": "mesiac"
+    },
+    {
+        "wordA": "année",
+        "wordB": "rok"
+    },
+    {
+        "wordA": "décennie",
+        "wordB": "desaťročie"
+    },
+    {
+        "wordA": "siècle",
+        "wordB": "storočie"
+    },
+    {
+        "wordA": "saison",
+        "wordB": "ročné obdobie"
+    },
+    {
+        "wordA": "période",
+        "wordB": "perióda"
+    },
+    {
+        "wordA": "durée",
+        "wordB": "trvanie"
+    },
+    {
+        "wordA": "passé",
+        "wordB": "minulosť"
+    },
+    {
+        "wordA": "lundi",
+        "wordB": "pondelok"
+    },
+    {
+        "wordA": "mardi",
+        "wordB": "uturok"
+    },
+    {
+        "wordA": "mercredi",
+        "wordB": "streda"
+    },
+    {
+        "wordA": "jeudi",
+        "wordB": "štvrtok"
+    },
+    {
+        "wordA": "vendredi",
+        "wordB": "piatok"
+    },
+    {
+        "wordA": "samedi",
+        "wordB": "sobota"
+    },
+    {
+        "wordA": "dimanche",
+        "wordB": "nedeľa"
+    },
+    {
+        "wordA": "janvier",
+        "wordB": "január"
+    },
+    {
+        "wordA": "février",
+        "wordB": "február"
+    },
+    {
+        "wordA": "mars",
+        "wordB": "marec"
+    },
+    {
+        "wordA": "avril",
+        "wordB": "apríl"
+    },
+    {
+        "wordA": "mai",
+        "wordB": "máj"
+    },
+    {
+        "wordA": "juin",
+        "wordB": "jún"
+    },
+    {
+        "wordA": "juillet",
+        "wordB": "júl"
+    },
+    {
+        "wordA": "août",
+        "wordB": "august"
+    },
+    {
+        "wordA": "septembre",
+        "wordB": "september"
+    },
+    {
+        "wordA": "octobre",
+        "wordB": "október"
+    },
+    {
+        "wordA": "novembre",
+        "wordB": "november"
+    },
+    {
+        "wordA": "décembre",
+        "wordB": "december"
+    },
+    {
+        "wordA": "maintenant",
+        "wordB": "teraz"
+    },
+    {
+        "wordA": "plus tard",
+        "wordB": "neskôr"
+    },
+    {
+        "wordA": "hier",
+        "wordB": "včera"
+    },
+    {
+        "wordA": "aujourd'hui",
+        "wordB": "dnes"
+    },
+    {
+        "wordA": "demain",
+        "wordB": "zajtra"
+    },
+    {
+        "wordA": "que, quel, lequel",
+        "wordB": "ktorý"
+    },
+    {
+        "wordA": "par (passage)",
+        "wordB": "cez"
+    },
+    {
+        "wordA": "après (adverbe)",
+        "wordB": "potom"
+    },
+    {
+        "wordA": "encore un fois",
+        "wordB": "znova"
+    },
+    {
+        "wordA": "auparavant",
+        "wordB": "predtým"
+    },
+    {
+        "wordA": "pour le moment",
+        "wordB": "zatiaľ"
+    },
+    {
+        "wordA": "depuis (durée)",
+        "wordB": "už"
+    },
+    {
+        "wordA": "aussi",
+        "wordB": "tiež"
+    },
+    {
+        "wordA": "de même",
+        "wordB": "podobne"
+    },
+    {
+        "wordA": "trop",
+        "wordB": "príliš"
+    },
+    {
+        "wordA": "assez",
+        "wordB": "dosť"
+    },
+    {
+        "wordA": "par dessus",
+        "wordB": "cez"
+    },
+    {
+        "wordA": "en haut",
+        "wordB": "hore"
+    },
+    {
+        "wordA": "tous",
+        "wordB": "všetci"
+    },
+    {
+        "wordA": "ça ne fait rien",
+        "wordB": "nič sa nestalo"
+    },
+    {
+        "wordA": "acheter",
+        "wordB": "kupiť"
+    },
+    {
+        "wordA": "vendre",
+        "wordB": "predať"
+    },
+    {
+        "wordA": "payer",
+        "wordB": "platiť"
+    },
+    {
+        "wordA": "gagner",
+        "wordB": "vyhrať"
+    },
+    {
+        "wordA": "perdre",
+        "wordB": "prehrať"
+    },
+    {
+        "wordA": "négocier",
+        "wordB": "vyjednávať"
+    },
+    {
+        "wordA": "courir",
+        "wordB": "bežať"
+    },
+    {
+        "wordA": "nager",
+        "wordB": "plávať"
+    },
+    {
+        "wordA": "sauter",
+        "wordB": "skočiť"
+    },
+    {
+        "wordA": "grimper",
+        "wordB": "liezť"
+    },
+    {
+        "wordA": "boire",
+        "wordB": "piť"
+    },
+    {
+        "wordA": "attendre",
+        "wordB": "čakať"
+    },
+    {
+        "wordA": "demander",
+        "wordB": "pýtať sa"
+    },
+    {
+        "wordA": "pleuvoir",
+        "wordB": "pršať"
+    },
+    {
+        "wordA": "neiger",
+        "wordB": "snežiť"
+    },
+    {
+        "wordA": "couler",
+        "wordB": "tiecť"
+    },
+    {
+        "wordA": "essuyer",
+        "wordB": "utrieť"
+    },
+    {
+        "wordA": "lancer, jeter",
+        "wordB": "hodiť"
+    },
+    {
+        "wordA": "se coucher",
+        "wordB": "ľahnúť"
+    },
+    {
+        "wordA": "cliquer",
+        "wordB": "kliknuť"
+    },
+    {
+        "wordA": "il achète",
+        "wordB": "kúpi"
+    },
+    {
+        "wordA": "il vend",
+        "wordB": "predá"
+    },
+    {
+        "wordA": "il paie",
+        "wordB": "platí"
+    },
+    {
+        "wordA": "il gagne",
+        "wordB": "vyhrá"
+    },
+    {
+        "wordA": "il perd",
+        "wordB": "prehrá"
+    },
+    {
+        "wordA": "il négocie",
+        "wordB": "vyjednáva"
+    },
+    {
+        "wordA": "il court",
+        "wordB": "beží"
+    },
+    {
+        "wordA": "il nage",
+        "wordB": "pláva"
+    },
+    {
+        "wordA": "il saute",
+        "wordB": "skočí"
+    },
+    {
+        "wordA": "il grimpe",
+        "wordB": "lezie"
+    },
+    {
+        "wordA": "il boit",
+        "wordB": "pije"
+    },
+    {
+        "wordA": "il attend",
+        "wordB": "čaká"
+    },
+    {
+        "wordA": "il demande",
+        "wordB": "pýta sa"
+    },
+    {
+        "wordA": "il pleut",
+        "wordB": "prší"
+    },
+    {
+        "wordA": "il neige",
+        "wordB": "sneží"
+    },
+    {
+        "wordA": "il coule",
+        "wordB": "tečie"
+    },
+    {
+        "wordA": "il essuie",
+        "wordB": "utrie"
+    },
+    {
+        "wordA": "il lance, jette",
+        "wordB": "hodí"
+    },
+    {
+        "wordA": "il se couche",
+        "wordB": "ľahne"
+    },
+    {
+        "wordA": "il clique",
+        "wordB": "klikne"
+    },
+    {
+        "wordA": "ouvrir",
+        "wordB": "otvoriť"
+    },
+    {
+        "wordA": "fermer",
+        "wordB": "zavrieť"
+    },
+    {
+        "wordA": "verrouiller",
+        "wordB": "zamknúť"
+    },
+    {
+        "wordA": "appuyer",
+        "wordB": "tlačiť"
+    },
+    {
+        "wordA": "rêver",
+        "wordB": "snívať"
+    },
+    {
+        "wordA": "frapper",
+        "wordB": "udrieť"
+    },
+    {
+        "wordA": "voler (en l'air)",
+        "wordB": "lietať"
+    },
+    {
+        "wordA": "casser",
+        "wordB": "rozbiť"
+    },
+    {
+        "wordA": "réparer",
+        "wordB": "opraviť"
+    },
+    {
+        "wordA": "poser",
+        "wordB": "položiť"
+    },
+    {
+        "wordA": "sourire",
+        "wordB": "usmiať sa"
+    },
+    {
+        "wordA": "rire",
+        "wordB": "smiať sa"
+    },
+    {
+        "wordA": "pleurer",
+        "wordB": "plakať"
+    },
+    {
+        "wordA": "proposer",
+        "wordB": "navrhnuť"
+    },
+    {
+        "wordA": "recevoir",
+        "wordB": "dostať"
+    },
+    {
+        "wordA": "construire",
+        "wordB": "postaviť"
+    },
+    {
+        "wordA": "se reposer",
+        "wordB": "oddýchnuť"
+    },
+    {
+        "wordA": "enlever, prélever",
+        "wordB": "odobrať"
+    },
+    {
+        "wordA": "vider",
+        "wordB": "vyprázdniť"
+    },
+    {
+        "wordA": "remplir",
+        "wordB": "naplniť"
+    },
+    {
+        "wordA": "il ouvre",
+        "wordB": "otvorí"
+    },
+    {
+        "wordA": "il ferme",
+        "wordB": "zavrie"
+    },
+    {
+        "wordA": "il verrouille",
+        "wordB": "zamkne"
+    },
+    {
+        "wordA": "il appuie",
+        "wordB": "tlačí"
+    },
+    {
+        "wordA": "il rêve",
+        "wordB": "sníva"
+    },
+    {
+        "wordA": "il frappe",
+        "wordB": "udrie"
+    },
+    {
+        "wordA": "il vole (en l'air)",
+        "wordB": "lieta"
+    },
+    {
+        "wordA": "il casse",
+        "wordB": "rozbije"
+    },
+    {
+        "wordA": "il répare",
+        "wordB": "opraví"
+    },
+    {
+        "wordA": "il pose",
+        "wordB": "položí"
+    },
+    {
+        "wordA": "il sourit",
+        "wordB": "usmeje sa"
+    },
+    {
+        "wordA": "il rit",
+        "wordB": "smeje sa"
+    },
+    {
+        "wordA": "il pleure",
+        "wordB": "plače"
+    },
+    {
+        "wordA": "il propose",
+        "wordB": "navrhne"
+    },
+    {
+        "wordA": "il reçoit",
+        "wordB": "dostane"
+    },
+    {
+        "wordA": "il construit",
+        "wordB": "postaví"
+    },
+    {
+        "wordA": "il se repose",
+        "wordB": "oddýchne"
+    },
+    {
+        "wordA": "il enlève, prélève",
+        "wordB": "odoberie"
+    },
+    {
+        "wordA": "il vide",
+        "wordB": "vyprázdni"
+    },
+    {
+        "wordA": "il remplit",
+        "wordB": "naplní"
+    },
+    {
+        "wordA": "vérifier",
+        "wordB": "overiť"
+    },
+    {
+        "wordA": "lire",
+        "wordB": "čítať"
+    },
+    {
+        "wordA": "écrire",
+        "wordB": "písať"
+    },
+    {
+        "wordA": "réserver",
+        "wordB": "rezervovať"
+    },
+    {
+        "wordA": "jouer",
+        "wordB": "hrať"
+    },
+    {
+        "wordA": "s'entraîner",
+        "wordB": "cvičiť"
+    },
+    {
+        "wordA": "chanter",
+        "wordB": "spievať"
+    },
+    {
+        "wordA": "danser",
+        "wordB": "tancovať"
+    },
+    {
+        "wordA": "s'inscrire",
+        "wordB": "prihlásiť"
+    },
+    {
+        "wordA": "participer",
+        "wordB": "zúčastniť sa"
+    },
+    {
+        "wordA": "aimer (amour)",
+        "wordB": "ľubiť"
+    },
+    {
+        "wordA": "avoir l'air de",
+        "wordB": "vyzerať"
+    },
+    {
+        "wordA": "ressembler",
+        "wordB": "podobať sa"
+    },
+    {
+        "wordA": "oublier",
+        "wordB": "zabudnúť"
+    },
+    {
+        "wordA": "se rappeler",
+        "wordB": "spomenúť si"
+    },
+    {
+        "wordA": "faire connaissance",
+        "wordB": "zoznámiť sa"
+    },
+    {
+        "wordA": "se retrouver, recontrer",
+        "wordB": "stretnúť sa"
+    },
+    {
+        "wordA": "découvrir",
+        "wordB": "objaviť"
+    },
+    {
+        "wordA": "classer",
+        "wordB": "triediť"
+    },
+    {
+        "wordA": "il vérifie",
+        "wordB": "overí"
+    },
+    {
+        "wordA": "il lit",
+        "wordB": "číta"
+    },
+    {
+        "wordA": "il écrit",
+        "wordB": "píše"
+    },
+    {
+        "wordA": "il réserve",
+        "wordB": "rezervuje"
+    },
+    {
+        "wordA": "il joue",
+        "wordB": "hrá"
+    },
+    {
+        "wordA": "il s'entraîne",
+        "wordB": "cvičí"
+    },
+    {
+        "wordA": "il chante",
+        "wordB": "spieva"
+    },
+    {
+        "wordA": "il danse",
+        "wordB": "tancuje"
+    },
+    {
+        "wordA": "il s'inscrit",
+        "wordB": "prihlási"
+    },
+    {
+        "wordA": "il participe",
+        "wordB": "zúčastní sa"
+    },
+    {
+        "wordA": "il aime (amour)",
+        "wordB": "ľúbi"
+    },
+    {
+        "wordA": "il paraît",
+        "wordB": "vyzerá"
+    },
+    {
+        "wordA": "il ressemble",
+        "wordB": "podobá sa"
+    },
+    {
+        "wordA": "il oublier",
+        "wordB": "zabudne"
+    },
+    {
+        "wordA": "il se rappelle",
+        "wordB": "spomenije si"
+    },
+    {
+        "wordA": "il fait connaissance",
+        "wordB": "zoznámi sa"
+    },
+    {
+        "wordA": "il se retrouve",
+        "wordB": "stretne sa"
+    },
+    {
+        "wordA": "il découvre",
+        "wordB": "objaví"
+    },
+    {
+        "wordA": "il classe",
+        "wordB": "triedi"
+    },
+    {
+        "wordA": "devoir (futur, intention)",
+        "wordB": "mal by"
+    },
+    {
+        "wordA": "tenir compte de",
+        "wordB": "rátať"
+    },
+    {
+        "wordA": "suivre",
+        "wordB": "sledovať"
+    },
+    {
+        "wordA": "prendre, enlever",
+        "wordB": "zobrať"
+    },
+    {
+        "wordA": "guider, diriger",
+        "wordB": "viesť"
+    },
+    {
+        "wordA": "mentionner",
+        "wordB": "zmieniť sa"
+    },
+    {
+        "wordA": "changer",
+        "wordB": "meniť"
+    },
+    {
+        "wordA": "échanger",
+        "wordB": "vymeniť"
+    },
+    {
+        "wordA": "modifier",
+        "wordB": "zmeniť"
+    },
+    {
+        "wordA": "servir à",
+        "wordB": "slúžiť"
+    },
+    {
+        "wordA": "traiter",
+        "wordB": "zaobchádzať"
+    },
+    {
+        "wordA": "télécharger",
+        "wordB": "stiahnúť"
+    },
+    {
+        "wordA": "mettre en ligne",
+        "wordB": "nahrať"
+    },
+    {
+        "wordA": "décrire",
+        "wordB": "opísať"
+    },
+    {
+        "wordA": "aller à, convenir",
+        "wordB": "hodiť sa"
+    },
+    {
+        "wordA": "s'adapter",
+        "wordB": "prispôsobiť sa"
+    },
+    {
+        "wordA": "utiliser",
+        "wordB": "použiť"
+    },
+    {
+        "wordA": "refuser",
+        "wordB": "odmietnúť"
+    },
+    {
+        "wordA": "autoriser",
+        "wordB": "oprávniť"
+    },
+    {
+        "wordA": "interpréter",
+        "wordB": "interpretovať"
+    },
+    {
+        "wordA": "il doit (futur)",
+        "wordB": "mal by"
+    },
+    {
+        "wordA": "il tient compte de",
+        "wordB": "ráta"
+    },
+    {
+        "wordA": "il suit",
+        "wordB": "sleduje"
+    },
+    {
+        "wordA": "il prend, enlève",
+        "wordB": "zoberie"
+    },
+    {
+        "wordA": "il guide, dirige",
+        "wordB": "vedie"
+    },
+    {
+        "wordA": "il mentionne",
+        "wordB": "zmieni sa"
+    },
+    {
+        "wordA": "il change",
+        "wordB": "mení"
+    },
+    {
+        "wordA": "il échange",
+        "wordB": "vymení"
+    },
+    {
+        "wordA": "il modifie",
+        "wordB": "zmení"
+    },
+    {
+        "wordA": "il sert à",
+        "wordB": "slúži"
+    },
+    {
+        "wordA": "il traite",
+        "wordB": "zaobchádza"
+    },
+    {
+        "wordA": "il télécharge",
+        "wordB": "stiahne"
+    },
+    {
+        "wordA": "il met en ligne",
+        "wordB": "nahrá"
+    },
+    {
+        "wordA": "il décrit",
+        "wordB": "opíše"
+    },
+    {
+        "wordA": "il va à , convient",
+        "wordB": "hodí sa"
+    },
+    {
+        "wordA": "il adapte",
+        "wordB": "prispôsobí sa"
+    },
+    {
+        "wordA": "il utilise",
+        "wordB": "použije"
+    },
+    {
+        "wordA": "il refuse",
+        "wordB": "odmietne"
+    },
+    {
+        "wordA": "il autorise",
+        "wordB": "oprávni"
+    },
+    {
+        "wordA": "il interprète",
+        "wordB": "interpretuje"
+    },
+    {
+        "wordA": "exposer, expliquer",
+        "wordB": "vysvetliť"
+    },
+    {
+        "wordA": "parcourir",
+        "wordB": "prejsť"
+    },
+    {
+        "wordA": "suffire",
+        "wordB": "stačiť"
+    },
+    {
+        "wordA": "présenter",
+        "wordB": "predstaviť"
+    },
+    {
+        "wordA": "aider",
+        "wordB": "pomôcť"
+    },
+    {
+        "wordA": "paresser",
+        "wordB": "leňošiť"
+    },
+    {
+        "wordA": "surprendre",
+        "wordB": "prekvapiť"
+    },
+    {
+        "wordA": "coûter",
+        "wordB": "stáť"
+    },
+    {
+        "wordA": "naître",
+        "wordB": "narodiť sa"
+    },
+    {
+        "wordA": "tenir",
+        "wordB": "držať"
+    },
+    {
+        "wordA": "dessiner",
+        "wordB": "kresliť"
+    },
+    {
+        "wordA": "peindre (art)",
+        "wordB": "maľovať"
+    },
+    {
+        "wordA": "pendre",
+        "wordB": "zavesiť"
+    },
+    {
+        "wordA": "tuer",
+        "wordB": "zabiť"
+    },
+    {
+        "wordA": "blesser",
+        "wordB": "raniť"
+    },
+    {
+        "wordA": "épouser une femme",
+        "wordB": "oženiť sa"
+    },
+    {
+        "wordA": "épouser un homme",
+        "wordB": "vydať sa"
+    },
+    {
+        "wordA": "signifier",
+        "wordB": "znamenať"
+    },
+    {
+        "wordA": "croiser",
+        "wordB": "prekrížiť"
+    },
+    {
+        "wordA": "cocher",
+        "wordB": "zaškrtnuť"
+    },
+    {
+        "wordA": "il expose, explique",
+        "wordB": "vysvetlí"
+    },
+    {
+        "wordA": "il parcourt",
+        "wordB": "prejde"
+    },
+    {
+        "wordA": "il suffit",
+        "wordB": "stačí"
+    },
+    {
+        "wordA": "il présente",
+        "wordB": "predstaví"
+    },
+    {
+        "wordA": "il aide",
+        "wordB": "pomôže"
+    },
+    {
+        "wordA": "il paresse",
+        "wordB": "leňoší"
+    },
+    {
+        "wordA": "il surprend",
+        "wordB": "prekvapí"
+    },
+    {
+        "wordA": "il coûte",
+        "wordB": "stojí"
+    },
+    {
+        "wordA": "il naît",
+        "wordB": "narodí sa"
+    },
+    {
+        "wordA": "il tient",
+        "wordB": "drží"
+    },
+    {
+        "wordA": "il dessine",
+        "wordB": "kreslí"
+    },
+    {
+        "wordA": "il peint (art)",
+        "wordB": "maľuje"
+    },
+    {
+        "wordA": "il pend",
+        "wordB": "zavesí"
+    },
+    {
+        "wordA": "il tue",
+        "wordB": "zabije"
+    },
+    {
+        "wordA": "il blesse",
+        "wordB": "raní"
+    },
+    {
+        "wordA": "il épouse",
+        "wordB": "ožení sa"
+    },
+    {
+        "wordA": "elle épouse",
+        "wordB": "vydá sa"
+    },
+    {
+        "wordA": "il signifie",
+        "wordB": "znamená"
+    },
+    {
+        "wordA": "il croise",
+        "wordB": "prekríži"
+    },
+    {
+        "wordA": "il coche",
+        "wordB": "zaškrtne"
+    },
+    {
+        "wordA": "﻿animal",
+        "wordB": "zviera"
+    },
+    {
+        "wordA": "chien",
+        "wordB": "pes"
+    },
+    {
+        "wordA": "chat",
+        "wordB": "mačka"
+    },
+    {
+        "wordA": "lapin",
+        "wordB": "zajac"
+    },
+    {
+        "wordA": "cheval",
+        "wordB": "kôň"
+    },
+    {
+        "wordA": "âne",
+        "wordB": "somár"
+    },
+    {
+        "wordA": "vache",
+        "wordB": "krava"
+    },
+    {
+        "wordA": "cochon",
+        "wordB": "prasa"
+    },
+    {
+        "wordA": "mouton",
+        "wordB": "ovca"
+    },
+    {
+        "wordA": "chèvre",
+        "wordB": "koza"
+    },
+    {
+        "wordA": "taureau",
+        "wordB": "býk"
+    },
+    {
+        "wordA": "cerf",
+        "wordB": "jeleň"
+    },
+    {
+        "wordA": "loup",
+        "wordB": "vlk"
+    },
+    {
+        "wordA": "renard",
+        "wordB": "líška"
+    },
+    {
+        "wordA": "souris",
+        "wordB": "myš"
+    },
+    {
+        "wordA": "rat",
+        "wordB": "potkan"
+    },
+    {
+        "wordA": "mouche",
+        "wordB": "mucha"
+    },
+    {
+        "wordA": "fourmi",
+        "wordB": "mravec"
+    },
+    {
+        "wordA": "papillon",
+        "wordB": "motýľ"
+    },
+    {
+        "wordA": "moustique",
+        "wordB": "komár"
+    },
+    {
+        "wordA": "escargot",
+        "wordB": "slimák"
+    },
+    {
+        "wordA": "limace",
+        "wordB": "slizniak"
+    },
+    {
+        "wordA": "ver",
+        "wordB": "dážďovka"
+    },
+    {
+        "wordA": "araignée",
+        "wordB": "pavúk"
+    },
+    {
+        "wordA": "scarabée",
+        "wordB": "chrobák"
+    },
+    {
+        "wordA": "sauterelle",
+        "wordB": "kobylka"
+    },
+    {
+        "wordA": "chenille",
+        "wordB": "húsenica"
+    },
+    {
+        "wordA": "abeille",
+        "wordB": "včela"
+    },
+    {
+        "wordA": "guêpe",
+        "wordB": "osa"
+    },
+    {
+        "wordA": "élephant",
+        "wordB": "slon"
+    },
+    {
+        "wordA": "giraffe",
+        "wordB": "žirafa"
+    },
+    {
+        "wordA": "rhinocéros",
+        "wordB": "nosorožec"
+    },
+    {
+        "wordA": "hippopotame",
+        "wordB": "hroch"
+    },
+    {
+        "wordA": "lion",
+        "wordB": "lev"
+    },
+    {
+        "wordA": "tigre",
+        "wordB": "tiger"
+    },
+    {
+        "wordA": "ours",
+        "wordB": "medveď"
+    },
+    {
+        "wordA": "oiseau",
+        "wordB": "vták"
+    },
+    {
+        "wordA": "poule",
+        "wordB": "sliepka"
+    },
+    {
+        "wordA": "pigeon",
+        "wordB": "holub"
+    },
+    {
+        "wordA": "canard",
+        "wordB": "kačka"
+    },
+    {
+        "wordA": "oie",
+        "wordB": "hus"
+    },
+    {
+        "wordA": "corbeau",
+        "wordB": "vrana"
+    },
+    {
+        "wordA": "moineau",
+        "wordB": "vrabec"
+    },
+    {
+        "wordA": "aigle",
+        "wordB": "orol"
+    },
+    {
+        "wordA": "vautour",
+        "wordB": "sup"
+    },
+    {
+        "wordA": "serpent",
+        "wordB": "had"
+    },
+    {
+        "wordA": "lézard",
+        "wordB": "jašterica"
+    },
+    {
+        "wordA": "grenouille",
+        "wordB": "žaba"
+    },
+    {
+        "wordA": "baleine",
+        "wordB": "veľryba"
+    },
+    {
+        "wordA": "requin",
+        "wordB": "žralok"
+    },
+    {
+        "wordA": "dauphin",
+        "wordB": "delfín"
+    },
+    {
+        "wordA": "pingouin",
+        "wordB": "tučniak"
+    },
+    {
+        "wordA": "perroquet",
+        "wordB": "papagáj"
+    },
+    {
+        "wordA": "panthère",
+        "wordB": "panter"
+    },
+    {
+        "wordA": "kangourou",
+        "wordB": "klokan"
+    },
+    {
+        "wordA": "zèbre",
+        "wordB": "zebra"
+    },
+    {
+        "wordA": "paresseux",
+        "wordB": "leňochod"
+    },
+    {
+        "wordA": "castor",
+        "wordB": "bobor"
+    },
+    {
+        "wordA": "paon",
+        "wordB": "páv"
+    },
+    {
+        "wordA": "flamant rose",
+        "wordB": "plameniak"
+    },
+    {
+        "wordA": "l'homme",
+        "wordB": "muž"
+    },
+    {
+        "wordA": "la femme",
+        "wordB": "žena"
+    },
+    {
+        "wordA": "l'enfant",
+        "wordB": "dieťa"
+    },
+    {
+        "wordA": "le bébé",
+        "wordB": "bábätko"
+    },
+    {
+        "wordA": "le garçon",
+        "wordB": "chlapec"
+    },
+    {
+        "wordA": "la fille",
+        "wordB": "dievča"
+    },
+    {
+        "wordA": "le père",
+        "wordB": "otec"
+    },
+    {
+        "wordA": "la mère",
+        "wordB": "matka"
+    },
+    {
+        "wordA": "le fils",
+        "wordB": "syn"
+    },
+    {
+        "wordA": "la fille (de ses parents)",
+        "wordB": "dcéra"
+    },
+    {
+        "wordA": "le frère",
+        "wordB": "brat"
+    },
+    {
+        "wordA": "la sœur",
+        "wordB": "sestra"
+    },
+    {
+        "wordA": "le grand-père",
+        "wordB": "starý otec"
+    },
+    {
+        "wordA": "la grand-mère",
+        "wordB": "stará mama"
+    },
+    {
+        "wordA": "le mari",
+        "wordB": "manžel"
+    },
+    {
+        "wordA": "la femme (de son mari)",
+        "wordB": "manželka"
+    },
+    {
+        "wordA": "l'oncle",
+        "wordB": "strýko"
+    },
+    {
+        "wordA": "la tante",
+        "wordB": "teta"
+    },
+    {
+        "wordA": "le cousin",
+        "wordB": "bratranec"
+    },
+    {
+        "wordA": "la cousine",
+        "wordB": "sesternica"
+    },
+    {
+        "wordA": "le neveu",
+        "wordB": "synovec"
+    },
+    {
+        "wordA": "la nièce",
+        "wordB": "neter"
+    },
+    {
+        "wordA": "l'ami",
+        "wordB": "priateľ"
+    },
+    {
+        "wordA": "l'ennemi",
+        "wordB": "nepriateľ"
+    },
+    {
+        "wordA": "le camarade",
+        "wordB": "kamarát"
+    },
+    {
+        "wordA": "le parent",
+        "wordB": "rodič"
+    },
+    {
+        "wordA": "les parents",
+        "wordB": "rodičia"
+    },
+    {
+        "wordA": "les frères et sœurs",
+        "wordB": "súrodenci"
+    },
+    {
+        "wordA": "personne",
+        "wordB": "nikto"
+    },
+    {
+        "wordA": "les gens",
+        "wordB": "ľud"
+    },
+    {
+        "wordA": "l'humain",
+        "wordB": "človek"
+    },
+    {
+        "wordA": "le petit-fils",
+        "wordB": "vnuk"
+    },
+    {
+        "wordA": "la petite-fille",
+        "wordB": "vnučka"
+    },
+    {
+        "wordA": "les petits-enfants",
+        "wordB": "vnúčatá"
+    },
+    {
+        "wordA": "le petit ami",
+        "wordB": "priateľ"
+    },
+    {
+        "wordA": "la petite amie",
+        "wordB": "priateľka"
+    },
+    {
+        "wordA": "le monsieur",
+        "wordB": "pán"
+    },
+    {
+        "wordA": "la madame",
+        "wordB": "pani"
+    },
+    {
+        "wordA": "le passager",
+        "wordB": "cestujúci"
+    },
+    {
+        "wordA": "la personne",
+        "wordB": "osoba"
+    },
+    {
+        "wordA": "la connaissance (personne)",
+        "wordB": "známy"
+    },
+    {
+        "wordA": "le collègue",
+        "wordB": "kolega"
+    },
+    {
+        "wordA": "l'élève",
+        "wordB": "žiak"
+    },
+    {
+        "wordA": "l'étudiant",
+        "wordB": "študent"
+    },
+    {
+        "wordA": "le professeur",
+        "wordB": "profesor"
+    },
+    {
+        "wordA": "le médecin",
+        "wordB": "lekár"
+    },
+    {
+        "wordA": "le locataire",
+        "wordB": "nájomník"
+    },
+    {
+        "wordA": "le propriétaire",
+        "wordB": "majiteľ"
+    },
+    {
+        "wordA": "le meilleur",
+        "wordB": "najlepší"
+    },
+    {
+        "wordA": "le pire",
+        "wordB": "najhorší"
+    },
+    {
+        "wordA": "l'organisation",
+        "wordB": "organizácia"
+    },
+    {
+        "wordA": "le rendez-vous",
+        "wordB": "stretnutie"
+    },
+    {
+        "wordA": "le message",
+        "wordB": "správa"
+    },
+    {
+        "wordA": "la discussion",
+        "wordB": "diskusia"
+    },
+    {
+        "wordA": "la vue",
+        "wordB": "výhľad"
+    },
+    {
+        "wordA": "la date",
+        "wordB": "dátum"
+    },
+    {
+        "wordA": "l'étape",
+        "wordB": "krok"
+    },
+    {
+        "wordA": "la compétence",
+        "wordB": "spôsobilosť"
+    },
+    {
+        "wordA": "l'information",
+        "wordB": "informácia"
+    },
+    {
+        "wordA": "la déclaration",
+        "wordB": "vyhlásenie"
+    },
+    {
+        "wordA": "l'inscription",
+        "wordB": "zápis"
+    },
+    {
+        "wordA": "le dessin",
+        "wordB": "kresba"
+    },
+    {
+        "wordA": "l'enregistrement",
+        "wordB": "záznam"
+    },
+    {
+        "wordA": "la réunion",
+        "wordB": "schôdza"
+    },
+    {
+        "wordA": "la consultation",
+        "wordB": "konzultácia"
+    },
+    {
+        "wordA": "l'exemple",
+        "wordB": "príklad"
+    },
+    {
+        "wordA": "le jeu",
+        "wordB": "hra"
+    },
+    {
+        "wordA": "l'utilisation",
+        "wordB": "použitie"
+    },
+    {
+        "wordA": "le choix",
+        "wordB": "voľba"
+    },
+    {
+        "wordA": "la méthode",
+        "wordB": "metóda"
+    },
+    {
+        "wordA": "le projet",
+        "wordB": "projekt"
+    },
+    {
+        "wordA": "le magasin",
+        "wordB": "obchod"
+    },
+    {
+        "wordA": "le cycle",
+        "wordB": "kolobeh"
+    },
+    {
+        "wordA": "la couleur",
+        "wordB": "farba"
+    },
+    {
+        "wordA": "la liste",
+        "wordB": "zoznam"
+    },
+    {
+        "wordA": "la croix",
+        "wordB": "kríž"
+    },
+    {
+        "wordA": "la vidéo",
+        "wordB": "video"
+    },
+    {
+        "wordA": "le problème",
+        "wordB": "problém"
+    },
+    {
+        "wordA": "la chute",
+        "wordB": "pád"
+    },
+    {
+        "wordA": "le cas",
+        "wordB": "prípad"
+    },
+    {
+        "wordA": "la situation",
+        "wordB": "situácia"
+    },
+    {
+        "wordA": "le modèle",
+        "wordB": "vzor"
+    },
+    {
+        "wordA": "l'île",
+        "wordB": "ostrov"
+    },
+    {
+        "wordA": "le vote",
+        "wordB": "hlas"
+    },
+    {
+        "wordA": "le livre",
+        "wordB": "kniha"
+    },
+    {
+        "wordA": "le mode",
+        "wordB": "režim"
+    },
+    {
+        "wordA": "la marque (entreprise)",
+        "wordB": "značka"
+    },
+    {
+        "wordA": "la lumière",
+        "wordB": "svetlo"
+    },
+    {
+        "wordA": "le devoir",
+        "wordB": "povinnosť"
+    },
+    {
+        "wordA": "la nature",
+        "wordB": "príroda"
+    },
+    {
+        "wordA": "la propriété",
+        "wordB": "majetok"
+    },
+    {
+        "wordA": "la présence",
+        "wordB": "prítomnosť"
+    },
+    {
+        "wordA": "la réservation",
+        "wordB": "rezervácia"
+    },
+    {
+        "wordA": "le nom",
+        "wordB": "meno"
+    },
+    {
+        "wordA": "la clé",
+        "wordB": "kľúč"
+    },
+    {
+        "wordA": "le séjour",
+        "wordB": "pobyt"
+    },
+    {
+        "wordA": "le cinéma",
+        "wordB": "kino"
+    },
+    {
+        "wordA": "la surprise",
+        "wordB": "prekvapenie"
+    },
+    {
+        "wordA": "le souhait",
+        "wordB": "želanie"
+    },
+    {
+        "wordA": "l'hôtel",
+        "wordB": "hotel"
+    },
+    {
+        "wordA": "la regle, code, norme",
+        "wordB": "pravidlo"
+    },
+    {
+        "wordA": "le code",
+        "wordB": "kód"
+    },
+    {
+        "wordA": "l'angle",
+        "wordB": "uhol"
+    },
+    {
+        "wordA": "la condition",
+        "wordB": "podmienka"
+    },
+    {
+        "wordA": "le trait, ligne",
+        "wordB": "čiara"
+    },
+    {
+        "wordA": "le signe, symbole",
+        "wordB": "znak"
+    },
+    {
+        "wordA": "l'instant, le moment",
+        "wordB": "chvíľa"
+    },
+    {
+        "wordA": "le point",
+        "wordB": "bod"
+    },
+    {
+        "wordA": "la signature",
+        "wordB": "podpis"
+    },
+    {
+        "wordA": "le départ",
+        "wordB": "odchod"
+    },
+    {
+        "wordA": "l'arrivée",
+        "wordB": "príchod"
+    },
+    {
+        "wordA": "le code postal",
+        "wordB": "poštové smerovacie číslo"
+    },
+    {
+        "wordA": "le nombre",
+        "wordB": "číslo"
+    },
+    {
+        "wordA": "le besoin",
+        "wordB": "potreba"
+    },
+    {
+        "wordA": "l'envie",
+        "wordB": "túžba"
+    },
+    {
+        "wordA": "la chagrin",
+        "wordB": "zármutok"
+    },
+    {
+        "wordA": "la douleur",
+        "wordB": "bolesť"
+    },
+    {
+        "wordA": "la joie, le plaisir",
+        "wordB": "radosť"
+    },
+    {
+        "wordA": "la tristesse",
+        "wordB": "smútok"
+    },
+    {
+        "wordA": "la fierté",
+        "wordB": "hrdosť"
+    },
+    {
+        "wordA": "l'honneur",
+        "wordB": "česť"
+    },
+    {
+        "wordA": "la honte",
+        "wordB": "hanba"
+    },
+    {
+        "wordA": "le mariage (cérémonie)",
+        "wordB": "svadba"
+    },
+    {
+        "wordA": "le divorce",
+        "wordB": "rozvod"
+    },
+    {
+        "wordA": "le métier",
+        "wordB": "zamestnanie"
+    },
+    {
+        "wordA": "la famille",
+        "wordB": "rodina"
+    },
+    {
+        "wordA": "la nationalité",
+        "wordB": "národnosť"
+    },
+    {
+        "wordA": "le prénom",
+        "wordB": "krstné meno"
+    },
+    {
+        "wordA": "le nom de famille",
+        "wordB": "priezvisko"
+    },
+    {
+        "wordA": "le lieu",
+        "wordB": "miesto"
+    },
+    {
+        "wordA": "l'erreur",
+        "wordB": "omyl"
+    },
+    {
+        "wordA": "la réussite, le succès",
+        "wordB": "úspech"
+    },
+    {
+        "wordA": "le classement",
+        "wordB": "poradie"
+    },
+    {
+        "wordA": "le fichier",
+        "wordB": "súbor"
+    },
+    {
+        "wordA": "le dossier",
+        "wordB": "priečinok"
+    },
+    {
+        "wordA": "le réseau",
+        "wordB": "sieť"
+    },
+    {
+        "wordA": "la connexion",
+        "wordB": "pripojenie"
+    },
+    {
+        "wordA": "le logiciel",
+        "wordB": "softvér"
+    },
+    {
+        "wordA": "la description",
+        "wordB": "opis"
+    },
+    {
+        "wordA": "la présentation",
+        "wordB": "predstavenie"
+    },
+    {
+        "wordA": "l'aide",
+        "wordB": "pomoc"
+    },
+    {
+        "wordA": "la fatigue",
+        "wordB": "únava"
+    },
+    {
+        "wordA": "l'énergie",
+        "wordB": "energia"
+    },
+    {
+        "wordA": "le sommeil",
+        "wordB": "spánok"
+    },
+    {
+        "wordA": "la fois",
+        "wordB": "raz"
+    },
+    {
+        "wordA": "le formulaire",
+        "wordB": "formulár"
+    },
+    {
+        "wordA": "la naissance",
+        "wordB": "narodenie"
+    },
+    {
+        "wordA": "l'arrêt",
+        "wordB": "zastavenie"
+    },
+    {
+        "wordA": "la santé",
+        "wordB": "zdravie"
+    },
+    {
+        "wordA": "l'hôpital",
+        "wordB": "nemocnica"
+    },
+    {
+        "wordA": "le piano",
+        "wordB": "klavír"
+    },
+    {
+        "wordA": "le contrôle (en classe)",
+        "wordB": "písomka"
+    },
+    {
+        "wordA": "l'essai, la tentative, l'expérience",
+        "wordB": "pokus"
+    },
+    {
+        "wordA": "le théâtre",
+        "wordB": "divadlo"
+    },
+    {
+        "wordA": "l'employé, le salarié",
+        "wordB": "zamestnanec"
+    },
+    {
+        "wordA": "la machine",
+        "wordB": "stroj"
+    },
+    {
+        "wordA": "l'intérieur",
+        "wordB": "vnútrajšok"
+    },
+    {
+        "wordA": "l'extérieur",
+        "wordB": "vonkajšok"
+    },
+    {
+        "wordA": "le moteur",
+        "wordB": "motor"
+    },
+    {
+        "wordA": "la volonté",
+        "wordB": "vôľa"
+    },
+    {
+        "wordA": "en avant",
+        "wordB": "dopredu"
+    },
+    {
+        "wordA": "en arrière",
+        "wordB": "dozadu"
+    },
+    {
+        "wordA": "à droite (direction)",
+        "wordB": "doprava"
+    },
+    {
+        "wordA": "à gauche (direction)",
+        "wordB": "doľava"
+    },
+    {
+        "wordA": "à l'avant",
+        "wordB": "vpredu"
+    },
+    {
+        "wordA": "à l'arrière",
+        "wordB": "vzadu"
+    },
+    {
+        "wordA": "à droite (emplacement)",
+        "wordB": "vpravo"
+    },
+    {
+        "wordA": "à gauche (emplacement)",
+        "wordB": "vľavo"
+    },
+    {
+        "wordA": "de rien",
+        "wordB": "nie je za čo"
+    },
+    {
+        "wordA": "enchanté",
+        "wordB": "teší ma"
+    },
+    {
+        "wordA": "désolé",
+        "wordB": "prepáč"
+    },
+    {
+        "wordA": "ensemble",
+        "wordB": "spolu"
+    },
+    {
+        "wordA": "séparément",
+        "wordB": "zvlášť"
+    },
+    {
+        "wordA": "rien",
+        "wordB": "nič"
+    },
+    {
+        "wordA": "juste (maintenant)",
+        "wordB": "práve"
+    },
+    {
+        "wordA": "juste (seulement)",
+        "wordB": "iba"
+    },
+    {
+        "wordA": "juste (assez)",
+        "wordB": "akurát"
+    },
+    {
+        "wordA": "couramment (usuellement)",
+        "wordB": "bežne"
+    },
+    {
+        "wordA": "en fait",
+        "wordB": "vlastne"
+    },
+    {
+        "wordA": "bientôt",
+        "wordB": "čoskoro"
+    },
+    {
+        "wordA": "louer (acheter)",
+        "wordB": "najať"
+    },
+    {
+        "wordA": "louer (vendre)",
+        "wordB": "prenajať"
+    },
+    {
+        "wordA": "souhaiter",
+        "wordB": "želať si"
+    },
+    {
+        "wordA": "déplacer",
+        "wordB": "posunúť"
+    },
+    {
+        "wordA": "se déplacer",
+        "wordB": "posunúť sa"
+    },
+    {
+        "wordA": "avancer",
+        "wordB": "posunúť sa vpred"
+    },
+    {
+        "wordA": "reculer",
+        "wordB": "cúvať"
+    },
+    {
+        "wordA": "monter",
+        "wordB": "stúpať"
+    },
+    {
+        "wordA": "descendre",
+        "wordB": "zostúpiť"
+    },
+    {
+        "wordA": "pousser",
+        "wordB": "sotiť"
+    },
+    {
+        "wordA": "tirer",
+        "wordB": "ťahať"
+    },
+    {
+        "wordA": "lever, soulever",
+        "wordB": "zdvihnúť"
+    },
+    {
+        "wordA": "se lever",
+        "wordB": "vstať"
+    },
+    {
+        "wordA": "se faire mal",
+        "wordB": "ublížiť si"
+    },
+    {
+        "wordA": "avoir honte",
+        "wordB": "hanbiť sa"
+    },
+    {
+        "wordA": "réjouir",
+        "wordB": "potešiť"
+    },
+    {
+        "wordA": "se réjouir",
+        "wordB": "tešiť sa"
+    },
+    {
+        "wordA": "fumer",
+        "wordB": "fajčiť"
+    },
+    {
+        "wordA": "interdire",
+        "wordB": "zakázať"
+    },
+    {
+        "wordA": "il loue (achète)",
+        "wordB": "najme"
+    },
+    {
+        "wordA": "il loue (vend)",
+        "wordB": "prenajme"
+    },
+    {
+        "wordA": "il souhaite",
+        "wordB": "želá si"
+    },
+    {
+        "wordA": "il déplace",
+        "wordB": "posunie"
+    },
+    {
+        "wordA": "il se déplace",
+        "wordB": "posunie sa"
+    },
+    {
+        "wordA": "il avance",
+        "wordB": "posunie sa vpred"
+    },
+    {
+        "wordA": "il recule",
+        "wordB": "cúva"
+    },
+    {
+        "wordA": "il monte",
+        "wordB": "stúpa"
+    },
+    {
+        "wordA": "il descend",
+        "wordB": "zostúpi"
+    },
+    {
+        "wordA": "il pousse",
+        "wordB": "sotí"
+    },
+    {
+        "wordA": "il tire",
+        "wordB": "ťahá"
+    },
+    {
+        "wordA": "il lève",
+        "wordB": "zdvihne"
+    },
+    {
+        "wordA": "il se lève",
+        "wordB": "vstane"
+    },
+    {
+        "wordA": "il se fait mal",
+        "wordB": "ublíži"
+    },
+    {
+        "wordA": "il a honte",
+        "wordB": "hanbí sa"
+    },
+    {
+        "wordA": "il réjouit",
+        "wordB": "poteší"
+    },
+    {
+        "wordA": "il se réjouit",
+        "wordB": "teší sa"
+    },
+    {
+        "wordA": "il fume",
+        "wordB": "fajčí"
+    },
+    {
+        "wordA": "il interdit",
+        "wordB": "zakáže"
+    },
+    {
+        "wordA": "choisir",
+        "wordB": "vybrať si"
+    },
+    {
+        "wordA": "élire",
+        "wordB": "voliť"
+    },
+    {
+        "wordA": "tutoyer",
+        "wordB": "tykať"
+    },
+    {
+        "wordA": "vouvoyer",
+        "wordB": "vykať"
+    },
+    {
+        "wordA": "s'assoir",
+        "wordB": "sadnúť si"
+    },
+    {
+        "wordA": "être debout",
+        "wordB": "stáť"
+    },
+    {
+        "wordA": "avoir le droit de",
+        "wordB": "mať právo"
+    },
+    {
+        "wordA": "imaginer",
+        "wordB": "predstaviť si"
+    },
+    {
+        "wordA": "voyager",
+        "wordB": "cestovať"
+    },
+    {
+        "wordA": "visiter",
+        "wordB": "navštíviť"
+    },
+    {
+        "wordA": "guérir",
+        "wordB": "uzdraviť sa"
+    },
+    {
+        "wordA": "célébrer",
+        "wordB": "oslavovať"
+    },
+    {
+        "wordA": "se peigner",
+        "wordB": "česať sa"
+    },
+    {
+        "wordA": "monter à cheval",
+        "wordB": "jazdiť na koni"
+    },
+    {
+        "wordA": "faire de la voile",
+        "wordB": "plachtiť"
+    },
+    {
+        "wordA": "espérer",
+        "wordB": "dúfať"
+    },
+    {
+        "wordA": "se changer",
+        "wordB": "prezliecť sa"
+    },
+    {
+        "wordA": "connecter",
+        "wordB": "pripojiť"
+    },
+    {
+        "wordA": "bouger",
+        "wordB": "hýbať sa"
+    },
+    {
+        "wordA": "il choisit",
+        "wordB": "vyberie si"
+    },
+    {
+        "wordA": "il élit",
+        "wordB": "volí"
+    },
+    {
+        "wordA": "il tutoie",
+        "wordB": "tyká"
+    },
+    {
+        "wordA": "il vouvoie",
+        "wordB": "vyká"
+    },
+    {
+        "wordA": "il s'assoit",
+        "wordB": "sadne si"
+    },
+    {
+        "wordA": "il est debout",
+        "wordB": "stojí"
+    },
+    {
+        "wordA": "il a le droit de",
+        "wordB": "má právo"
+    },
+    {
+        "wordA": "il imagine",
+        "wordB": "predstaví si"
+    },
+    {
+        "wordA": "il voyage",
+        "wordB": "cestuje"
+    },
+    {
+        "wordA": "il visite",
+        "wordB": "navštívi"
+    },
+    {
+        "wordA": "il guérit",
+        "wordB": "uzdraví sa"
+    },
+    {
+        "wordA": "il célèbre",
+        "wordB": "oslavuje"
+    },
+    {
+        "wordA": "il se peigne",
+        "wordB": "češe sa"
+    },
+    {
+        "wordA": "il monte (à cheval)",
+        "wordB": "jazdí na koni"
+    },
+    {
+        "wordA": "il fait de la voile",
+        "wordB": "plachtí"
+    },
+    {
+        "wordA": "il espère",
+        "wordB": "dúfa"
+    },
+    {
+        "wordA": "il se change",
+        "wordB": "prezlečie sa"
+    },
+    {
+        "wordA": "il connecte",
+        "wordB": "pripojí"
+    },
+    {
+        "wordA": "il bouge",
+        "wordB": "hýbe sa"
+    },
+    {
+        "wordA": "le mot",
+        "wordB": "slovo"
+    },
+    {
+        "wordA": "la valeur",
+        "wordB": "hodnota"
+    },
+    {
+        "wordA": "la phrase",
+        "wordB": "veta"
+    },
+    {
+        "wordA": "le texte",
+        "wordB": "text"
+    },
+    {
+        "wordA": "le paragraphe",
+        "wordB": "odsek"
+    },
+    {
+        "wordA": "le coin",
+        "wordB": "roh"
+    },
+    {
+        "wordA": "le bord",
+        "wordB": "kraj"
+    },
+    {
+        "wordA": "le centre",
+        "wordB": "stred"
+    },
+    {
+        "wordA": "la carte",
+        "wordB": "mapa"
+    },
+    {
+        "wordA": "la carte d'identité",
+        "wordB": "občiansky preukaz"
+    },
+    {
+        "wordA": "le passeport",
+        "wordB": "pas"
+    },
+    {
+        "wordA": "le billet",
+        "wordB": "lístok"
+    },
+    {
+        "wordA": "la banque",
+        "wordB": "banka"
+    },
+    {
+        "wordA": "l'argent",
+        "wordB": "peniaze"
+    },
+    {
+        "wordA": "le stade",
+        "wordB": "štadión"
+    },
+    {
+        "wordA": "le café (lieu)",
+        "wordB": "kaviareň"
+    },
+    {
+        "wordA": "l'entrée",
+        "wordB": "vchod"
+    },
+    {
+        "wordA": "la sortie",
+        "wordB": "východ"
+    },
+    {
+        "wordA": "les bagages",
+        "wordB": "batožina"
+    },
+    {
+        "wordA": "le retard",
+        "wordB": "meškanie"
+    },
+    {
+        "wordA": "les urgences",
+        "wordB": "urgent"
+    },
+    {
+        "wordA": "le serveur",
+        "wordB": "časník"
+    },
+    {
+        "wordA": "l'addition",
+        "wordB": "učet"
+    },
+    {
+        "wordA": "le pourboire",
+        "wordB": "tringelt"
+    },
+    {
+        "wordA": "la place (lieu)",
+        "wordB": "námestie"
+    },
+    {
+        "wordA": "le musée",
+        "wordB": "múzeum"
+    },
+    {
+        "wordA": "le hasard",
+        "wordB": "náhoda"
+    },
+    {
+        "wordA": "le nord",
+        "wordB": "sever"
+    },
+    {
+        "wordA": "le sud",
+        "wordB": "juh"
+    },
+    {
+        "wordA": "l'est",
+        "wordB": "východ"
+    },
+    {
+        "wordA": "l'ouest",
+        "wordB": "západ"
+    },
+    {
+        "wordA": "le gramme",
+        "wordB": "gram"
+    },
+    {
+        "wordA": "le kilo",
+        "wordB": "kilo"
+    },
+    {
+        "wordA": "le litre",
+        "wordB": "liter"
+    },
+    {
+        "wordA": "les vacances",
+        "wordB": "prázdniny"
+    },
+    {
+        "wordA": "le coiffeur",
+        "wordB": "kaderník"
+    },
+    {
+        "wordA": "le cuisinier",
+        "wordB": "kuchár"
+    },
+    {
+        "wordA": "l'enseignant",
+        "wordB": "učiteľ"
+    },
+    {
+        "wordA": "le journaliste",
+        "wordB": "novinár"
+    },
+    {
+        "wordA": "le policier",
+        "wordB": "policajt"
+    },
+    {
+        "wordA": "le lycée",
+        "wordB": "stredná škola"
+    },
+    {
+        "wordA": "l'étranger (personne)",
+        "wordB": "cudzinec"
+    },
+    {
+        "wordA": "l'étranger (pays)",
+        "wordB": "zahraničie"
+    },
+    {
+        "wordA": "l'élection",
+        "wordB": "voľby"
+    },
+    {
+        "wordA": "la campagne (rurale)",
+        "wordB": "vidiek"
+    },
+    {
+        "wordA": "la campagne (d'information)",
+        "wordB": "kampaň"
+    },
+    {
+        "wordA": "la politique",
+        "wordB": "politika"
+    },
+    {
+        "wordA": "le parti",
+        "wordB": "strana"
+    },
+    {
+        "wordA": "calendrier",
+        "wordB": "kalendár"
+    },
+    {
+        "wordA": "l'entreprise",
+        "wordB": "podnik"
+    },
+    {
+        "wordA": "le président",
+        "wordB": "prezident"
+    },
+    {
+        "wordA": "le salaire",
+        "wordB": "mzda"
+    },
+    {
+        "wordA": "la promotion (avancement)",
+        "wordB": "povýšenie"
+    },
+    {
+        "wordA": "la publicité",
+        "wordB": "reklama"
+    },
+    {
+        "wordA": "l'expert",
+        "wordB": "odbordník"
+    },
+    {
+        "wordA": "l'expertise",
+        "wordB": "odbordnosť"
+    },
+    {
+        "wordA": "la maîtrise",
+        "wordB": "ovládanie"
+    },
+    {
+        "wordA": "la formation",
+        "wordB": "vzdelávanie"
+    },
+    {
+        "wordA": "la carrière",
+        "wordB": "kariéra"
+    },
+    {
+        "wordA": "la nature",
+        "wordB": "príroda"
+    },
+    {
+        "wordA": "la montagne",
+        "wordB": "hory"
+    },
+    {
+        "wordA": "l'arbre",
+        "wordB": "strom"
+    },
+    {
+        "wordA": "la fleur",
+        "wordB": "kvet"
+    },
+    {
+        "wordA": "l'herbe",
+        "wordB": "tráva"
+    },
+    {
+        "wordA": "la plante",
+        "wordB": "rastlina"
+    },
+    {
+        "wordA": "le pot (de fleurs)",
+        "wordB": "kvetináč"
+    },
+    {
+        "wordA": "la feuille (d'arbre)",
+        "wordB": "list"
+    },
+    {
+        "wordA": "le tronc",
+        "wordB": "kmeň"
+    },
+    {
+        "wordA": "la branche",
+        "wordB": "konár"
+    },
+    {
+        "wordA": "l'écorce",
+        "wordB": "kôra"
+    },
+    {
+        "wordA": "le pollen",
+        "wordB": "peľ"
+    },
+    {
+        "wordA": "le pétale",
+        "wordB": "lupienok"
+    },
+    {
+        "wordA": "la rivière",
+        "wordB": "rieka"
+    },
+    {
+        "wordA": "le sable",
+        "wordB": "piesok"
+    },
+    {
+        "wordA": "la roche",
+        "wordB": "skala"
+    },
+    {
+        "wordA": "le bois",
+        "wordB": "drevo"
+    },
+    {
+        "wordA": "la brique",
+        "wordB": "tehla"
+    },
+    {
+        "wordA": "le béton",
+        "wordB": "betón"
+    },
+    {
+        "wordA": "le papier",
+        "wordB": "papier"
+    },
+    {
+        "wordA": "le carton",
+        "wordB": "kartón"
+    },
+    {
+        "wordA": "le métal",
+        "wordB": "kov"
+    },
+    {
+        "wordA": "le fer",
+        "wordB": "železo"
+    },
+    {
+        "wordA": "l'acier",
+        "wordB": "oceľ"
+    },
+    {
+        "wordA": "la mer",
+        "wordB": "more"
+    },
+    {
+        "wordA": "l'océan",
+        "wordB": "oceán"
+    },
+    {
+        "wordA": "le ciel",
+        "wordB": "obloha"
+    },
+    {
+        "wordA": "l'étoile",
+        "wordB": "hviezda"
+    },
+    {
+        "wordA": "le soleil",
+        "wordB": "slnko"
+    },
+    {
+        "wordA": "la lune",
+        "wordB": "mesiac"
+    },
+    {
+        "wordA": "le tissu",
+        "wordB": "látka"
+    },
+    {
+        "wordA": "la colline",
+        "wordB": "kopec"
+    },
+    {
+        "wordA": "la terre",
+        "wordB": "zem"
+    },
+    {
+        "wordA": "le champ",
+        "wordB": "pole"
+    },
+    {
+        "wordA": "la forêt",
+        "wordB": "les"
+    },
+    {
+        "wordA": "la flaque",
+        "wordB": "mláka"
+    },
+    {
+        "wordA": "la pente",
+        "wordB": "svah"
+    },
+    {
+        "wordA": "le sommet",
+        "wordB": "vrch"
+    },
+    {
+        "wordA": "la falaise",
+        "wordB": "útes"
+    },
+    {
+        "wordA": "le désert",
+        "wordB": "púšť"
+    },
+    {
+        "wordA": "la plage",
+        "wordB": "pláž"
+    },
+    {
+        "wordA": "la vague",
+        "wordB": "vlna"
+    },
+    {
+        "wordA": "le ruisseau",
+        "wordB": "potok"
+    },
+    {
+        "wordA": "le jardin",
+        "wordB": "záhrada"
+    },
+    {
+        "wordA": "le buisson",
+        "wordB": "krík"
+    },
+    {
+        "wordA": "la racine",
+        "wordB": "koreň"
+    },
+    {
+        "wordA": "le champignon",
+        "wordB": "huba"
+    },
+    {
+        "wordA": "la vallée",
+        "wordB": "údolie"
+    },
+    {
+        "wordA": "la tige",
+        "wordB": "stonka"
+    },
+    {
+        "wordA": "la ruche",
+        "wordB": "úľ"
+    },
+    {
+        "wordA": "le vent",
+        "wordB": "vietor"
+    },
+    {
+        "wordA": "le nuage",
+        "wordB": "mrak"
+    },
+    {
+        "wordA": "l'éclair",
+        "wordB": "blesk"
+    },
+    {
+        "wordA": "le tonnerre",
+        "wordB": "hrom"
+    },
+    {
+        "wordA": "le temps (météo)",
+        "wordB": "počasie"
+    },
+    {
+        "wordA": "la tempête",
+        "wordB": "búrka"
+    },
+    {
+        "wordA": "la tornade",
+        "wordB": "tornádo"
+    },
+    {
+        "wordA": "le cyclone",
+        "wordB": "cyklón"
+    },
+    {
+        "wordA": "la pluie",
+        "wordB": "dážď"
+    },
+    {
+        "wordA": "la grêle",
+        "wordB": "krúpy"
+    },
+    {
+        "wordA": "continuer",
+        "wordB": "pokračovať"
+    },
+    {
+        "wordA": "lécher",
+        "wordB": "lizáť"
+    },
+    {
+        "wordA": "mordre",
+        "wordB": "hrýzť"
+    },
+    {
+        "wordA": "baver",
+        "wordB": "slintať"
+    },
+    {
+        "wordA": "bailler",
+        "wordB": "zívať"
+    },
+    {
+        "wordA": "crier",
+        "wordB": "kričať"
+    },
+    {
+        "wordA": "aboyer",
+        "wordB": "štekať"
+    },
+    {
+        "wordA": "miauler",
+        "wordB": "mňaučať"
+    },
+    {
+        "wordA": "murmurer",
+        "wordB": "hučať"
+    },
+    {
+        "wordA": "soupirer",
+        "wordB": "vzdýchnuť"
+    },
+    {
+        "wordA": "respirer",
+        "wordB": "dýchať"
+    },
+    {
+        "wordA": "inspirer",
+        "wordB": "vdýchnuť"
+    },
+    {
+        "wordA": "expirer",
+        "wordB": "vydýchnuť"
+    },
+    {
+        "wordA": "tousser",
+        "wordB": "kašlať"
+    },
+    {
+        "wordA": "éternuer",
+        "wordB": "kýchnuť"
+    },
+    {
+        "wordA": "avaler",
+        "wordB": "prehltnúť"
+    },
+    {
+        "wordA": "vomir",
+        "wordB": "vracať"
+    },
+    {
+        "wordA": "cracher",
+        "wordB": "pľuť"
+    },
+    {
+        "wordA": "embrasser",
+        "wordB": "pobozkať"
+    },
+    {
+        "wordA": "pincer",
+        "wordB": "štipnúť"
+    },
+    {
+        "wordA": "il continue",
+        "wordB": "pokračuje"
+    },
+    {
+        "wordA": "il lèche",
+        "wordB": "líže"
+    },
+    {
+        "wordA": "il mord",
+        "wordB": "hryzie"
+    },
+    {
+        "wordA": "il bave",
+        "wordB": "slintá"
+    },
+    {
+        "wordA": "il baille",
+        "wordB": "zíva"
+    },
+    {
+        "wordA": "il crie",
+        "wordB": "kričí"
+    },
+    {
+        "wordA": "il aboie",
+        "wordB": "šteká"
+    },
+    {
+        "wordA": "il miaule",
+        "wordB": "mňaučí"
+    },
+    {
+        "wordA": "il murmure",
+        "wordB": "hučí"
+    },
+    {
+        "wordA": "il soupire",
+        "wordB": "vzdýchne"
+    },
+    {
+        "wordA": "il respire",
+        "wordB": "dýcha"
+    },
+    {
+        "wordA": "il inspire",
+        "wordB": "vdýchne"
+    },
+    {
+        "wordA": "il expire",
+        "wordB": "vydýchne"
+    },
+    {
+        "wordA": "il tousse",
+        "wordB": "kašle"
+    },
+    {
+        "wordA": "il éternue",
+        "wordB": "kýchne"
+    },
+    {
+        "wordA": "il avale",
+        "wordB": "prehltne"
+    },
+    {
+        "wordA": "il vomit",
+        "wordB": "vracá"
+    },
+    {
+        "wordA": "il crache",
+        "wordB": "pľuje"
+    },
+    {
+        "wordA": "il embrasse",
+        "wordB": "pobozká"
+    },
+    {
+        "wordA": "il pince",
+        "wordB": "štipne"
+    },
+    {
+        "wordA": "mon",
+        "wordB": "môj"
+    },
+    {
+        "wordA": "ton",
+        "wordB": "tvoj"
+    },
+    {
+        "wordA": "son (à lui)",
+        "wordB": "jeho"
+    },
+    {
+        "wordA": "son (à elle)",
+        "wordB": "jej"
+    },
+    {
+        "wordA": "notre",
+        "wordB": "náš"
+    },
+    {
+        "wordA": "votre",
+        "wordB": "váš"
+    },
+    {
+        "wordA": "leur",
+        "wordB": "ich"
+    },
+    {
+        "wordA": "aucun",
+        "wordB": "žiadny"
+    },
+    {
+        "wordA": "tout droit",
+        "wordB": "rovno"
+    },
+    {
+        "wordA": "à l'intérieur",
+        "wordB": "vnútri"
+    },
+    {
+        "wordA": "dehors",
+        "wordB": "von"
+    },
+    {
+        "wordA": "à pied",
+        "wordB": "pešo"
+    },
+    {
+        "wordA": "continuellement",
+        "wordB": "plynulo"
+    },
+    {
+        "wordA": "seulement",
+        "wordB": "len"
+    },
+    {
+        "wordA": "à qui",
+        "wordB": "či"
+    },
+    {
+        "wordA": "la poussière",
+        "wordB": "prach"
+    },
+    {
+        "wordA": "l'aspirateur",
+        "wordB": "výsavač"
+    },
+    {
+        "wordA": "la roue",
+        "wordB": "koleso"
+    },
+    {
+        "wordA": "le pneu",
+        "wordB": "pneumatika"
+    },
+    {
+        "wordA": "le volant",
+        "wordB": "volant"
+    },
+    {
+        "wordA": "le pare-brise",
+        "wordB": "predné sklo"
+    },
+    {
+        "wordA": "la remorque",
+        "wordB": "ťahanie"
+    },
+    {
+        "wordA": "la paix",
+        "wordB": "mier"
+    },
+    {
+        "wordA": "la guerre",
+        "wordB": "vojna"
+    },
+    {
+        "wordA": "la bataille",
+        "wordB": "bitka"
+    },
+    {
+        "wordA": "l'armée",
+        "wordB": "armáda"
+    },
+    {
+        "wordA": "le soldat",
+        "wordB": "vojak"
+    },
+    {
+        "wordA": "le pistolet",
+        "wordB": "pištoľ"
+    },
+    {
+        "wordA": "le fusil",
+        "wordB": "puška"
+    },
+    {
+        "wordA": "la mitraillette",
+        "wordB": "samopal"
+    },
+    {
+        "wordA": "l'épée",
+        "wordB": "meč"
+    },
+    {
+        "wordA": "le bouclier",
+        "wordB": "záštita"
+    },
+    {
+        "wordA": "l'armure",
+        "wordB": "zbroj"
+    },
+    {
+        "wordA": "la protection",
+        "wordB": "ochrana"
+    },
+    {
+        "wordA": "la botte",
+        "wordB": "otep"
+    },
+    {
+        "wordA": "prochain",
+        "wordB": "budúci"
+    },
+    {
+        "wordA": "léger, facile",
+        "wordB": "ľahký"
+    },
+    {
+        "wordA": "lourd, difficile",
+        "wordB": "ťažký"
+    },
+    {
+        "wordA": "exigeant, difficile",
+        "wordB": "náročný"
+    },
+    {
+        "wordA": "fort",
+        "wordB": "silný"
+    },
+    {
+        "wordA": "faible",
+        "wordB": "slabý"
+    },
+    {
+        "wordA": "rapide",
+        "wordB": "rýchly"
+    },
+    {
+        "wordA": "lent",
+        "wordB": "pomalý"
+    },
+    {
+        "wordA": "simple",
+        "wordB": "jednoduchý"
+    },
+    {
+        "wordA": "compliqué (à comprendre)",
+        "wordB": "komplikovaný"
+    },
+    {
+        "wordA": "compliqué (complexe)",
+        "wordB": "zložitý"
+    },
+    {
+        "wordA": "complexe",
+        "wordB": "komplexný"
+    },
+    {
+        "wordA": "rond",
+        "wordB": "guľatý"
+    },
+    {
+        "wordA": "plat",
+        "wordB": "plochý"
+    },
+    {
+        "wordA": "bombé",
+        "wordB": "vypuklý"
+    },
+    {
+        "wordA": "gras, gros",
+        "wordB": "tučný"
+    },
+    {
+        "wordA": "se coucher",
+        "wordB": "ľahnúť"
+    },
+    {
+        "wordA": "préoccuper",
+        "wordB": "obsadiť"
+    },
+    {
+        "wordA": "s'occuper de",
+        "wordB": "starať sa"
+    },
+    {
+        "wordA": "rendre",
+        "wordB": "vrátiť"
+    },
+    {
+        "wordA": "revenir",
+        "wordB": "znovu prísť"
+    },
+    {
+        "wordA": "retourner",
+        "wordB": "obrátiť"
+    },
+    {
+        "wordA": "garder",
+        "wordB": "sťážiť"
+    },
+    {
+        "wordA": "rester",
+        "wordB": "zostať"
+    },
+    {
+        "wordA": "il se couche",
+        "wordB": "ľahne"
+    },
+    {
+        "wordA": "il préoccupe",
+        "wordB": "obsadí"
+    },
+    {
+        "wordA": "il occupe",
+        "wordB": "stará sa"
+    },
+    {
+        "wordA": "il rend",
+        "wordB": "vratí"
+    },
+    {
+        "wordA": "il revient",
+        "wordB": "znovu príde"
+    },
+    {
+        "wordA": "il retourne",
+        "wordB": "obráti"
+    },
+    {
+        "wordA": "il garde",
+        "wordB": "sťáži"
+    },
+    {
+        "wordA": "il reste",
+        "wordB": "zostane"
+    },
+    {
+        "wordA": "la vérité",
+        "wordB": "pravda"
+    },
+    {
+        "wordA": "le mensonge",
+        "wordB": "lož"
+    },
+    {
+        "wordA": "la possibilité",
+        "wordB": "možnosť"
+    },
+    {
+        "wordA": "la simplicité",
+        "wordB": "jednoduchosť"
+    },
+    {
+        "wordA": "la difficulté",
+        "wordB": "ťažkosť"
+    },
+    {
+        "wordA": "le poids",
+        "wordB": "váha"
+    },
+    {
+        "wordA": "la taille",
+        "wordB": "veľkosť"
+    },
+    {
+        "wordA": "la température",
+        "wordB": "teplota"
+    },
+    {
+        "wordA": "la distance",
+        "wordB": "vzdialenosť"
+    },
+    {
+        "wordA": "l'écart",
+        "wordB": "odchýlka"
+    },
+    {
+        "wordA": "la largeur",
+        "wordB": "šírka"
+    },
+    {
+        "wordA": "la longueur",
+        "wordB": "dlžka"
+    },
+    {
+        "wordA": "la hauteur",
+        "wordB": "výška"
+    },
+    {
+        "wordA": "la profondeur",
+        "wordB": "hľbka"
+    },
+    {
+        "wordA": "le volume",
+        "wordB": "objem"
+    },
+    {
+        "wordA": "la surface",
+        "wordB": "povrch"
+    },
+    {
+        "wordA": "le périmètre",
+        "wordB": "obvod"
+    },
+    {
+        "wordA": "la circonférence",
+        "wordB": "okruh"
+    },
+    {
+        "wordA": "le tour",
+        "wordB": "prehliadka"
+    },
+    {
+        "wordA": "le pivot",
+        "wordB": "čap"
+    },
+    {
+        "wordA": "le cercle",
+        "wordB": "kruh"
+    },
+    {
+        "wordA": "le disque",
+        "wordB": "disk"
+    },
+    {
+        "wordA": "la ligne",
+        "wordB": "línia"
+    },
+    {
+        "wordA": "le triangle",
+        "wordB": "trojuholník"
+    },
+    {
+        "wordA": "le carré",
+        "wordB": "štvorec"
+    },
+    {
+        "wordA": "le rectangle",
+        "wordB": "obdľžnik"
+    },
+    {
+        "wordA": "le pentagone",
+        "wordB": "päťuholník"
+    },
+    {
+        "wordA": "l'hexagone",
+        "wordB": "šesťuholník"
+    },
+    {
+        "wordA": "le losange",
+        "wordB": "kosoštvorec"
+    },
+    {
+        "wordA": "l'ovale",
+        "wordB": "ovál"
+    },
+    {
+        "wordA": "le cube",
+        "wordB": "kocka"
+    },
+    {
+        "wordA": "le sommet",
+        "wordB": "vrchol"
+    },
+    {
+        "wordA": "l'arête",
+        "wordB": "hrana"
+    },
+    {
+        "wordA": "la diagonale",
+        "wordB": "uhlopriečka"
+    },
+    {
+        "wordA": "la bosse",
+        "wordB": "hrb"
+    },
+    {
+        "wordA": "le weekend",
+        "wordB": "víkend"
+    },
+    {
+        "wordA": "le devoir (à rendre)",
+        "wordB": "úloha"
+    },
+    {
+        "wordA": "le bateau",
+        "wordB": "loď"
+    }
+]
