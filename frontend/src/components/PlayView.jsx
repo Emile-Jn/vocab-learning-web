@@ -45,6 +45,7 @@ export default function PlayView() {
 
   const inputRef = useRef(null);
   const hintTimerRef = useRef(null);
+  const advanceTimerRef = useRef(null);
 
   const determinants = ["der", "die", "das"];
 
@@ -78,11 +79,12 @@ export default function PlayView() {
   };
 
   // Start game / quiz
-  const startGame = () => {
-    if (!selectedLanguage) return;
+  const startGame = (langOverride) => {
+    const lang = langOverride || selectedLanguage;
+    if (!lang) return;
     
     // 1. Refresh words from state
-    const langWords = words[selectedLanguage] || [];
+    const langWords = words[lang] || [];
     if (langWords.length === 0) {
       alert("This language has no vocab yet. Add vocab in the Words section.");
       return;
@@ -130,7 +132,7 @@ export default function PlayView() {
     if (!currentWord || showHint || isCheckingAnswer) return;
 
     setIsCheckingAnswer(true);
-    setTimeout(() => setIsCheckingAnswer(false), 500);
+    setTimeout(() => setIsCheckingAnswer(false), 2000);
 
     const correctAnswer = currentWord.wordPair.wordB;
     const isCorrect = userInput.trim() === correctAnswer.trim();
@@ -138,26 +140,27 @@ export default function PlayView() {
     if (isCorrect) {
       playSound("applepay");
       
-      let nextScore = score;
       if (!currentWord.hintShown) {
-        nextScore += 1;
-        setScore(nextScore);
+        setScore(prev => prev + 1);
         // Log correct first try
         logAction(selectedLanguage, currentWord.wordPair, true);
       }
 
-      let nextProgress = progress;
       if (canProgress) {
-        nextProgress += 1;
-        setProgress(nextProgress);
+        setProgress(prev => prev + 1);
       } else {
         setCanProgress(true);
       }
 
       setFeedbackColor("feedback-correct");
       setFeedbackText("Correct!");
-      setTimeout(() => setFeedbackText(null), 1000);
-      nextWord();
+      if (inputRef.current) inputRef.current.select();
+
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = setTimeout(() => {
+        setFeedbackText(null);
+        nextWord();
+      }, 1500);
     } else {
       playSound("wrong");
       setFeedbackColor("feedback-incorrect");
@@ -188,7 +191,7 @@ export default function PlayView() {
         setFeedbackText("Try again!");
       }
 
-      setUserInput("");
+      if (inputRef.current) inputRef.current.select();
       setTimeout(() => setFeedbackText(null), 1000);
     }
   };
@@ -245,6 +248,8 @@ export default function PlayView() {
       if (e.key.toLowerCase() === 'j' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         triggerShowHint();
+      } else if (e.key === 'Enter' && !isInput && !currentWord) {
+        startGame();
       } else if (e.key.toLowerCase() === 's' && !isInput && !currentWord) {
         setSelectedLanguage(null);
       } else if (e.key.toLowerCase() === 'n' && !isInput && !currentWord) {
@@ -255,9 +260,16 @@ export default function PlayView() {
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
     };
   }, [currentWord, wordPairsToReview, showHint, isCheckingAnswer, wordSpacing, hintTime, selectedLanguage]);
+
+  // Clean up timers on unmount only (not on every re-render)
+  useEffect(() => {
+    return () => {
+      if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    };
+  }, []);
 
   return (
     <div className="tab-container play-tab">
@@ -283,6 +295,7 @@ export default function PlayView() {
                       alert("This language has no vocab yet. Add vocab in the Words section.");
                     } else {
                       setSelectedLanguage(lang);
+                      startGame(lang);
                     }
                   }}
                 >

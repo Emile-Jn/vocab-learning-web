@@ -143,7 +143,8 @@ export function AppDataProvider({ children }) {
   });
   const [listSize, setListSize] = useState(() => {
     const val = localStorage.getItem("vocab_listSize");
-    return val === null ? 20 : parseInt(val, 10);
+    const parsed = val === null ? 20 : parseInt(val, 10);
+    return parsed >= 5 ? parsed : 20;
   });
   const [hintTime, setHintTime] = useState(() => {
     const val = localStorage.getItem("vocab_hintTime");
@@ -366,7 +367,6 @@ export function AppDataProvider({ children }) {
       ...prev,
       [language]: prev[language].map(w => w.id === wordPair.id ? updatedWordPair : w)
     }));
-    await refreshData();
   };
 
   const importWordPairs = async (language, list) => {
