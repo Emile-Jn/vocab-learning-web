@@ -1,7 +1,43 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAppData } from '../context/AppDataContext';
+import { db } from '../utils/db';
 import StatsView from './StatsView';
-import { Play, Volume2, VolumeX, RefreshCw, Plus, Trash2, RotateCcw, AlertTriangle } from 'lucide-react';
+import { Play, Plus, Trash2, RotateCcw } from "lucide-react";
+
+// localStorage helpers for quiz state persistence
+const QUIZ_STATE_KEY = "vocab_quizState";
+
+const loadQuizState = () => {
+  try {
+    const saved = localStorage.getItem(QUIZ_STATE_KEY);
+    if (saved) {
+      const state = JSON.parse(saved);
+      // Validate that the saved state has the required fields
+      if (state.currentWord && state.wordPairsToReview && state.selectedLanguage) {
+        return state;
+      }
+    }
+  } catch {
+    // Ignore parse errors
+  }
+  return null;
+};
+
+const saveQuizState = (state) => {
+  try {
+    localStorage.setItem(QUIZ_STATE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage errors
+  }
+};
+
+const clearQuizState = () => {
+  try {
+    localStorage.removeItem(QUIZ_STATE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+};
 
 export default function PlayView() {
   const {
@@ -11,7 +47,6 @@ export default function PlayView() {
     selectedLanguage,
     setSelectedLanguage,
     soundOn,
-    setSoundOn,
     wordSpacing,
     listSize,
     hintTime,
@@ -23,15 +58,18 @@ export default function PlayView() {
     refreshData
   } = useAppData();
 
-  // Quiz state
-  const [currentWord, setCurrentWord] = useState(null); // { wordPair, hintShown }
+  // Load saved quiz state from localStorage
+  const savedQuizState = loadQuizState();
+
+  // Quiz state - initialize from localStorage if available
+  const [currentWord, setCurrentWord] = useState(savedQuizState?.currentWord || null);
   const [userInput, setUserInput] = useState("");
-  const [score, setScore] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [maxProgress, setMaxProgress] = useState(20);
+  const [score, setScore] = useState(savedQuizState?.score || 0);
+  const [progress, setProgress] = useState(savedQuizState?.progress || 0);
+  const [maxProgress, setMaxProgress] = useState(savedQuizState?.maxProgress || 20);
   const [showHint, setShowHint] = useState(false);
   const [canProgress, setCanProgress] = useState(true);
-  const [wordPairsToReview, setWordPairsToReview] = useState([]);
+  const [wordPairsToReview, setWordPairsToReview] = useState(savedQuizState?.wordPairsToReview || []);
   const [feedbackText, setFeedbackText] = useState(null);
   const [feedbackColor, setFeedbackColor] = useState("green");
   const [isCheckingAnswer, setIsCheckingAnswer] = useState(false);
@@ -48,6 +86,32 @@ export default function PlayView() {
   const advanceTimerRef = useRef(null);
 
   const determinants = ["der", "die", "das"];
+
+  // Save quiz state to localStorage whenever it changes
+  useEffect(() => {
+    // Only save if there's an active quiz (currentWord exists). A finished
+    // quiz (currentWord === null) must be cleared from storage, otherwise
+    // navigating away and back would resurrect it with leftover words.
+    if (currentWord && selectedLanguage) {
+      saveQuizState({
+        currentWord,
+        wordPairsToReview,
+        score,
+        progress,
+        maxProgress,
+        selectedLanguage
+      });
+    } else {
+      clearQuizState();
+    }
+  }, [currentWord, wordPairsToReview, score, progress, maxProgress, selectedLanguage]);
+
+  // Restore selectedLanguage from saved quiz state if not set
+  useEffect(() => {
+    if (!selectedLanguage && savedQuizState?.selectedLanguage) {
+      setSelectedLanguage(savedQuizState.selectedLanguage);
+    }
+  }, []); // Only run on mount
 
   // Play Sound helper
   const playSound = (soundName) => {
@@ -79,12 +143,23 @@ export default function PlayView() {
   };
 
   // Start game / quiz
-  const startGame = (langOverride) => {
+  const startGame = async (langOverride) => {
     const lang = langOverride || selectedLanguage;
     if (!lang) return;
     
-    // 1. Refresh words from state
-    const langWords = words[lang] || [];
+    // Clear any saved quiz state when starting a new quiz
+    clearQuizState();
+    
+    // 1. Fetch fresh data from database to ensure we have latest words
+    let langWords = [];
+    try {
+      const data = await db.getData();
+      langWords = data.words[lang] || [];
+    } catch {
+      // If fetch fails, fall back to context words
+      langWords = words[lang] || [];
+    }
+    
     if (langWords.length === 0) {
       alert("This language has no vocab yet. Add vocab in the Words section.");
       return;
@@ -157,9 +232,9 @@ export default function PlayView() {
       if (inputRef.current) inputRef.current.select();
 
       if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      nextWord();
       advanceTimerRef.current = setTimeout(() => {
         setFeedbackText(null);
-        nextWord();
       }, 1500);
     } else {
       playSound("wrong");
@@ -204,30 +279,29 @@ export default function PlayView() {
     // Log wrong action
     logAction(selectedLanguage, currentWord.wordPair, false);
 
+    // Re-insert the current word `wordSpacing` positions ahead in the queue
+    // so the user must translate it again a few words later.
+    setWordPairsToReview(prev => {
+      if (!prev) return prev;
+      const insertIndex = Math.min(Math.max(wordSpacing - 1, 0), prev.length);
+      const reinserted = { ...currentWord, hintShown: false };
+      const next = [...prev];
+      next.splice(insertIndex, 0, reinserted);
+      return next;
+    });
+
     if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
-    
+
     hintTimerRef.current = setTimeout(() => {
       setShowHint(false);
-      
-      const updatedWord = {
-        ...currentWord,
-        hintShown: true
-      };
-
-      setCanProgress(false); // Repeated word won't count as progress
-
-      // Insert word back into review queue at wordSpacing index
-      const newReviewQueue = [...wordPairsToReview];
-      if (wordSpacing >= newReviewQueue.length) {
-        newReviewQueue.push(updatedWord);
-      } else {
-        newReviewQueue.splice(wordSpacing, 0, updatedWord);
-      }
-
-      setWordPairsToReview(newReviewQueue);
-      nextWord(newReviewQueue);
-
-      // Restore focus to input
+      // Mark the word as having had the hint shown so the score isn't
+      // incremented when the user eventually answers correctly.
+      setCurrentWord(prev => prev ? { ...prev, hintShown: true } : prev);
+      // This word pair won't count as progress because it will be repeated;
+      // the re-inserted copy later counts toward progress if answered
+      // correctly without showing the hint again.
+      setCanProgress(false);
+      // Restore focus to input so the user can type
       if (inputRef.current) inputRef.current.focus();
     }, hintTime * 1000);
   };
@@ -248,9 +322,8 @@ export default function PlayView() {
       if (e.key.toLowerCase() === 'j' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         triggerShowHint();
-      } else if (e.key === 'Enter' && !isInput && !currentWord) {
-        startGame();
       } else if (e.key.toLowerCase() === 's' && !isInput && !currentWord) {
+        clearQuizState();
         setSelectedLanguage(null);
       } else if (e.key.toLowerCase() === 'n' && !isInput && !currentWord) {
         startGame();
@@ -289,8 +362,16 @@ export default function PlayView() {
                 <button
                   key={lang}
                   className="btn btn-language glow-hover"
-                  onClick={() => {
-                    const langWords = words[lang] || [];
+                  onClick={async () => {
+                    // Fetch fresh words from database
+                    let langWords = [];
+                    try {
+                      const data = await db.getData();
+                      langWords = data.words[lang] || [];
+                    } catch {
+                      langWords = words[lang] || [];
+                    }
+                    
                     if (langWords.length === 0) {
                       alert("This language has no vocab yet. Add vocab in the Words section.");
                     } else {
@@ -409,6 +490,14 @@ export default function PlayView() {
                     Show Answer (⌘+J)
                   </button>
                 </div>
+
+                <button
+                  className="btn btn-restart"
+                  onClick={() => startGame()}
+                  title="Restart quiz"
+                >
+                  <RotateCcw size={18} />
+                </button>
               </div>
             ) : (
               /* QUIZ END / RESULTS SCREEN */
@@ -420,10 +509,11 @@ export default function PlayView() {
                 </div>
 
                 <div className="results-actions">
-                  <button className="btn btn-primary btn-large" onClick={startGame}>
+                  <button className="btn btn-primary btn-large" onClick={() => startGame()}>
                     <Play size={18} fill="currentColor" /> Start New Quiz
                   </button>
                   <button className="btn btn-secondary btn-large" onClick={() => {
+                    clearQuizState();
                     setSelectedLanguage(null);
                     setProgress(0);
                   }}>

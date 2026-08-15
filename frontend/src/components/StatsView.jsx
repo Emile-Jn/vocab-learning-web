@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAppData, getDailyStreak, getLogsMetrics } from '../context/AppDataContext';
 import { Flame } from 'lucide-react';
 

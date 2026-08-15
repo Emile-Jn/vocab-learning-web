@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { AppDataProvider, useAppData } from './context/AppDataContext';
 import PlayView from './components/PlayView';
 import WordsView from './components/WordsView';

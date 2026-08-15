@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAppData } from '../context/AppDataContext';
 import { Volume2, VolumeX, Minus, Plus, Globe } from 'lucide-react';
 

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from "react";
 import { db } from '../utils/db';
 
 const AppDataContext = createContext();
@@ -307,7 +307,7 @@ export function AppDataProvider({ children }) {
       memoryScore: 0.0
     };
     
-    const updatedWords = await db.saveWord(language, wordPair);
+    await db.saveWord(language, wordPair);
     setWords(prev => ({
       ...prev,
       [language]: prev[language].map(w => w.id === wordPair.id ? wordPair : w).concat(

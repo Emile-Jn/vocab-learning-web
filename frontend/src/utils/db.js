@@ -23,7 +23,7 @@ async function checkBackend() {
       useFallback = false;
       return true;
     }
-  } catch (e) {
+  } catch {
     // ignore
   }
   useFallback = true;
@@ -49,7 +49,7 @@ export const db = {
       try {
         const res = await fetch(`${API_BASE}/api/data`);
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }
@@ -76,7 +76,7 @@ export const db = {
           body: JSON.stringify({ name }),
         });
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }
@@ -106,7 +106,7 @@ export const db = {
           method: "DELETE",
         });
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }
@@ -132,7 +132,7 @@ export const db = {
           method: "POST",
         });
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }
@@ -160,7 +160,7 @@ export const db = {
           body: JSON.stringify({ wordPair }),
         });
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }
@@ -186,7 +186,7 @@ export const db = {
           body: JSON.stringify({ wordPairs }),
         });
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }
@@ -212,7 +212,7 @@ export const db = {
           method: "DELETE",
         });
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }
@@ -233,7 +233,7 @@ export const db = {
           body: JSON.stringify({ logEntry, wordPair }),
         });
         if (res.ok) return await res.json();
-      } catch (e) {
+      } catch {
         useFallback = true;
       }
     }

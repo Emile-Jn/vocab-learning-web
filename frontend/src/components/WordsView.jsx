@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAppData } from '../context/AppDataContext';
 import { Search, Edit2, Trash2, Check, X, Download, Upload } from 'lucide-react';
 
