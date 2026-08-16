@@ -11,6 +11,10 @@ export default function SettingsView() {
     setListSize,
     hintTime,
     setHintTime,
+    planningHorizon,
+    setPlanningHorizon,
+    targetRetention,
+    setTargetRetention,
     interfaceLanguage,
     setInterfaceLanguage,
     isFallbackMode
@@ -90,6 +94,40 @@ export default function SettingsView() {
             </button>
             <span className="stepper-value">{hintTime}s</span>
             <button className="stepper-btn" onClick={() => increment(hintTime, setHintTime, 10)} disabled={hintTime >= 10}>
+              <Plus size={14} />
+            </button>
+          </div>
+        </div>
+
+        {/* 5. FSRS PLANNING HORIZON */}
+        <div className="settings-row">
+          <div className="settings-info">
+            <span className="settings-label">Retention planning horizon</span>
+            <span className="settings-desc">Days ahead used to weigh the value of a review</span>
+          </div>
+          <div className="stepper-control">
+            <button className="stepper-btn" onClick={() => decrement(planningHorizon, setPlanningHorizon, 1)} disabled={planningHorizon <= 1}>
+              <Minus size={14} />
+            </button>
+            <span className="stepper-value">{planningHorizon}d</span>
+            <button className="stepper-btn" onClick={() => increment(planningHorizon, setPlanningHorizon, 30)} disabled={planningHorizon >= 30}>
+              <Plus size={14} />
+            </button>
+          </div>
+        </div>
+
+        {/* 6. FSRS TARGET RETENTION */}
+        <div className="settings-row">
+          <div className="settings-info">
+            <span className="settings-label">Target retention</span>
+            <span className="settings-desc">Desired recall probability the scheduler aims for</span>
+          </div>
+          <div className="stepper-control">
+            <button className="stepper-btn" onClick={() => setTargetRetention(Math.max(0.7, +(targetRetention - 0.05).toFixed(2)))} disabled={targetRetention <= 0.7}>
+              <Minus size={14} />
+            </button>
+            <span className="stepper-value">{(targetRetention * 100).toFixed(0)}%</span>
+            <button className="stepper-btn" onClick={() => setTargetRetention(Math.min(0.95, +(targetRetention + 0.05).toFixed(2)))} disabled={targetRetention >= 0.95}>
               <Plus size={14} />
             </button>
           </div>

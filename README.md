@@ -41,11 +41,11 @@ Interface to adjust repeat spacing, quiz size and hint display time.
 
 ## Bugs to fix
 
-- At the end of the quiz, the progress bar goes to 19/20, and then to 0/20.
-
-- Going from Playview to another view and then back to Playview ends the current quiz.
-
 ## Fixed
+
+- At the end of the quiz, the progress bar went to 19/20, and then to 0/20. The results screen no longer shows a progress label, and the progress correctly reaches the full queue size before completion. A test locks this behaviour.
+
+- Going from Playview to another view and then back to Playview ended the current quiz. The in-progress quiz is now saved to and restored from localStorage on remount, so navigating away and back resumes it. A test locks this behaviour.
 
 - Clicking the "start new quiz" button always displayed the warning "This language has no vocab yet. Add vocab in the Words section." — the button was wired to `startGame`, so React passed the click event as the language argument. It now calls `startGame()` with no arguments, and tests lock this behaviour.
 

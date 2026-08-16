@@ -6,6 +6,7 @@ export default function WordsView() {
   const {
     languages,
     words,
+    logs,
     newWordPair,
     removeWordPair,
     changeWordPair,
@@ -114,14 +115,22 @@ export default function WordsView() {
     const list = words[selectedLanguage] || [];
     if (list.length === 0) return;
 
-    // Filter properties to match Swift export format
-    const filtered = list.map(({ id, wordA, wordB, easeFactor, totalAttempts, correctCount }) => ({
+    // Filter properties to match Swift export format, plus FSRS memory state
+    const filtered = list.map(({ id, wordA, wordB, easeFactor, totalAttempts, correctCount, stability, difficulty, retrievability, fsrsPriority, dueDays, lastReview, reps, lapses }) => ({
       id,
       wordA,
       wordB,
       easeFactor,
       totalAttempts,
-      correctCount
+      correctCount,
+      stability,
+      difficulty,
+      retrievability,
+      fsrsPriority,
+      dueDays,
+      lastReview,
+      reps,
+      lapses
     }));
 
     const blob = new Blob([JSON.stringify(filtered, null, 2)], { type: "application/json" });
@@ -133,15 +142,33 @@ export default function WordsView() {
     URL.revokeObjectURL(url);
   };
 
+  // Full-data backup (words + review logs) used to train personalized FSRS weights.
+  const handleExportBackup = () => {
+    if (!languages || languages.length === 0) return;
+    const payload = {
+      languages,
+      words,
+      logs
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "vocab_backup.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleExportTSV = () => {
     const list = words[selectedLanguage] || [];
     if (list.length === 0) return;
 
-    let tsvString = "id\twordA\twordB\teaseFactor\ttotalAttempts\tcorrectCount\n";
+    let tsvString = "id\twordA\twordB\teaseFactor\ttotalAttempts\tcorrectCount\tstability\tdifficulty\tretrievability\n";
     list.forEach(w => {
       const cleanA = w.wordA.replace(/\t/g, " ");
       const cleanB = w.wordB.replace(/\t/g, " ");
-      tsvString += `${w.id}\t${cleanA}\t${cleanB}\t${w.easeFactor}\t${w.totalAttempts}\t${w.correctCount}\n`;
+      const retr = typeof w.retrievability === "number" ? w.retrievability.toFixed(3) : "";
+      tsvString += `${w.id}\t${cleanA}\t${cleanB}\t${w.easeFactor}\t${w.totalAttempts}\t${w.correctCount}\t${w.stability ?? ""}\t${w.difficulty ?? ""}\t${retr}\n`;
     });
 
     const blob = new Blob([tsvString], { type: "text/tab-separated-values" });
@@ -223,6 +250,9 @@ export default function WordsView() {
             <button className="btn btn-secondary" onClick={handleExportTSV} disabled={activeWordsList.length === 0}>
               <Download size={14} /> Export (TSV)
             </button>
+            <button className="btn btn-secondary" onClick={handleExportBackup} disabled={languages.length === 0}>
+              <Download size={14} /> Export (Backup)
+            </button>
             
             <div className="words-count">
               {activeWordsList.length} words
@@ -277,6 +307,11 @@ export default function WordsView() {
                           <span>Revised {word.totalAttempts} times</span>
                           <span className="separator">•</span>
                           <span>Correctly remembered {word.correctCount} times</span>
+                        </div>
+                        <div className="word-stats-row">
+                          <span>Retention: {word.fsrsReviewed ? `${(word.retrievability * 100).toFixed(0)}%` : "—"}</span>
+                          <span className="separator">•</span>
+                          <span>Difficulty: {word.fsrsReviewed ? word.difficulty.toFixed(1) : "—"}</span>
                         </div>
                       </div>
                     )}

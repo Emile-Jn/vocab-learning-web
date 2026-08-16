@@ -165,8 +165,12 @@ export default function PlayView() {
       return;
     }
 
-    // 2. Sort words by memory score ascending
-    const sorted = [...langWords].sort((a, b) => a.memoryScore - b.memoryScore);
+    // 2. Sort words by FSRS retention-gain priority descending, so we review the
+    //    words where an extra revision recovers the most memory (not too easy,
+    //    not too hard). Ties keep a stable order.
+    const sorted = [...langWords].sort(
+      (a, b) => (b.fsrsPriority ?? 0) - (a.fsrsPriority ?? 0)
+    );
     const selected = sorted.slice(0, listSize).map(w => ({ wordPair: w, hintShown: false }));
     
     // 3. Shuffle

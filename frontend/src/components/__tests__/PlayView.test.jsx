@@ -523,15 +523,15 @@ describe('quiz sizing and ordering', () => {
     expect(screen.getByText('Progress: 0 / 2')).toBeInTheDocument();
   });
 
-  it('picks the lowest memory-score words first', async () => {
+  it('picks the highest retention-gain words first', async () => {
     const words = [
-      makeWord('1', 'High', 'x', { memoryScore: 10 }),
-      makeWord('2', 'Low', 'y', { memoryScore: 1 }),
-      makeWord('3', 'Mid', 'z', { memoryScore: 5 }),
+      makeWord('1', 'High', 'x', { fsrsPriority: 10 }),
+      makeWord('2', 'Low', 'y', { fsrsPriority: 1 }),
+      makeWord('3', 'Mid', 'z', { fsrsPriority: 5 }),
     ];
     await startQuiz(words, { listSize: 2 });
-    // Sorted ascending by memoryScore -> Low, Mid; first word is Low.
-    expect(screen.getByText('Low')).toBeInTheDocument();
+    // Sorted descending by fsrsPriority -> High, Mid; first word is High.
+    expect(screen.getByText('High')).toBeInTheDocument();
     expect(screen.getByText('Progress: 0 / 2')).toBeInTheDocument();
   });
 });

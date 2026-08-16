@@ -50,6 +50,15 @@ const makeWord = (id, wordA, wordB, overrides = {}) => ({
   totalAttempts: 2,
   correctCount: 1,
   memoryScore: 3.5,
+  stability: 0,
+  difficulty: 0,
+  fsrsReviewed: false,
+  lastReview: null,
+  reps: 0,
+  lapses: 0,
+  retrievability: 0,
+  fsrsPriority: 0,
+  dueDays: null,
   ...overrides,
 });
 
@@ -374,7 +383,22 @@ describe('export', () => {
     fireEvent.click(screen.getByRole('button', { name: /Export \(JSON\)/ }));
     const content = JSON.parse(await readBlobText(lastCreatedBlob));
     expect(content).toEqual([
-      { id: '1', wordA: 'Hallo', wordB: 'Hello', easeFactor: 1, totalAttempts: 2, correctCount: 1 },
+      {
+        id: '1',
+        wordA: 'Hallo',
+        wordB: 'Hello',
+        easeFactor: 1,
+        totalAttempts: 2,
+        correctCount: 1,
+        stability: 0,
+        difficulty: 0,
+        retrievability: 0,
+        fsrsPriority: 0,
+        dueDays: null,
+        lastReview: null,
+        reps: 0,
+        lapses: 0,
+      },
     ]);
   });
 
@@ -382,7 +406,9 @@ describe('export', () => {
     setup();
     fireEvent.click(screen.getByRole('button', { name: /Export \(TSV\)/ }));
     const content = await readBlobText(lastCreatedBlob);
-    expect(content.split('\n')[0]).toBe('id\twordA\twordB\teaseFactor\ttotalAttempts\tcorrectCount');
+    expect(content.split('\n')[0]).toBe(
+      'id\twordA\twordB\teaseFactor\ttotalAttempts\tcorrectCount\tstability\tdifficulty\tretrievability'
+    );
     expect(content).toContain('1\tHallo\tHello\t1\t2\t1');
   });
 

@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { db } from '../utils/db';
+import { WEIGHTS } from '../utils/fsrsWeights';
+import { replayHistory, fsrsStats, computeFsrsFields } from '../utils/fsrs';
 
 const AppDataContext = createContext();
 
@@ -150,6 +152,14 @@ export function AppDataProvider({ children }) {
     const val = localStorage.getItem("vocab_hintTime");
     return val === null ? 4 : parseInt(val, 10);
   });
+  const [planningHorizon, setPlanningHorizon] = useState(() => {
+    const val = localStorage.getItem("vocab_planningHorizon");
+    return val === null ? 7 : parseInt(val, 10);
+  });
+  const [targetRetention, setTargetRetention] = useState(() => {
+    const val = localStorage.getItem("vocab_targetRetention");
+    return val === null ? 0.9 : parseFloat(val);
+  });
   const [interfaceLanguage, setInterfaceLanguage] = useState(() => {
     return localStorage.getItem("vocab_interfaceLanguage") || "English";
   });
@@ -170,6 +180,8 @@ export function AppDataProvider({ children }) {
 
   // Synchronize memory scores based on logs
   const calculateAllMemoryScores = (loadedWords, loadedLogs) => {
+    const now = new Date();
+    const opts = { horizonDays: planningHorizon, desiredRetention: targetRetention };
     const updatedWords = { ...loadedWords };
     for (const [lang, wordList] of Object.entries(loadedWords)) {
       const langLogs = loadedLogs[lang] || [];
@@ -183,7 +195,10 @@ export function AppDataProvider({ children }) {
         const wordLogs = logsByWordID[word.id] || [];
         const ease = calculateEaseFactor(loadedLogs, word.id);
         const score = calculateMemoryScore(ease, wordLogs);
-        
+
+        // FSRS memory state + retention-gain priority
+        const fsrs = computeFsrsFields(wordLogs, now, opts, WEIGHTS);
+
         // Count attempts
         const totalAttempts = wordLogs.length;
         const correctCount = wordLogs.filter(l => l.wasCorrect).length;
@@ -193,7 +208,16 @@ export function AppDataProvider({ children }) {
           easeFactor: ease,
           memoryScore: score,
           totalAttempts,
-          correctCount
+          correctCount,
+          stability: fsrs.stability,
+          difficulty: fsrs.difficulty,
+          fsrsReviewed: fsrs.reviewed,
+          lastReview: fsrs.lastReview,
+          reps: fsrs.reps,
+          lapses: fsrs.lapses,
+          retrievability: fsrs.retrievability,
+          fsrsPriority: fsrs.fsrsPriority,
+          dueDays: fsrs.dueDays
         };
       });
     }
@@ -229,15 +253,30 @@ export function AppDataProvider({ children }) {
   useEffect(() => {
     const interval = setInterval(() => {
       if (!loading && Object.keys(words).length > 0) {
+        const now = new Date();
+        const opts = { horizonDays: planningHorizon, desiredRetention: targetRetention };
         setWords(prevWords => {
           const nextWords = { ...prevWords };
           for (const [lang, list] of Object.entries(prevWords)) {
             nextWords[lang] = list.map(word => {
-              const langLogs = logs[lang] || [];
-              const wordLogs = langLogs.filter(l => l.wordID === word.id);
+              const stats = fsrsStats(
+                {
+                  stability: word.stability || 0,
+                  difficulty: word.difficulty || 0,
+                  reviewed: !!word.fsrsReviewed,
+                  lastReview: word.lastReview || null,
+                  reps: word.reps || 0,
+                  lapses: word.lapses || 0
+                },
+                now,
+                opts,
+                WEIGHTS
+              );
               return {
                 ...word,
-                memoryScore: calculateMemoryScore(word.easeFactor, wordLogs)
+                retrievability: stats.retrievability,
+                fsrsPriority: stats.fsrsPriority,
+                dueDays: stats.dueDays
               };
             });
           }
@@ -247,7 +286,7 @@ export function AppDataProvider({ children }) {
     }, 15000); // every 15s
 
     return () => clearInterval(interval);
-  }, [loading, words, logs]);
+  }, [loading, words, logs, planningHorizon, targetRetention]);
 
   const addNewLanguage = async (name) => {
     if (!name || name.trim() === "") return false;
@@ -304,7 +343,16 @@ export function AppDataProvider({ children }) {
       easeFactor: 1.0,
       totalAttempts: 0,
       correctCount: 0,
-      memoryScore: 0.0
+      memoryScore: 0.0,
+      stability: 0,
+      difficulty: 0,
+      fsrsReviewed: false,
+      lastReview: null,
+      reps: 0,
+      lapses: 0,
+      retrievability: 0,
+      fsrsPriority: 0,
+      dueDays: null
     };
     
     await db.saveWord(language, wordPair);
@@ -350,13 +398,25 @@ export function AppDataProvider({ children }) {
     const ease = calculateEaseFactor(nextAllLogs, wordPair.id);
     const wordLogs = nextLogs.filter(l => l.wordID === wordPair.id);
     const score = calculateMemoryScore(ease, wordLogs);
-    
+
+    const opts = { horizonDays: planningHorizon, desiredRetention: targetRetention };
+    const fsrs = computeFsrsFields(wordLogs, new Date(), opts, WEIGHTS);
+
     const updatedWordPair = {
       ...wordPair,
       easeFactor: ease,
       memoryScore: score,
       totalAttempts: wordLogs.length,
-      correctCount: wordLogs.filter(l => l.wasCorrect).length
+      correctCount: wordLogs.filter(l => l.wasCorrect).length,
+      stability: fsrs.stability,
+      difficulty: fsrs.difficulty,
+      fsrsReviewed: fsrs.reviewed,
+      lastReview: fsrs.lastReview,
+      reps: fsrs.reps,
+      lapses: fsrs.lapses,
+      retrievability: fsrs.retrievability,
+      fsrsPriority: fsrs.fsrsPriority,
+      dueDays: fsrs.dueDays
     };
 
     // Save log + updated word pair
@@ -387,7 +447,16 @@ export function AppDataProvider({ children }) {
         easeFactor: entry.easeFactor || 1.0,
         totalAttempts: entry.totalAttempts || 0,
         correctCount: entry.correctCount || 0,
-        memoryScore: 0.0
+        memoryScore: 0.0,
+        stability: entry.stability || 0,
+        difficulty: entry.difficulty || 0,
+        fsrsReviewed: entry.fsrsReviewed || false,
+        lastReview: entry.lastReview || null,
+        reps: entry.reps || 0,
+        lapses: entry.lapses || 0,
+        retrievability: entry.retrievability || 0,
+        fsrsPriority: entry.fsrsPriority || 0,
+        dueDays: entry.dueDays || null
       };
       wordPairsToSave.push(wordPair);
     }
@@ -422,6 +491,10 @@ export function AppDataProvider({ children }) {
       setListSize: (val) => saveSetting("listSize", val, setListSize),
       hintTime,
       setHintTime: (val) => saveSetting("hintTime", val, setHintTime),
+      planningHorizon,
+      setPlanningHorizon: (val) => saveSetting("planningHorizon", val, setPlanningHorizon),
+      targetRetention,
+      setTargetRetention: (val) => saveSetting("targetRetention", val, setTargetRetention),
       interfaceLanguage,
       setInterfaceLanguage: (val) => saveSetting("interfaceLanguage", val, setInterfaceLanguage),
 
