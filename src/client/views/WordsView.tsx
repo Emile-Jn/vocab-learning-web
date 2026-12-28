@@ -1,7 +1,6 @@
 import { Check, Download, Edit2, Search, Trash2, Upload, X } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
-import { DAY_MS, nextInterval, retention } from '../../shared/fsrs';
-import { easeFactor, memoryScore } from '../../shared/stats';
+import { DAY_MS, nextInterval, retention, TARGET_RETENTION } from '../../shared/fsrs';
 import type { Word } from '../../shared/types';
 import { WEIGHTS } from '../../shared/weights';
 import { FileButton } from '../components/FileButton';
@@ -27,7 +26,7 @@ function WordStats({ word, state, now }: { word: Word; state: VocabState; now: n
   const due =
     card.lastReviewAt === null
       ? null
-      : card.lastReviewAt / DAY_MS + nextInterval(card.stability, state.settings.targetRetention, WEIGHTS) - now / DAY_MS;
+      : card.lastReviewAt / DAY_MS + nextInterval(card.stability, TARGET_RETENTION, WEIGHTS) - now / DAY_MS;
   return (
     <div className="word-stats-row">
       <span>{t('words.revised', { count: card.reviewCount })}</span>
@@ -198,16 +197,6 @@ export function WordsView() {
                   <WordStats word={word} state={state} now={now} />
                 </div>
                 <div className="word-right-actions">
-                  <div className="memory-score-tag">
-                    {t('words.score')}{' '}
-                    <strong>
-                      {memoryScore(
-                        easeFactor(state.reviewsByWord.get(word.id) ?? []),
-                        cardOf(state, word.id).lastReviewAt,
-                        now,
-                      ).toFixed(2)}
-                    </strong>
-                  </div>
                   <button className="btn-icon btn-edit" aria-label={t('words.edit', { word: word.wordA })} onClick={() => setEditingId(word.id)}>
                     <Edit2 size={14} />
                   </button>

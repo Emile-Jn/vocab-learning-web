@@ -43,8 +43,6 @@ const settings = v.object({
     wordSpacing: setting('wordSpacing'),
     listSize: setting('listSize'),
     hintSeconds: setting('hintSeconds'),
-    planningHorizon: setting('planningHorizon'),
-    targetRetention: setting('targetRetention'),
     locale: v.nullable(v.picklist(LOCALES)),
     // Optional, so devices with changes from before themes existed can still sync.
     theme: v.optional(v.picklist(THEMES), DEFAULT_SETTINGS.theme),

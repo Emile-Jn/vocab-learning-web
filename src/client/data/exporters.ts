@@ -1,25 +1,22 @@
-import { nextInterval, retention, reviewPriority } from '../../shared/fsrs';
-import { easeFactor } from '../../shared/stats';
+import { nextInterval, retention, reviewPriority, TARGET_RETENTION } from '../../shared/fsrs';
 import type { Review, Word } from '../../shared/types';
 import { WEIGHTS } from '../../shared/weights';
 import { cardOf, type VocabState } from './store';
 
 function exportWord(state: VocabState, word: Word, now: number) {
   const card = cardOf(state, word.id);
-  const { planningHorizon, targetRetention } = state.settings;
   const reviewed = card.lastReviewAt !== null;
   return {
     id: word.id,
     wordA: word.wordA,
     wordB: word.wordB,
-    easeFactor: easeFactor(state.reviewsByWord.get(word.id) ?? []),
     totalAttempts: card.reviewCount,
     correctCount: card.correctCount,
     stability: card.stability,
     difficulty: card.difficulty,
     retrievability: retention(card, now, WEIGHTS) ?? 0,
-    fsrsPriority: reviewPriority(card, now, planningHorizon, WEIGHTS),
-    dueDays: reviewed ? nextInterval(card.stability, targetRetention, WEIGHTS) : null,
+    fsrsPriority: reviewPriority(card, now, WEIGHTS),
+    dueDays: reviewed ? nextInterval(card.stability, TARGET_RETENTION, WEIGHTS) : null,
     lastReview: card.lastReviewAt === null ? null : new Date(card.lastReviewAt).toISOString(),
     reps: card.reviewCount,
     lapses: card.reviewCount - card.correctCount,
@@ -46,7 +43,6 @@ export function wordsToTsv(state: VocabState, languageId: string, now: number): 
     'id',
     'wordA',
     'wordB',
-    'easeFactor',
     'totalAttempts',
     'correctCount',
     'stability',

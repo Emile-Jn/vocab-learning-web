@@ -50,7 +50,7 @@ Every table is keyed by user, and every query filters on the signed-in user's ID
 
 Word IDs are only unique per user, because the bundled German list ships with fixed IDs.
 
-**Scores are not stored.** Memory score, retention, difficulty and revision counts are all calculated from `reviews`. The old app stored both and they could disagree.
+**Scores are not stored.** Retention, difficulty and revision counts are all calculated from `reviews`. The old app stored both and they could disagree.
 
 ## 4. Sync
 
@@ -117,6 +117,16 @@ One review writes 2 rows (table and index) plus 1 for the counter, and reviews a
 - Dialogs and toasts instead of browser pop-ups; keyboard and screen-reader support.
 - Long lists load in pages. The font is bundled instead of fetched from Google.
 - Security headers, including a strict content security policy.
+
+### Choosing words
+
+A quiz takes words in this order:
+
+1. **Due words**: seen before, with an estimated recall below 90%. Those that gain most from a review come first.
+2. **New words**, in the places that are left.
+3. **Words that are not due yet**, if there is nothing else.
+
+New words are not weighed against due ones: their expected gain is nearly always higher, so known words would not return until the whole list had been seen. There is no daily limit either, because new words soon become due and then hold back others.
 
 ## 9. Order of work
 

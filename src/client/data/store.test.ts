@@ -232,7 +232,7 @@ describe('exporting', () => {
   it('writes words as TSV with one line per word', () => {
     const lines = wordsToTsv(store.getState(), 'deutsch', Date.now()).trimEnd().split('\n');
     expect(lines).toHaveLength(2);
-    expect(lines[1]?.split('\t')).toHaveLength(9);
+    expect(lines[1]?.split('\t')).toHaveLength(8);
     expect(lines[1]).toContain('a b');
   });
 

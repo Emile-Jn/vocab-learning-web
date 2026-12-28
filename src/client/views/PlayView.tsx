@@ -31,13 +31,11 @@ export function PlayView() {
       toast(t('play.noWords'), 'error');
       return;
     }
-    const { planningHorizon, listSize } = latest.settings;
     const selected = selectWords(words, (id) => cardOf(latest, id), {
       now: Date.now(),
-      horizonDays: planningHorizon,
-      size: listSize,
+      size: latest.settings.listSize,
     });
-    setQuiz(createQuiz(languageId, selected));
+    setQuiz(createQuiz(languageId, selected, (id) => cardOf(latest, id).lastReviewAt === null));
   };
 
   if (!quiz || !language) {

@@ -1,8 +1,9 @@
 # Vocab learning
 
-A web app for memorising vocabulary. It picks the words you are about to forget
-or have forgotten (FSRS), keeps working if the connection drops, and syncs
-between devices if you sign in with Google or GitHub.
+A web app for memorising vocabulary. It asks the words you are about to forget
+or have forgotten (FSRS), and adds new ones only once you know the others well.
+It keeps working if the connection drops, and syncs between devices if you sign
+in with Google or GitHub.
 
 Built with TypeScript, React, Hono and Cloudflare D1. Runs on Cloudflare's free plan.
 

@@ -1,26 +1,3 @@
-import type { ReviewOutcome } from './fsrs.ts';
-
-const HOUR = 3600;
-
-/** Older, simpler spacing measure (in seconds), kept because the memory score and exports use it. */
-export function easeFactor(reviews: readonly ReviewOutcome[]): number {
-  const newestFirst = [...reviews].sort((a, b) => b.reviewedAt - a.reviewedAt);
-  const [latest, previous] = newestFirst;
-  if (!latest) return 1;
-  if (!latest.correct) return newestFirst.filter((r) => r.correct).length * 0.5 * HOUR + HOUR;
-
-  const firstWrong = newestFirst.findIndex((r) => !r.correct);
-  const streak = firstWrong === -1 ? newestFirst.length : firstWrong;
-  const gap = previous ? (latest.reviewedAt - previous.reviewedAt) / 1000 : 6 * HOUR;
-  return streak * 5 * HOUR + gap;
-}
-
-/** Ease divided by seconds since the last review: high means fresh, low means due. */
-export function memoryScore(ease: number, lastReviewAt: number | null, now: number): number {
-  if (lastReviewAt === null) return 0;
-  return ease / Math.max((now - lastReviewAt) / 1000, 0.1);
-}
-
 function dayStart(time: number, offsetDays = 0): number {
   const date = new Date(time);
   // Going through the calendar keeps this right on days that are 23 or 25 hours long.

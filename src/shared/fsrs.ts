@@ -21,11 +21,6 @@ export interface Card extends MemoryState {
   correctCount: number;
 }
 
-export interface SchedulingOptions {
-  horizonDays: number;
-  desiredRetention: number;
-}
-
 export interface ReviewOutcome {
   reviewedAt: number;
   correct: boolean;
@@ -43,6 +38,11 @@ const DIFFICULTY_MIN = 1;
 const DIFFICULTY_MAX = 10;
 export const DAY_MS = 86_400_000;
 
+/** A word is due once its probability of recall falls below this. */
+export const TARGET_RETENTION = 0.9;
+/** Days ahead at which the gain from a review is measured. */
+const PLANNING_HORIZON = 7;
+
 export const NEW_CARD: Card = { stability: 0, difficulty: 0, lastReviewAt: null, reviewCount: 0, correctCount: 0 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
@@ -55,7 +55,7 @@ export function forgettingCurve(days: number, stability: number, w: Weights = DE
 }
 
 /** Days until the probability of recall falls to `desiredRetention`. */
-export function nextInterval(stability: number, desiredRetention: number, w: Weights = DEFAULT_WEIGHTS): number {
+export function nextInterval(stability: number, desiredRetention = TARGET_RETENTION, w: Weights = DEFAULT_WEIGHTS): number {
   return (stability / curveFactor(w)) * (Math.pow(desiredRetention, -1 / at(w, 20)) - 1);
 }
 
@@ -130,18 +130,24 @@ export function retention(card: Card, now: number, w: Weights = DEFAULT_WEIGHTS)
   return forgettingCurve(daysSince(card.lastReviewAt, now), card.stability, w);
 }
 
+/** Whether a word seen before is no longer known well enough. New words are not due. */
+export function isDue(card: Card, now: number, w: Weights = DEFAULT_WEIGHTS): boolean {
+  const recall = retention(card, now, w);
+  return recall !== null && recall < TARGET_RETENTION;
+}
+
 /**
- * How much a review now would raise the probability of recall `horizonDays` from
- * now. Quizzes pick the words with the highest value: new and forgotten words
- * first, then fading ones, and words that are still solid last.
+ * How much a review now would raise the probability of recall a week from now.
+ * Among words seen before, it is highest for forgotten ones and lowest for solid
+ * ones. New words always score high, so quizzes don't compare them with the rest.
  */
-export function reviewPriority(card: Card, now: number, horizonDays: number, w: Weights = DEFAULT_WEIGHTS): number {
-  if (card.lastReviewAt === null) return forgettingCurve(horizonDays, firstState(3, w).stability, w);
+export function reviewPriority(card: Card, now: number, w: Weights = DEFAULT_WEIGHTS): number {
+  if (card.lastReviewAt === null) return forgettingCurve(PLANNING_HORIZON, firstState(3, w).stability, w);
   const elapsed = daysSince(card.lastReviewAt, now);
   const recall = forgettingCurve(elapsed, card.stability, w);
-  const withoutReview = forgettingCurve(elapsed + horizonDays, card.stability, w);
+  const withoutReview = forgettingCurve(elapsed + PLANNING_HORIZON, card.stability, w);
   const withReview =
-    recall * forgettingCurve(horizonDays, step(card, elapsed, 3, w).stability, w) +
-    (1 - recall) * forgettingCurve(horizonDays, step(card, elapsed, 1, w).stability, w);
+    recall * forgettingCurve(PLANNING_HORIZON, step(card, elapsed, 3, w).stability, w) +
+    (1 - recall) * forgettingCurve(PLANNING_HORIZON, step(card, elapsed, 1, w).stability, w);
   return withReview - withoutReview;
 }

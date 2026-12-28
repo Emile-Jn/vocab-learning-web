@@ -1,4 +1,4 @@
-import { reviewPriority, type Card } from '../../shared/fsrs';
+import { isDue, reviewPriority, type Card } from '../../shared/fsrs';
 import type { Word } from '../../shared/types';
 import { WEIGHTS } from '../../shared/weights';
 
@@ -8,6 +8,8 @@ export interface QuizItem {
   logged: boolean;
   /** True if the answer was shown for this appearance of the word. */
   hinted: boolean;
+  /** True if the word had never been reviewed when the quiz started. */
+  isNew: boolean;
 }
 
 export interface Quiz {
@@ -18,8 +20,8 @@ export interface Quiz {
   completed: number;
   /** Words answered correctly without ever seeing the answer. */
   score: number;
-  /** While the answer is visible, the time at which it disappears. */
-  hintUntil: number | null;
+  /** While the answer is visible, the time at which it disappears, or `continue` if the user decides. */
+  hintUntil: number | 'continue' | null;
 }
 
 /** The quiz after an action, and the outcome to log for the current word, if any. */
@@ -39,24 +41,44 @@ export function shuffle<T>(items: readonly T[], random: Random = Math.random): T
   return result;
 }
 
-/** The words that gain most from a review now, best first. Words of equal value are mixed. */
+/**
+ * The words to ask now: first those that are due, then new ones, so new words only
+ * come once the known ones are solid. If both run out, words that are not due yet
+ * fill the quiz. Each group starts with the words that gain most from a review, and
+ * words of equal value are mixed.
+ */
 export function selectWords(
   words: readonly Word[],
   cardFor: (wordId: string) => Card,
-  options: { now: number; horizonDays: number; size: number },
+  options: { now: number; size: number },
   random: Random = Math.random,
 ): Word[] {
+  const { now, size } = options;
+  const group = (card: Card) => (isDue(card, now, WEIGHTS) ? 0 : card.lastReviewAt === null ? 1 : 2);
   return shuffle(words, random)
-    .map((word) => ({ word, priority: reviewPriority(cardFor(word.id), options.now, options.horizonDays, WEIGHTS) }))
-    .sort((a, b) => b.priority - a.priority)
-    .slice(0, options.size)
+    .map((word) => {
+      const card = cardFor(word.id);
+      return { word, group: group(card), priority: reviewPriority(card, now, WEIGHTS) };
+    })
+    .sort((a, b) => a.group - b.group || b.priority - a.priority)
+    .slice(0, size)
     .map(({ word }) => word);
 }
 
-export function createQuiz(languageId: string, words: readonly Word[], random: Random = Math.random): Quiz {
+export function createQuiz(
+  languageId: string,
+  words: readonly Word[],
+  isNew: (wordId: string) => boolean,
+  random: Random = Math.random,
+): Quiz {
   return {
     languageId,
-    queue: shuffle(words, random).map((word) => ({ wordId: word.id, logged: false, hinted: false })),
+    queue: shuffle(words, random).map((word) => ({
+      wordId: word.id,
+      logged: false,
+      hinted: false,
+      isNew: isNew(word.id),
+    })),
     total: words.length,
     completed: 0,
     score: 0,
@@ -81,14 +103,18 @@ export function answerCorrectly(quiz: Quiz): QuizStep {
   };
 }
 
-/** The user asked to see the answer. The word returns `spacing` words later. */
-export function showAnswer(quiz: Quiz, spacing: number, hintUntil: number): QuizStep {
+/**
+ * The user asked to see the answer. The word returns `spacing` words later. The
+ * answer disappears at `visibleUntil`, or for a new word when the user continues.
+ */
+export function showAnswer(quiz: Quiz, spacing: number, visibleUntil: number): QuizStep {
   const [current, ...rest] = quiz.queue;
   if (!current || quiz.hintUntil !== null) return { quiz, log: null };
+  const hintUntil = current.isNew ? 'continue' : visibleUntil;
   if (current.hinted) return { quiz: { ...quiz, hintUntil }, log: null };
 
   const queue = [{ ...current, logged: true, hinted: true }, ...rest];
-  queue.splice(Math.max(1, spacing), 0, { wordId: current.wordId, logged: true, hinted: false });
+  queue.splice(Math.max(1, spacing), 0, { ...current, logged: true, hinted: false });
   return {
     quiz: { ...quiz, queue, hintUntil },
     log: current.logged ? null : { wordId: current.wordId, correct: false },
@@ -131,7 +157,7 @@ export function loadQuiz(owner: string): Quiz | null {
       Array.isArray(quiz.queue) &&
       (quiz.queue as readonly (QuizItem | null)[]).every((item) => typeof item?.wordId === 'string') &&
       [quiz.total, quiz.completed, quiz.score].every(isNumber) &&
-      (quiz.hintUntil === null || isNumber(quiz.hintUntil));
+      (quiz.hintUntil === null || quiz.hintUntil === 'continue' || isNumber(quiz.hintUntil));
     return valid && quiz.queue.length ? quiz : null;
   } catch {
     return null;

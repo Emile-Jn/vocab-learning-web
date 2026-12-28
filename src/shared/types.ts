@@ -47,10 +47,8 @@ export interface Settings {
   /** How many words later a word returns after its answer was shown. */
   wordSpacing: number;
   listSize: number;
+  /** How long an answer stays visible. For new words it stays until the user continues. */
   hintSeconds: number;
-  /** Days ahead used to weigh the value of a review. */
-  planningHorizon: number;
-  targetRetention: number;
   /** Null follows the browser. */
   locale: InterfaceLocale | null;
   theme: Theme;

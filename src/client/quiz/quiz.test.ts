@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { cardFromReviews, DAY_MS, NEW_CARD } from '../../shared/fsrs';
+import { DAY_MS, NEW_CARD, type Card } from '../../shared/fsrs';
 import type { Word } from '../../shared/types';
 import {
   answerCorrectly,
@@ -25,10 +25,12 @@ const words: Word[] = ['a', 'b', 'c', 'd', 'e'].map((id) => ({
 }));
 
 const keepOrder = () => 0.999;
+const known = () => false;
+const unseen = () => true;
 const ids = (quiz: Quiz) => quiz.queue.map((item) => item.wordId).join('');
 
 /** Plays a series of actions, and collects what would be logged. */
-function play(actions: ('right' | 'hint')[], quiz = createQuiz('x', words, keepOrder), spacing = 3) {
+function play(actions: ('right' | 'hint')[], quiz = createQuiz('x', words, known, keepOrder), spacing = 3) {
   const logs: QuizStep['log'][] = [];
   for (const action of actions) {
     const step = action === 'right' ? answerCorrectly(quiz) : showAnswer(quiz, spacing, 1000);
@@ -71,15 +73,26 @@ describe('a quiz', () => {
   });
 
   it('keeps repeating a word until it is answered without help', () => {
-    const two = createQuiz('x', words.slice(0, 2), keepOrder);
+    const two = createQuiz('x', words.slice(0, 2), known, keepOrder);
     const { quiz, logs } = play(['hint', 'right', 'right', 'hint', 'right', 'right'], two);
     expect(quiz).toMatchObject({ queue: [], completed: 2, score: 1 });
     expect(logs).toHaveLength(2);
   });
 
   it('ignores answers while the answer is visible', () => {
-    const { quiz } = showAnswer(createQuiz('x', words, keepOrder), 3, 1000);
+    const { quiz } = showAnswer(createQuiz('x', words, known, keepOrder), 3, 1000);
     expect(answerCorrectly(quiz)).toEqual({ quiz, log: null });
+  });
+
+  it('keeps the answer of a new word until the user continues, also at its repeat', () => {
+    const first = showAnswer(createQuiz('x', words.slice(0, 1), unseen), 3, 1000);
+    expect(first).toMatchObject({ quiz: { hintUntil: 'continue' }, log: { correct: false } });
+    const repeat = answerCorrectly(hideAnswer(first.quiz)).quiz;
+    expect(showAnswer(repeat, 3, 1000)).toMatchObject({ quiz: { hintUntil: 'continue' }, log: null });
+  });
+
+  it('hides the answer of a known word after a while', () => {
+    expect(showAnswer(createQuiz('x', words, known), 3, 1000).quiz.hintUntil).toBe(1000);
   });
 
   it('drops words that were deleted meanwhile', () => {
@@ -94,35 +107,55 @@ describe('a quiz', () => {
 describe('selectWords', () => {
   const now = Date.UTC(2026, 0, 100);
 
-  it('takes the words that gain most from a review', () => {
-    const fresh = cardFromReviews([0, 5, 20, 60].map((d) => ({ reviewedAt: now - (61 - d) * DAY_MS, correct: true })));
-    const cards = new Map([
-      ['a', fresh],
-      ['c', fresh],
-    ]);
-    const chosen = selectWords(words, (id) => cards.get(id) ?? NEW_CARD, { now, horizonDays: 7, size: 3 });
-    expect(chosen.map((w) => w.id).sort()).toEqual(['b', 'd', 'e']);
+  /** A word last seen `daysAgo`, whose recall falls to 90% after `stability` days. */
+  const seen = (stability: number, daysAgo: number): Card => ({
+    stability,
+    difficulty: 5,
+    lastReviewAt: now - daysAgo * DAY_MS,
+    reviewCount: 3,
+    correctCount: 3,
+  });
+  const pick = (cards: Record<string, Card>, size: number) =>
+    selectWords(words, (id) => cards[id] ?? NEW_CARD, { now, size }).map((w) => w.id);
+
+  it('takes due words before new ones, most useful first', () => {
+    // Just due, solid, and mostly forgotten.
+    const cards = { a: seen(10, 11), b: seen(100, 1), c: seen(2, 60) };
+    expect(pick(cards, 2)).toEqual(['c', 'a']);
+    expect(pick(cards, 4).slice(0, 2)).toEqual(['c', 'a']);
+    expect(pick(cards, 4).slice(2).sort()).toEqual(['d', 'e']);
+  });
+
+  it('has no new words while enough known ones are due', () => {
+    const due = seen(10, 11);
+    expect(pick({ a: due, b: due, c: due }, 3).sort()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('fills up with words that are not due yet, weakest first', () => {
+    const cards = { a: seen(100, 1), b: seen(10, 9), c: seen(10, 11), d: seen(100, 1), e: seen(100, 1) };
+    expect(pick(cards, 2)).toEqual(['c', 'b']);
+    expect(pick(cards, 5)).toHaveLength(5);
   });
 
   it('varies between equally useful words', () => {
-    const pick = (random: () => number) =>
-      selectWords(words, () => NEW_CARD, { now, horizonDays: 7, size: 2 }, random).map((w) => w.id);
-    expect(pick(() => 0)).not.toEqual(pick(keepOrder));
+    const pickNew = (random: () => number) =>
+      selectWords(words, () => NEW_CARD, { now, size: 2 }, random).map((w) => w.id);
+    expect(pickNew(() => 0)).not.toEqual(pickNew(keepOrder));
   });
 });
 
 describe('saving', () => {
   beforeEach(() => localStorage.clear());
 
-  it('restores an unfinished quiz, including a visible answer', () => {
-    const { quiz } = showAnswer(createQuiz('x', words), 3, 5000);
+  it.each([known, unseen])('restores an unfinished quiz, including a visible answer', (isNew) => {
+    const { quiz } = showAnswer(createQuiz('x', words, isNew), 3, 5000);
     saveQuiz('me', quiz);
     expect(loadQuiz('me')).toEqual(quiz);
     expect(loadQuiz('someone-else')).toBeNull();
   });
 
   it('forgets a finished quiz', () => {
-    const quiz = createQuiz('x', words);
+    const quiz = createQuiz('x', words, known);
     saveQuiz('me', quiz);
     saveQuiz('me', { ...quiz, queue: [] });
     expect(loadQuiz('me')).toBeNull();

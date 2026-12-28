@@ -27,9 +27,13 @@ export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: P
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<{ result: Exclude<AnswerResult, 'empty'>; id: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const continueRef = useRef<HTMLButtonElement>(null);
 
-  const word = wordById.get(quiz.queue[0]?.wordId ?? '');
+  const current = quiz.queue[0];
+  const word = wordById.get(current?.wordId ?? '');
   const answerVisible = quiz.hintUntil !== null;
+  /** The answer stays until the user continues. */
+  const answerHeld = quiz.hintUntil === 'continue';
 
   const apply = (step: QuizStep) => {
     if (step.log) store.addReview(step.log.wordId, step.log.correct);
@@ -71,15 +75,16 @@ export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: P
   });
   const { hintUntil } = quiz;
   useEffect(() => {
-    if (hintUntil === null) return;
+    if (typeof hintUntil !== 'number') return;
     const remaining = Math.min(Math.max(hintUntil - Date.now(), 0), settings.hintSeconds * 1000);
     const timer = setTimeout(() => latest.current.onChange(hideAnswer(latest.current.quiz)), remaining);
     return () => clearTimeout(timer);
   }, [hintUntil, settings.hintSeconds]);
 
   useEffect(() => {
-    if (!answerVisible) inputRef.current?.focus();
-  }, [answerVisible, word?.id]);
+    if (answerHeld) continueRef.current?.focus();
+    else if (!answerVisible) inputRef.current?.focus();
+  }, [answerHeld, answerVisible, word?.id]);
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -94,7 +99,10 @@ export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: P
   return (
     <div className="quiz-main">
       <div className="quiz-card glass">
-        <div className="language-indicator">{languageName}</div>
+        <div className="language-indicator">
+          {languageName}
+          {current?.isNew && <span className="new-tag">{t('quiz.newWord')}</span>}
+        </div>
         <button className="btn-corner top" onClick={onLeave} title={t('quiz.leave')} aria-label={t('quiz.leave')}>
           <X size={18} />
         </button>
@@ -105,7 +113,7 @@ export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: P
             ref={inputRef}
             type="text"
             className="quiz-input"
-            placeholder={answerVisible ? t('quiz.wait') : t('quiz.input')}
+            placeholder={answerHeld ? '' : answerVisible ? t('quiz.wait') : t('quiz.input')}
             aria-label={t('quiz.input')}
             value={input}
             disabled={answerVisible}
@@ -144,9 +152,22 @@ export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: P
           </div>
         </div>
 
-        <button className="btn btn-hint" onClick={reveal} disabled={answerVisible}>
-          {t('quiz.showAnswer', { shortcut: SHORTCUT })}
-        </button>
+        {answerHeld ? (
+          <button
+            key="continue"
+            ref={continueRef}
+            className="btn btn-primary btn-continue"
+            onClick={() => onChange(hideAnswer(quiz))}
+            // Holding Enter down must not skip past the answer.
+            onKeyDown={(event) => event.repeat && event.preventDefault()}
+          >
+            {t('quiz.continue')}
+          </button>
+        ) : (
+          <button key="show" className="btn btn-hint" onClick={reveal} disabled={answerVisible}>
+            {t('quiz.showAnswer', { shortcut: SHORTCUT })}
+          </button>
+        )}
         <button className="btn-corner bottom" onClick={onRestart} title={t('quiz.restart')} aria-label={t('quiz.restart')}>
           <RotateCcw size={18} />
         </button>

@@ -17,6 +17,12 @@ function addWords(count = 3) {
   for (const [wordA, wordB] of Object.entries(PAIRS).slice(0, count)) store.addWord('deutsch', wordA, wordB);
 }
 
+/** Adds words that were asked before, so they are not new. */
+function addKnownWords(count: number) {
+  addWords(count);
+  for (const word of store.getState().words.get('deutsch') ?? []) store.addReview(word.id, true);
+}
+
 const renderApp = (userInfo: { id: string; name: string; email: string } | null = null) =>
   render(
     <SessionRoot session={{ owner: userInfo?.id ?? GUEST, user: userInfo, store, sync: null, durable: true }}>
@@ -140,9 +146,10 @@ describe('Play', () => {
     });
 
     it('shows it for 4 seconds with Ctrl+J, repeats the word, and gives no point', async () => {
-      addWords(1);
+      addKnownWords(1);
       renderApp();
       await click('Deutsch');
+      expect(screen.queryByText('New')).not.toBeInTheDocument();
       await user.keyboard('{Control>}j{/Control}');
       expect(screen.getByText('das Haus')).toBeInTheDocument();
       expect(answerInput()).toBeDisabled();
@@ -155,11 +162,30 @@ describe('Play', () => {
       await answerRight();
       expect(screen.getByText('Quiz Completed!')).toBeInTheDocument();
       expect(screen.getByText('0', { selector: '.score-num' })).toBeInTheDocument();
+      expect(allReviews().map((r) => r.correct)).toEqual([true, false]);
+    });
+
+    it('labels a new word, and keeps its answer until the user continues', async () => {
+      addWords(1);
+      const { unmount } = renderApp();
+      await click('Deutsch');
+      expect(screen.getByText('New')).toBeInTheDocument();
+      await user.keyboard('{Control>}j{/Control}');
+      act(() => void vi.advanceTimersByTime(60_000));
+      expect(screen.getByText('das Haus')).toBeInTheDocument();
+      unmount();
+      renderApp();
+      expect(screen.getByText('das Haus')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Continue/ })).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(screen.queryByText('das Haus')).not.toBeInTheDocument();
+      expect(answerInput()).toHaveFocus();
+      expect(screen.queryByText('Try again!')).not.toBeInTheDocument();
       expect(allReviews().map((r) => r.correct)).toEqual([false]);
     });
 
     it('cannot be escaped by leaving the page', async () => {
-      addWords(1);
+      addKnownWords(1);
       const { unmount } = renderApp();
       await click('Deutsch');
       await click(/Show Answer/);
@@ -322,8 +348,8 @@ describe('Settings', () => {
     await click('Increase: Incorrect answer spacing');
     expect(store.getState().settings.wordSpacing).toBe(5);
     expect(screen.getByRole('button', { name: 'Increase: Incorrect answer spacing' })).toBeDisabled();
-    await click('Decrease: Target retention');
-    expect(store.getState().settings.targetRetention).toBe(0.85);
+    await click('Decrease: List size');
+    expect(store.getState().settings.listSize).toBe(15);
     await user.click(screen.getByRole('switch', { name: 'Sound effects' }));
     expect(store.getState().settings.soundOn).toBe(false);
   });

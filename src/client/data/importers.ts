@@ -106,8 +106,6 @@ const OLD_SETTINGS = {
   wordSpacing: 'vocab_wordSpacing',
   listSize: 'vocab_listSize',
   hintSeconds: 'vocab_hintTime',
-  planningHorizon: 'vocab_planningHorizon',
-  targetRetention: 'vocab_targetRetention',
 } as const;
 
 function readOldSettings(storage: Storage, now: number): SettingsRecord | null {

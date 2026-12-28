@@ -70,8 +70,6 @@ export function SettingsView() {
       <Stepper setting="wordSpacing" />
       <Stepper setting="listSize" />
       <Stepper setting="hintSeconds" format={{ style: 'unit', unit: 'second', unitDisplay: 'narrow' }} />
-      <Stepper setting="planningHorizon" format={{ style: 'unit', unit: 'day', unitDisplay: 'narrow' }} />
-      <Stepper setting="targetRetention" format={{ style: 'percent' }} />
       <Row label={t('settings.locale')} help={t('settings.localeHelp')}>
         <div className="select-wrapper">
           <Globe size={14} className="select-icon" aria-hidden="true" />

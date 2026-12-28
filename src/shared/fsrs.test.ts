@@ -4,6 +4,7 @@ import {
   DAY_MS,
   DEFAULT_WEIGHTS,
   forgettingCurve,
+  isDue,
   NEW_CARD,
   nextInterval,
   retention,
@@ -64,13 +65,8 @@ describe('memory state', () => {
 });
 
 describe('review priority', () => {
-  const HORIZON = 7;
   const priority = (partial: Partial<Card>, daysAgo: number) =>
-    reviewPriority(card({ ...partial, lastReviewAt: NOW - daysAgo * DAY_MS }), NOW, HORIZON);
-
-  it('is high for new words', () => {
-    expect(reviewPriority(NEW_CARD, NOW, HORIZON)).toBeGreaterThan(0.5);
-  });
+    reviewPriority(card({ ...partial, lastReviewAt: NOW - daysAgo * DAY_MS }), NOW);
 
   it('ranks forgotten words above fading ones, and those above solid ones', () => {
     const forgotten = priority({ stability: 1.2, difficulty: 9 }, 60);
@@ -78,6 +74,20 @@ describe('review priority', () => {
     const solid = priority({ stability: 200, difficulty: 2 }, 1);
     expect(forgotten).toBeGreaterThan(fading);
     expect(fading).toBeGreaterThan(solid);
+  });
+});
+
+describe('due words', () => {
+  // Recall is 90% when as many days have passed as the stability.
+  const dueAfter = (days: number) => isDue(card({ stability: 10, difficulty: 5, lastReviewAt: NOW - days * DAY_MS }), NOW);
+
+  it('are those whose recall fell below 90%', () => {
+    expect(dueAfter(9.9)).toBe(false);
+    expect(dueAfter(10.1)).toBe(true);
+  });
+
+  it('do not include new words', () => {
+    expect(isDue(NEW_CARD, NOW)).toBe(false);
   });
 });
 

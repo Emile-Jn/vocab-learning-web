@@ -29,8 +29,6 @@ export const DEFAULT_SETTINGS: Settings = {
   wordSpacing: 3,
   listSize: 20,
   hintSeconds: 4,
-  planningHorizon: 7,
-  targetRetention: 0.9,
   locale: null,
   theme: 'obsidian',
 };
@@ -39,8 +37,6 @@ export const SETTING_RANGES = {
   wordSpacing: { min: 1, max: 5, step: 1 },
   listSize: { min: 5, max: 50, step: 5 },
   hintSeconds: { min: 1, max: 10, step: 1 },
-  planningHorizon: { min: 1, max: 30, step: 1 },
-  targetRetention: { min: 0.7, max: 0.95, step: 0.05 },
 } as const;
 
 export type NumericSetting = keyof typeof SETTING_RANGES;
