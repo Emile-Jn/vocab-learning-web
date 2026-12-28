@@ -6,6 +6,9 @@ import { ToastProvider } from './components/Toasts';
 import { parseWordList } from './data/importers';
 import { GUEST, MemoryStorage, openStorage } from './data/storage';
 import { VocabStore } from './data/store';
+import { playSound } from './sounds';
+
+vi.mock('./sounds', () => ({ loadSounds: vi.fn(), playSound: vi.fn() }));
 
 let store: VocabStore;
 let user: UserEvent;
@@ -43,7 +46,7 @@ const answerRight = () => user.type(answerInput(), `${PAIRS[askedWord()]}{Enter}
 const allReviews = () => [...store.getState().reviews.values()].flat();
 
 beforeEach(async () => {
-  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+  vi.mocked(playSound).mockClear();
   // The settings page asks which sign-in providers exist.
   vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(Response.json({ providers: { google: true, github: false }, devLogin: false }))));
   user = userEvent.setup();
@@ -70,6 +73,20 @@ describe('Play', () => {
     await user.keyboard('n');
     expect(answerInput()).toHaveValue('');
     expect(screen.getByText('Progress: 0 / 3')).toBeInTheDocument();
+  });
+
+  it('plays one sound for every answer, and none when sounds are off', async () => {
+    addWords();
+    renderApp();
+    await click('Deutsch');
+    await user.type(answerInput(), 'falsch{Enter}');
+    await user.clear(answerInput());
+    await answerRight();
+    await answerRight();
+    expect(vi.mocked(playSound).mock.calls).toEqual([['wrong'], ['applepay'], ['applepay']]);
+    act(() => store.updateSettings({ soundOn: false }));
+    await answerRight();
+    expect(playSound).toHaveBeenCalledTimes(3);
   });
 
   it('explains a wrong answer and accepts a new one at once', async () => {

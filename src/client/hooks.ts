@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { loadSounds, playSound, type SoundName } from './sounds';
 
 /** The current time, updated every minute so that scores and due dates stay right. */
 export function useNow(intervalMs = 60_000): number {
@@ -21,16 +22,14 @@ export function usePaged<T>(items: readonly T[], resetKey: string, pageSize = 10
   };
 }
 
-/** Sound effects, loaded once. */
+/** Sound effects, loaded ahead when they are on. */
 export function useSounds(enabled: boolean) {
-  const sounds = useRef(new Map<string, HTMLAudioElement>());
+  useEffect(() => {
+    if (enabled) loadSounds();
+  }, [enabled]);
   return useCallback(
-    (name: 'applepay' | 'wrong') => {
-      if (!enabled) return;
-      const audio = sounds.current.get(name) ?? new Audio(`/sounds/${name}.mp3`);
-      sounds.current.set(name, audio);
-      audio.currentTime = 0;
-      audio.play().catch((error: unknown) => console.warn('The browser blocked a sound', error));
+    (name: SoundName) => {
+      if (enabled) void playSound(name);
     },
     [enabled],
   );
