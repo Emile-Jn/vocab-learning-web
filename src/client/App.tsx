@@ -1,4 +1,4 @@
-import { ClipboardList, List, Play, Settings, Sparkles } from 'lucide-react';
+import { ClipboardList, List, Play, Settings } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { InterfaceLocale } from '../shared/types';
 import { GuestDataDialog } from './components/GuestDataDialog';
@@ -57,7 +57,6 @@ export function Dashboard() {
     <div className="app-container">
       <header className="app-header glass">
         <div className="app-branding">
-          <Sparkles className="branding-icon" size={20} aria-hidden="true" />
           <h1>VocabLearning</h1>
           <SyncBadge />
         </div>
