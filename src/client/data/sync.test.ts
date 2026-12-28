@@ -86,14 +86,62 @@ describe('SyncEngine', () => {
   });
 
   it.each([
-    [429, 'offline'],
-    [500, 'offline'],
+    [429, 'error'],
+    [500, 'error'],
     [400, 'error'],
   ])('answers status %i with "%s"', async (status, expected) => {
     send.mockRejectedValue(new SyncHttpError(status));
     engine.start();
     await pass(0);
     expect(engine.getStatus()).toBe(expected);
+  });
+
+  it('recovers within half a minute of a long outage, without an event from the browser', async () => {
+    send.mockRejectedValue(new TypeError('Failed to fetch'));
+    engine.start();
+    await pass(20 * 60_000);
+    send.mockResolvedValue(reply());
+    await pass(30_000);
+    expect(engine.getStatus()).toBe('synced');
+  });
+
+  it('retries soon if the first request after reconnecting comes too early', async () => {
+    send.mockRejectedValue(new TypeError('Failed to fetch'));
+    engine.start();
+    await pass(20 * 60_000);
+    window.dispatchEvent(new Event('online'));
+    await pass(0);
+    send.mockResolvedValue(reply());
+    await pass(5_000);
+    expect(engine.getStatus()).toBe('synced');
+  });
+
+  it('tries again at once if the connection returned during a request that then fails', async () => {
+    let fail: (error: Error) => void = () => {};
+    send.mockReturnValueOnce(new Promise((_, reject) => (fail = reject)));
+    engine.start();
+    window.dispatchEvent(new Event('online'));
+    fail(new TypeError('Failed to fetch'));
+    await pass(0);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(engine.getStatus()).toBe('synced');
+  });
+
+  it('keeps longer waits when the server is in trouble', async () => {
+    send.mockRejectedValue(new SyncHttpError(500));
+    engine.start();
+    await pass(20 * 60_000);
+    send.mockClear();
+    await pass(5 * 60_000);
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not call its own errors "offline"', async () => {
+    send.mockResolvedValue({ cursor: 1 } as SyncResponse);
+    engine.start();
+    await pass(0);
+    expect(engine.getStatus()).toBe('error');
+    expect(console.error).toHaveBeenCalled();
   });
 
   it('sends pending changes when the page is hidden', async () => {

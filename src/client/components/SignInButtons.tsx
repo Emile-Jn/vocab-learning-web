@@ -15,6 +15,9 @@ const LOGOS: Record<Provider, string> = {
 
 const PROVIDERS: readonly Provider[] = ['google', 'github'];
 
+/** How soon to ask again when the server can't be reached. */
+const RETRY_MS = 5_000;
+
 export function SignInButtons() {
   const { t } = useI18n();
   const toast = useToast();
@@ -23,12 +26,21 @@ export function SignInButtons() {
 
   useEffect(() => {
     let current = true;
-    fetchConfig().then(
-      (loaded) => current && setConfig(loaded),
-      () => current && setConfig('offline'),
-    );
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const load = () => {
+      fetchConfig().then(
+        (loaded) => current && setConfig(loaded),
+        () => {
+          if (!current) return;
+          setConfig('offline');
+          timer = setTimeout(load, RETRY_MS);
+        },
+      );
+    };
+    load();
     return () => {
       current = false;
+      clearTimeout(timer);
     };
   }, []);
 
