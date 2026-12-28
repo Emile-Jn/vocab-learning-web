@@ -1,0 +1,156 @@
+import { RotateCcw, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useSession, useVocab } from '../context';
+import { useSounds } from '../hooks';
+import { useI18n, type I18n } from '../i18n';
+import { checkAnswer, type AnswerResult } from '../quiz/answer';
+import { answerCorrectly, hideAnswer, showAnswer, type Quiz, type QuizStep } from '../quiz/quiz';
+
+const FEEDBACK_MS = 1_500;
+const SHORTCUT = /Mac|iP(hone|ad|od)/.test(navigator.userAgent) ? '⌘J' : 'Ctrl+J';
+
+interface Props {
+  quiz: Quiz;
+  languageName: string;
+  onChange: (quiz: Quiz) => void;
+  onRestart: () => void;
+  onLeave: () => void;
+}
+
+const feedbackText = (t: I18n['t'], result: Exclude<AnswerResult, 'empty'>) => t(`quiz.${result}`);
+
+export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: Props) {
+  const { t } = useI18n();
+  const { store } = useSession();
+  const { settings, wordById } = useVocab();
+  const playSound = useSounds(settings.soundOn);
+  const [input, setInput] = useState('');
+  const [feedback, setFeedback] = useState<{ result: Exclude<AnswerResult, 'empty'>; id: number } | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const word = wordById.get(quiz.queue[0]?.wordId ?? '');
+  const answerVisible = quiz.hintUntil !== null;
+
+  const apply = (step: QuizStep) => {
+    if (step.log) store.addReview(step.log.wordId, step.log.correct);
+    onChange(step.quiz);
+  };
+
+  const submit = () => {
+    if (!word || answerVisible) return;
+    const result = checkAnswer(input, word.wordB);
+    if (result === 'empty') return;
+    setFeedback((previous) => ({ result, id: (previous?.id ?? 0) + 1 }));
+    if (result === 'correct') {
+      playSound('applepay');
+      setInput('');
+      apply(answerCorrectly(quiz));
+    } else {
+      playSound('wrong');
+      inputRef.current?.select();
+    }
+  };
+
+  const reveal = () => {
+    if (answerVisible) return;
+    setInput('');
+    setFeedback(null);
+    apply(showAnswer(quiz, settings.wordSpacing, Date.now() + settings.hintSeconds * 1000));
+  };
+
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(null), FEEDBACK_MS);
+    return () => clearTimeout(timer);
+  }, [feedback]);
+
+  // Hides the answer when its time is up, also after the page was reloaded meanwhile.
+  const latest = useRef({ quiz, onChange, reveal });
+  useEffect(() => {
+    latest.current = { quiz, onChange, reveal };
+  });
+  const { hintUntil } = quiz;
+  useEffect(() => {
+    if (hintUntil === null) return;
+    const remaining = Math.min(Math.max(hintUntil - Date.now(), 0), settings.hintSeconds * 1000);
+    const timer = setTimeout(() => latest.current.onChange(hideAnswer(latest.current.quiz)), remaining);
+    return () => clearTimeout(timer);
+  }, [hintUntil, settings.hintSeconds]);
+
+  useEffect(() => {
+    if (!answerVisible) inputRef.current?.focus();
+  }, [answerVisible, word?.id]);
+
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'j' || !(event.metaKey || event.ctrlKey)) return;
+      event.preventDefault();
+      if (!event.repeat) latest.current.reveal();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, []);
+
+  return (
+    <div className="quiz-main">
+      <div className="quiz-card glass">
+        <div className="language-indicator">{languageName}</div>
+        <button className="btn-corner top" onClick={onLeave} title={t('quiz.leave')} aria-label={t('quiz.leave')}>
+          <X size={18} />
+        </button>
+        <div className="word-a">{word?.wordA}</div>
+
+        <div className="input-container">
+          <input
+            ref={inputRef}
+            type="text"
+            className="quiz-input"
+            placeholder={answerVisible ? t('quiz.wait') : t('quiz.input')}
+            aria-label={t('quiz.input')}
+            value={input}
+            disabled={answerVisible}
+            // Keyboard suggestions would give the answer away.
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="done"
+            onChange={(event) => setInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.repeat && !event.nativeEvent.isComposing) submit();
+            }}
+          />
+          <div role="status">
+            {feedback && (
+              <div
+                key={feedback.id}
+                className={`feedback-overlay ${feedback.result === 'correct' ? 'feedback-correct' : 'feedback-incorrect'}`}
+              >
+                {feedbackText(t, feedback.result)}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="hint-container" role="status">
+          {answerVisible && <div className="word-b-hint glow-text">{word?.wordB}</div>}
+        </div>
+
+        <div className="progress-container">
+          <progress value={quiz.completed} max={quiz.total} className="quiz-progress" />
+          <div className="progress-labels">
+            <span>{t('quiz.progress', { done: quiz.completed, total: quiz.total })}</span>
+            <span>{t('quiz.score', { score: quiz.score })}</span>
+          </div>
+        </div>
+
+        <button className="btn btn-hint" onClick={reveal} disabled={answerVisible}>
+          {t('quiz.showAnswer', { shortcut: SHORTCUT })}
+        </button>
+        <button className="btn-corner bottom" onClick={onRestart} title={t('quiz.restart')} aria-label={t('quiz.restart')}>
+          <RotateCcw size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}

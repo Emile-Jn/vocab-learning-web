@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vocab-learning",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    // Only the API runs the Worker. Static files are free, unlimited, and stay
+    // available even when the daily API quota is used up.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // The live address. Only used to prepare sign-in during startup; update it if you add a domain.
+    "APP_ORIGIN": "https://vocab-learning.estime-kimonos-38.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vocab-learning",
+      "database_id": "bdcd92f7-04c5-4812-a6fd-e0e22298f731",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "API_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
+  "observability": { "enabled": true }
+}

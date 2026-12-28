@@ -1,0 +1,13 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# Generate a secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=
+
+# Optional locally. Leave empty to hide the matching button.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+# Shows a "development sign-in" button. Only works with `npm run dev`:
+# the code is removed from production builds.
+DEV_LOGIN=true

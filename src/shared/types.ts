@@ -1,0 +1,73 @@
+/** Data shapes shared by the client, the Worker and the scripts. Times are Unix milliseconds. */
+
+export interface Language {
+  /** Lower-cased name, so the same language added on two devices is one language. */
+  id: string;
+  name: string;
+  hidden: boolean;
+  updatedAt: number;
+}
+
+export interface Word {
+  id: string;
+  languageId: string;
+  /** The side shown in the quiz. */
+  wordA: string;
+  /** The side the user types. */
+  wordB: string;
+  createdAt: number;
+  updatedAt: number;
+  deleted: boolean;
+}
+
+/** One outcome per word per quiz. Never edited once written. */
+export interface Review {
+  id: string;
+  wordId: string;
+  languageId: string;
+  reviewedAt: number;
+  correct: boolean;
+}
+
+export type InterfaceLocale = 'en' | 'fr' | 'de' | 'it' | 'es';
+
+export interface Settings {
+  soundOn: boolean;
+  /** How many words later a word returns after its answer was shown. */
+  wordSpacing: number;
+  listSize: number;
+  hintSeconds: number;
+  /** Days ahead used to weigh the value of a review. */
+  planningHorizon: number;
+  targetRetention: number;
+  /** Null follows the browser. */
+  locale: InterfaceLocale | null;
+}
+
+export interface SettingsRecord {
+  value: Settings;
+  updatedAt: number;
+}
+
+export interface Changes {
+  languages: Language[];
+  words: Word[];
+  reviews: Review[];
+  settings: SettingsRecord | null;
+}
+
+export interface SyncRequest {
+  cursor: number;
+  changes: Changes;
+}
+
+export interface SyncResponse {
+  cursor: number;
+  hasMore: boolean;
+  changes: Changes;
+}
+
+export interface AppConfig {
+  providers: { google: boolean; github: boolean };
+  devLogin: boolean;
+}
