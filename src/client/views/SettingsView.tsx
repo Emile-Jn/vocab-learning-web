@@ -6,6 +6,7 @@ import { useSession, useVocab } from '../context';
 import { LOCALE_NAMES, useI18n } from '../i18n';
 import { AccountSection } from './AccountSection';
 import { BackupSection } from './BackupSection';
+import { ThemePicker } from './ThemePicker';
 
 function Row({ label, help, children }: { label: string; help: string; children: ReactNode }) {
   return (
@@ -53,6 +54,7 @@ export function SettingsView() {
   return (
     <div className="settings-content glass">
       <h2>{t('settings.title')}</h2>
+      <ThemePicker />
       <Row label={t('settings.sound')} help={t('settings.soundHelp')}>
         <button
           className={`btn-toggle ${soundOn ? 'active' : ''}`}

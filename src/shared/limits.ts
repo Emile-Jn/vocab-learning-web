@@ -1,4 +1,4 @@
-import type { InterfaceLocale, Settings } from './types.ts';
+import type { InterfaceLocale, Settings, Theme } from './types.ts';
 
 /** Request header naming the account that the client's local data belongs to. */
 export const USER_HEADER = 'X-User-Id';
@@ -11,6 +11,19 @@ export const MAX_WORD_LENGTH = 500;
 
 export const LOCALES: readonly InterfaceLocale[] = ['en', 'fr', 'de', 'it', 'es'];
 
+/** In the order the settings page shows them. Their looks are in `client/themes.css`. */
+export const THEMES: readonly Theme[] = [
+  'obsidian',
+  'dictionary',
+  'station',
+  'chalkboard',
+  'sorbet',
+  'terminal',
+  'riso',
+  'velvet',
+  'clear',
+];
+
 export const DEFAULT_SETTINGS: Settings = {
   soundOn: true,
   wordSpacing: 3,
@@ -19,6 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   planningHorizon: 7,
   targetRetention: 0.9,
   locale: null,
+  theme: 'obsidian',
 };
 
 export const SETTING_RANGES = {
@@ -57,5 +71,6 @@ export function normaliseSettings(input: unknown): Settings {
     if (typeof value === 'number' && Number.isFinite(value)) settings[key] = Math.min(max, Math.max(min, value));
   }
   if (LOCALES.includes(source.locale as InterfaceLocale)) settings.locale = source.locale as InterfaceLocale;
+  if (THEMES.includes(source.theme as Theme)) settings.theme = source.theme as Theme;
   return settings;
 }

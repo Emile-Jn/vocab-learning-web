@@ -1,0 +1,390 @@
+/*
+ * The looks of the app. `styles.css` only uses the variables below, so a theme
+ * is one block here, plus its name in THEMES (shared/limits.ts) and in i18n.
+ *
+ * `data-theme` is set on <html>, and on each preview in the theme picker.
+ * Browsers only download a font once text on the page uses it.
+ */
+@import '@fontsource-variable/outfit/index.css';
+@import '@fontsource-variable/source-serif-4/index.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/patrick-hand/400.css';
+@import '@fontsource-variable/nunito/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/playfair-display/index.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+
+/* Obsidian, and what every theme starts from. `:where` lets any theme override it. */
+:where(:root, [data-theme]) {
+  --scheme: dark;
+  --root-size: 100%;
+  --font-sans: 'Outfit Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-display: var(--font-sans);
+  --caps: uppercase;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shapes. --round multiplies the radius of every small part: 0 is square. */
+  --round: 1;
+  --circle: 50%;
+  --toggle-radius: 14px;
+
+  /* Page and panels */
+  --bg-main: #0b0f19;
+  --bg-image: radial-gradient(circle at 50% 0%, #171d33 0%, #0b0f19 70%);
+  --surface: rgba(18, 24, 43, 0.7);
+  --surface-soft: rgba(18, 24, 43, 0.4);
+  --surface-filter: blur(12px);
+  --surface-border: rgba(255, 255, 255, 0.07);
+  --surface-border-hover: rgba(255, 255, 255, 0.12);
+  --surface-border-style: solid;
+  --surface-border-width: 1px;
+  --row-border-width: var(--surface-border-width);
+  --surface-radius: 16px;
+  --surface-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --nav-shadow: var(--surface-shadow);
+  --modal-line: rgba(255, 255, 255, 0.15);
+  --overlay: rgba(0, 0, 0, 0.7);
+  --toast: #1a2238;
+
+  /* Text */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dark: #7c8aa0;
+  --brand-fill: linear-gradient(to right, #ffffff, var(--text-muted));
+  --title-fill: linear-gradient(to right, #ffffff, #818cf8);
+
+  /* Main colour: as a background, the text on it, and as text (“ink”) */
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --on-primary: var(--text-main);
+  --primary-ink: var(--primary);
+  --primary-tint: rgba(99, 102, 241, 0.12);
+  --primary-tint-soft: rgba(99, 102, 241, 0.08);
+  --primary-line: rgba(99, 102, 241, 0.2);
+  --primary-line-soft: rgba(99, 102, 241, 0.15);
+  --primary-shadow: 0 0 15px rgba(99, 102, 241, 0.35);
+  --primary-shadow-small: 0 0 10px rgba(99, 102, 241, 0.35);
+  --primary-shadow-hover: 0 0 20px rgba(99, 102, 241, 0.35);
+  --secondary-ink: #ec4899;
+  --answer-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+  --accent: #a855f7;
+  --focus: var(--accent);
+  --focus-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+  --progress-fill: linear-gradient(to right, var(--primary), var(--accent));
+  --progress-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+  --badge-fill: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, transparent 70%);
+  --badge-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+
+  /* Controls and lines */
+  --well: rgba(0, 0, 0, 0.3);
+  --well-soft: rgba(0, 0, 0, 0.2);
+  --input-line: rgba(255, 255, 255, 0.07);
+  --input-border-width: 1px;
+  --control-line: rgba(255, 255, 255, 0.07);
+  --button: rgba(255, 255, 255, 0.06);
+  --button-soft: rgba(255, 255, 255, 0.05);
+  --track: rgba(255, 255, 255, 0.05);
+  --tint-soft: rgba(255, 255, 255, 0.02);
+  --tint: rgba(255, 255, 255, 0.05);
+  --tint-strong: rgba(255, 255, 255, 0.12);
+  --line-soft: rgba(255, 255, 255, 0.05);
+  --line-faint: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --scroll-thumb: rgba(255, 255, 255, 0.1);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.2);
+  --knob-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --provider: #f8fafc;
+  --provider-hover: #e2e8f0;
+  --on-provider: #0f172a;
+  --provider-line: transparent;
+
+  /* Meanings */
+  --correct: #10b981;
+  --correct-bg: rgba(16, 185, 129, 0.15);
+  --correct-line: rgba(16, 185, 129, 0.3);
+  --incorrect: #ef4444;
+  --incorrect-bg: rgba(239, 68, 68, 0.15);
+  --incorrect-line: rgba(239, 68, 68, 0.3);
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --on-danger: #ffffff;
+  --streak-color: #f97316;
+  --streak-filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.3));
+  --warning-shadow: 0 0 8px var(--streak-color);
+}
+
+/* The other themes are flat: no glow or glass, and lines and tints made from their text colour. */
+:where([data-theme]:not([data-theme='obsidian'])) {
+  --bg-image: none;
+  --surface-soft: var(--surface);
+  --surface-filter: none;
+  --surface-border-hover: var(--text-muted);
+  --surface-shadow: none;
+  --nav-shadow: none;
+  --modal-line: var(--surface-border);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --toast: var(--surface);
+
+  --brand-fill: linear-gradient(var(--text-main), var(--text-main));
+  --title-fill: var(--brand-fill);
+
+  --primary-tint: color-mix(in srgb, var(--primary) 12%, transparent);
+  --primary-tint-soft: color-mix(in srgb, var(--primary) 8%, transparent);
+  --primary-line: color-mix(in srgb, var(--primary-ink) 55%, transparent);
+  --primary-line-soft: color-mix(in srgb, var(--primary-ink) 30%, transparent);
+  --primary-shadow: none;
+  --primary-shadow-small: none;
+  --primary-shadow-hover: none;
+  --answer-shadow: none;
+  --accent: var(--primary);
+  --focus: var(--primary-ink);
+  --focus-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent);
+  --progress-fill: var(--accent);
+  --progress-shadow: none;
+  --badge-fill: transparent;
+  --badge-shadow: none;
+
+  --well-soft: var(--well);
+  --input-line: var(--surface-border);
+  --control-line: var(--input-line);
+  --button: color-mix(in srgb, var(--text-main) 5%, transparent);
+  --button-soft: transparent;
+  --track: color-mix(in srgb, var(--text-main) 16%, transparent);
+  --tint-soft: color-mix(in srgb, var(--text-main) 3%, transparent);
+  --tint: color-mix(in srgb, var(--text-main) 8%, transparent);
+  --tint-strong: color-mix(in srgb, var(--text-main) 14%, transparent);
+  --line-soft: color-mix(in srgb, var(--text-main) 14%, transparent);
+  --line-faint: color-mix(in srgb, var(--text-main) 25%, transparent);
+  --line: color-mix(in srgb, var(--text-main) 40%, transparent);
+  --line-strong: color-mix(in srgb, var(--text-main) 50%, transparent);
+  --scroll-thumb: color-mix(in srgb, var(--text-main) 30%, transparent);
+  --scroll-thumb-hover: color-mix(in srgb, var(--text-main) 50%, transparent);
+  --knob-shadow: none;
+  --provider: #ffffff;
+  --provider-hover: #ececec;
+  --on-provider: #111111;
+  --provider-line: var(--line-strong);
+
+  --correct-bg: color-mix(in srgb, var(--correct) 10%, var(--surface));
+  --correct-line: color-mix(in srgb, var(--correct) 50%, transparent);
+  --incorrect-bg: color-mix(in srgb, var(--incorrect) 10%, var(--surface));
+  --incorrect-line: color-mix(in srgb, var(--incorrect) 50%, transparent);
+  --danger: var(--incorrect);
+  --danger-hover: color-mix(in srgb, var(--incorrect) 85%, var(--text-main));
+  --on-danger: var(--bg-main);
+  --streak-filter: none;
+  --warning-shadow: none;
+}
+
+/* A printed dictionary: white paper, thin rules instead of boxes, headwords in red. */
+[data-theme='dictionary'] {
+  --scheme: light;
+  --font-sans: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --caps: none;
+  --round: 0;
+  --surface-radius: 0;
+  --surface-border-width: 2px 0 1px;
+  --row-border-width: 0 0 1px;
+  --input-border-width: 0 0 1px;
+  --bg-main: #ffffff;
+  --surface: #ffffff;
+  --well: #ffffff;
+  --surface-border: #1a1a1a;
+  --text-main: #1a1a1a;
+  --text-muted: #555555;
+  --text-dark: #666666;
+  --primary: #a3182a;
+  --primary-hover: #7f1020;
+  --on-primary: #ffffff;
+  --primary-ink: #a3182a;
+  --secondary-ink: #1f3a6e;
+  --correct: #1d6b35;
+  --incorrect: #b3261e;
+  --streak-color: #a34a00;
+}
+
+/* Station signs: black on yellow, heavy outlines. */
+[data-theme='station'] {
+  --scheme: light;
+  --font-sans: 'Barlow', 'DIN Alternate', 'Helvetica Neue', Arial, sans-serif;
+  --round: 0.4;
+  --surface-radius: 4px;
+  --surface-border-width: 3px;
+  --row-border-width: 2px;
+  --input-border-width: 2px;
+  --bg-main: #ffc917;
+  --surface: #ffc917;
+  --well: #ffe89a;
+  --surface-border: #111111;
+  --text-main: #111111;
+  --text-muted: #3d3205;
+  --text-dark: #4a3d06;
+  --primary: #111111;
+  --primary-hover: #3a3a3a;
+  --on-primary: #ffc917;
+  --primary-ink: #111111;
+  --secondary-ink: #0b3d91;
+  --correct: #0a5426;
+  --correct-bg: #fff3c9;
+  --incorrect: #a00d0d;
+  --incorrect-bg: #fff3c9;
+  --streak-color: #8f2a00;
+}
+
+/* Handwriting and dashed chalk lines on a green board. */
+[data-theme='chalkboard'] {
+  --root-size: 112.5%;
+  --font-sans: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  --caps: none;
+  --surface-radius: 12px;
+  --surface-border-style: dashed;
+  --surface-border-width: 2px;
+  --input-border-width: 2px;
+  --bg-main: #26352f;
+  --surface: #26352f;
+  --well: #1f2c27;
+  --surface-border: #8fa399;
+  --text-main: #f2f1e8;
+  --text-muted: #b9c7bf;
+  --text-dark: #a3b3aa;
+  --primary: #f5d76e;
+  --primary-hover: #ffe795;
+  --on-primary: #26352f;
+  --primary-ink: #f5d76e;
+  --secondary-ink: #f29db0;
+  --correct: #9be3a4;
+  --incorrect: #ffa69a;
+  --streak-color: #ffb870;
+}
+
+/* Soft and round: peach, berry and mint. */
+[data-theme='sorbet'] {
+  --scheme: light;
+  --font-sans: 'Nunito Variable', ui-rounded, 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+  --caps: none;
+  --round: 2.2;
+  --surface-radius: 26px;
+  --input-border-width: 2px;
+  --bg-main: #ffd9cc;
+  --surface: #ffffff;
+  --well: #fff5f1;
+  --surface-border: #ffffff;
+  --surface-border-hover: #e58fb0;
+  --input-line: #cc6f91;
+  --text-main: #4a2545;
+  --text-muted: #704c6a;
+  --text-dark: #75516f;
+  --primary: #b8336a;
+  --primary-hover: #96275a;
+  --on-primary: #ffffff;
+  --primary-ink: #a82c5f;
+  --secondary-ink: #1c6757;
+  --accent: #3fb79b;
+  --correct: #1a684b;
+  --incorrect: #b3261e;
+  --streak-color: #9c4500;
+}
+
+/* One phosphor colour, square corners. Mistakes stay red, so they stand out. */
+[data-theme='terminal'] {
+  --root-size: 93.75%;
+  --font-sans: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  --caps: none;
+  --round: 0;
+  --circle: 0;
+  --toggle-radius: 0;
+  --surface-radius: 0;
+  --bg-main: #07110b;
+  --surface: #07110b;
+  --well: #0c1b12;
+  --surface-border: #3a8a55;
+  --text-main: #7cf5a0;
+  --text-muted: #57b977;
+  --text-dark: #4fa96c;
+  --primary: #7cf5a0;
+  --primary-hover: #b4ffc9;
+  --on-primary: #07110b;
+  --primary-ink: #7cf5a0;
+  --secondary-ink: #c4ffd5;
+  --correct: #7cf5a0;
+  --incorrect: #ff8a80;
+  --streak-color: #ffd166;
+}
+
+/* Two inks, blue and pink, with the pink one printed slightly out of place. */
+[data-theme='riso'] {
+  --scheme: light;
+  --font-sans: 'Bricolage Grotesque Variable', 'Avenir Next', 'Segoe UI', sans-serif;
+  --round: 0.2;
+  --surface-radius: 2px;
+  --surface-border-width: 2px;
+  --surface-shadow: 5px 5px 0 #ff5c86;
+  --input-border-width: 2px;
+  --bg-main: #dfeaf0;
+  --surface: #ffffff;
+  --well: #f3f7fa;
+  --surface-border: #14246b;
+  --text-main: #14246b;
+  --text-muted: #3f4f94;
+  --text-dark: #4a5998;
+  --primary: #ff5c86;
+  --primary-hover: #ff86a5;
+  --on-primary: #14246b;
+  --primary-ink: #14246b;
+  --secondary-ink: #b8174b;
+  --correct: #0f6248;
+  --incorrect: #b8123c;
+  --streak-color: #b8174b;
+}
+
+/* A theatre in the evening: burgundy and gold. */
+[data-theme='velvet'] {
+  --font-sans: 'Playfair Display Variable', 'Baskerville', Georgia, serif;
+  --caps: none;
+  --round: 0.4;
+  --surface-radius: 6px;
+  --bg-main: #2a0f1e;
+  --surface: #3a1729;
+  --well: #230b18;
+  --surface-border: #8a6540;
+  --text-main: #f6e7d8;
+  --text-muted: #cfabb4;
+  --text-dark: #bf9ba5;
+  --primary: #e0b15c;
+  --primary-hover: #f0c77a;
+  --on-primary: #2a0f1e;
+  --primary-ink: #e0b15c;
+  --secondary-ink: #f0a8b8;
+  --correct: #9ed8a5;
+  --incorrect: #ff9e94;
+  --streak-color: #ffb066;
+}
+
+/* As easy to read as possible: letters that are hard to confuse, strong outlines. */
+[data-theme='clear'] {
+  --scheme: light;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', Verdana, 'Segoe UI', sans-serif;
+  --caps: none;
+  --round: 0.7;
+  --surface-radius: 10px;
+  --surface-border-width: 2px;
+  --input-border-width: 2px;
+  --bg-main: #ffffff;
+  --surface: #ffffff;
+  --well: #ffffff;
+  --surface-border: #000000;
+  --text-main: #000000;
+  --text-muted: #333333;
+  --text-dark: #444444;
+  --primary: #0033a0;
+  --primary-hover: #002270;
+  --on-primary: #ffffff;
+  --primary-ink: #0033a0;
+  --secondary-ink: #5b1a8b;
+  --correct: #0b5a26;
+  --incorrect: #a30b0b;
+  --streak-color: #8a3a00;
+}

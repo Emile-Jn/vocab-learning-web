@@ -21,5 +21,6 @@ export default tseslint.config(
     extends: [reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser },
   },
+  { files: ['public/**/*.js'], languageOptions: { globals: globals.browser } },
   { files: ['**/*.js'], extends: [tseslint.configs.disableTypeChecked] },
 );

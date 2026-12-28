@@ -31,6 +31,17 @@ export interface Review {
 
 export type InterfaceLocale = 'en' | 'fr' | 'de' | 'it' | 'es';
 
+export type Theme =
+  | 'obsidian'
+  | 'dictionary'
+  | 'station'
+  | 'chalkboard'
+  | 'sorbet'
+  | 'terminal'
+  | 'riso'
+  | 'velvet'
+  | 'clear';
+
 export interface Settings {
   soundOn: boolean;
   /** How many words later a word returns after its answer was shown. */
@@ -42,6 +53,7 @@ export interface Settings {
   targetRetention: number;
   /** Null follows the browser. */
   locale: InterfaceLocale | null;
+  theme: Theme;
 }
 
 export interface SettingsRecord {

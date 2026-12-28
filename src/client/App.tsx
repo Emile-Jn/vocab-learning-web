@@ -1,5 +1,5 @@
 import { ClipboardList, List, Play, Settings, Sparkles } from 'lucide-react';
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { InterfaceLocale } from '../shared/types';
 import { GuestDataDialog } from './components/GuestDataDialog';
 import { SyncBadge } from './components/SyncMessage';
@@ -7,6 +7,7 @@ import { ToastProvider } from './components/Toasts';
 import { SessionContext, useSession, useVocab, type Session } from './context';
 import { browserLocale, I18nContext, translator, useI18n } from './i18n';
 import { startGuestSession, startSession } from './session';
+import { applyTheme } from './theme';
 import { LogsView } from './views/LogsView';
 import { PlayView } from './views/PlayView';
 import { SettingsView } from './views/SettingsView';
@@ -83,13 +84,15 @@ export function SessionRoot({ session, children }: { session: Session; children:
   }, [session]);
   return (
     <SessionContext value={session}>
-      <SessionLocale>{children}</SessionLocale>
+      <SessionLook>{children}</SessionLook>
     </SessionContext>
   );
 }
 
-function SessionLocale({ children }: { children: ReactNode }) {
+/** The interface language and theme from the settings. */
+function SessionLook({ children }: { children: ReactNode }) {
   const { settings } = useVocab();
+  useLayoutEffect(() => applyTheme(settings.theme), [settings.theme]);
   return <I18nProvider locale={settings.locale ?? browserLocale()}>{children}</I18nProvider>;
 }
 

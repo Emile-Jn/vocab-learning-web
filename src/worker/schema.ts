@@ -1,5 +1,6 @@
 import * as v from 'valibot';
 import {
+  DEFAULT_SETTINGS,
   isValidLanguageName,
   languageIdFromName,
   LOCALES,
@@ -7,6 +8,7 @@ import {
   MAX_ITEMS_PER_PUSH,
   MAX_WORD_LENGTH,
   SETTING_RANGES,
+  THEMES,
   type NumericSetting,
 } from '../shared/limits.ts';
 
@@ -44,6 +46,8 @@ const settings = v.object({
     planningHorizon: setting('planningHorizon'),
     targetRetention: setting('targetRetention'),
     locale: v.nullable(v.picklist(LOCALES)),
+    // Optional, so devices with changes from before themes existed can still sync.
+    theme: v.optional(v.picklist(THEMES), DEFAULT_SETTINGS.theme),
   }),
   updatedAt: time,
 });

@@ -1,7 +1,9 @@
 import { env } from 'cloudflare:workers';
+import * as v from 'valibot';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MAX_ITEMS_PER_PUSH } from '../src/shared/limits.ts';
 import type { Changes, Review, Word } from '../src/shared/types.ts';
+import { syncRequestSchema } from '../src/worker/schema.ts';
 import { PULL_PAGE_SIZE, syncUser } from '../src/worker/sync.ts';
 import { changes, createUser, language, review, settingsRecord, word } from './helpers.ts';
 
@@ -60,6 +62,18 @@ describe('syncUser', () => {
 
     await sync({ words: [word({ wordB: 'newest', updatedAt: 3000 })] });
     expect((await sync()).changes.words[0]?.wordB).toBe('newest');
+  });
+
+  it('syncs the theme, and accepts settings from before themes existed', async () => {
+    const { value } = settingsRecord(1000);
+    await sync({ settings: { value: { ...value, theme: 'velvet' }, updatedAt: 1000 } });
+    expect((await sync()).changes.settings?.value.theme).toBe('velvet');
+    const request = {
+      cursor: 0,
+      changes: { ...changes(), settings: { value: { ...value, theme: undefined }, updatedAt: 2000 } },
+    };
+    await syncUser(env.DB, user, v.parse(syncRequestSchema, JSON.parse(JSON.stringify(request))));
+    expect((await sync()).changes.settings).toEqual({ value: { ...value, theme: 'obsidian' }, updatedAt: 2000 });
   });
 
   it('keeps the newest settings', async () => {

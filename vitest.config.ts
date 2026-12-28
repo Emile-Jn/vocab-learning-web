@@ -12,6 +12,7 @@ export default defineConfig({
           environment: 'jsdom',
           include: ['src/{client,shared}/**/*.test.{ts,tsx}'],
           setupFiles: ['src/client/test-setup.ts'],
+          css: { include: /themes\.css/ }, // Read by the contrast test. Other styles stay empty.
           restoreMocks: true,
           unstubGlobals: true,
         },

@@ -336,6 +336,18 @@ describe('Settings', () => {
     expect(document.documentElement.lang).toBe('fr');
   });
 
+  it('switches the theme, and remembers it for the next start', async () => {
+    renderApp();
+    expect(document.documentElement).toHaveAttribute('data-theme', 'obsidian');
+    await openTab('Settings');
+    expect(within(screen.getByRole('group', { name: /^Theme/ })).getAllByRole('radio')).toHaveLength(9);
+    await user.click(screen.getByRole('radio', { name: 'Chalkboard' }));
+    expect(screen.getByRole('radio', { name: 'Chalkboard' })).toBeChecked();
+    expect(store.getState().settings.theme).toBe('chalkboard');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'chalkboard');
+    expect(localStorage.getItem('vocablearning.theme')).toBe('chalkboard');
+  });
+
   it('offers a guest only the sign-in methods that are set up', async () => {
     renderApp();
     await openTab('Settings');
