@@ -273,7 +273,7 @@ describe('Calendar', () => {
     expect(screen.getByText('2 revisions in 18 weeks')).toBeInTheDocument();
 
     await user.hover(today);
-    expect(screen.getByText(/: 2 revisions$/)).toBeInTheDocument();
+    expect(screen.getByText(/: 2 revisions, 1m$/)).toBeInTheDocument();
     await user.unhover(today);
     expect(screen.getByText('2 revisions in 18 weeks')).toBeInTheDocument();
 
@@ -282,6 +282,14 @@ describe('Calendar', () => {
     expect(yesterday).toHaveFocus();
     expect(screen.getByText(/: 0 revisions$/)).toBeInTheDocument();
   });
+});
+
+it('shows the time spent, overall and for each language', () => {
+  addKnownWords(2);
+  renderApp();
+  const times = screen.getAllByText('Time spent (approx.):').map((title) => title.parentElement);
+  expect(times).toHaveLength(2);
+  for (const time of times) expect(time).toHaveTextContent('Today: 1mThis week: 1mSo far: 1m');
 });
 
 describe('Languages', () => {

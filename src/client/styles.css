@@ -472,6 +472,9 @@ textarea:focus {
   justify-content: space-between;
   gap: 10px;
 }
+.metrics-row strong {
+  white-space: nowrap; /* Keeps "1h 5m" together. */
+}
 
 .quiz-main {
   display: flex;

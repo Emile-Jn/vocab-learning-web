@@ -83,9 +83,12 @@ export const de: Messages = {
   'stats.calendar': 'Wiederholungen pro Tag',
   'stats.calendarTotal': '{count|Wiederholung|Wiederholungen} in {weeks} Wochen',
   'stats.calendarDay': '{date}: {count|Wiederholung|Wiederholungen}',
+  // Short, because this has to fit on one line of the sidebar.
+  'stats.calendarDayTime': '{date}: {count} Wdh., {time}',
   'stats.overall': 'Gesamt',
   'stats.uniqueWords': 'Verschiedene Wörter wiederholt:',
   'stats.revisions': 'Anzahl der Wiederholungen:',
+  'stats.time': 'Zeitaufwand (ungefähr):',
   'stats.today': 'Heute:',
   'stats.week': 'Diese Woche:',
   'stats.total': 'Bisher:',

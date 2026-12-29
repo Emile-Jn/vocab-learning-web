@@ -24,6 +24,30 @@ export function dailyStreak(reviews: readonly { reviewedAt: number }[], now: num
   return streak;
 }
 
+/** Beyond this, the time between two reviews counts as a break. */
+const BREAK_FROM_MS = 90_000;
+/** Time for a review after a break. Half of all words take less than this, going by real reviews. */
+const TYPICAL_REVIEW_MS = 7_000;
+
+export type Timed<T> = T & {
+  /** Estimated time spent, in milliseconds. */
+  duration: number;
+};
+
+/**
+ * Adds how long each review took: the time since the one before, in any language.
+ * After a break nobody knows when the user came back, so it counts as a typical one.
+ */
+export function timeReviews<T extends { reviewedAt: number }>(reviews: readonly T[]): Timed<T>[] {
+  const sorted = [...reviews].sort((a, b) => a.reviewedAt - b.reviewedAt);
+  return sorted.map((review, i) => {
+    const gap = review.reviewedAt - (sorted[i - 1]?.reviewedAt ?? -Infinity);
+    return { ...review, duration: gap > BREAK_FROM_MS ? TYPICAL_REVIEW_MS : gap };
+  });
+}
+
+const totalDuration = (reviews: readonly { duration: number }[]) => reviews.reduce((sum, r) => sum + r.duration, 0);
+
 export interface PeriodCounts {
   today: number;
   week: number;
@@ -33,9 +57,14 @@ export interface PeriodCounts {
 export interface ReviewMetrics {
   words: PeriodCounts;
   reviews: PeriodCounts;
+  /** In milliseconds. */
+  time: PeriodCounts;
 }
 
-export function reviewMetrics(reviews: readonly { wordId: string; reviewedAt: number }[], now: number): ReviewMetrics {
+export function reviewMetrics(
+  reviews: readonly Timed<{ wordId: string; reviewedAt: number }>[],
+  now: number,
+): ReviewMetrics {
   const today = dayStart(now);
   const week = weekStart(now);
   const todays = reviews.filter((r) => r.reviewedAt >= today);
@@ -44,6 +73,7 @@ export function reviewMetrics(reviews: readonly { wordId: string; reviewedAt: nu
   return {
     words: { today: unique(todays), week: unique(weeks), total: unique(reviews) },
     reviews: { today: todays.length, week: weeks.length, total: reviews.length },
+    time: { today: totalDuration(todays), week: totalDuration(weeks), total: totalDuration(reviews) },
   };
 }
 
@@ -51,19 +81,26 @@ export interface DayCount {
   /** When the day starts, in local time. */
   day: number;
   count: number;
+  /** Time spent, in milliseconds. */
+  duration: number;
 }
 
 /** Reviews on each day of the last weeks, from a Monday up to today. */
-export function dailyCounts(reviews: readonly { reviewedAt: number }[], now: number, weeks: number): DayCount[] {
-  const counts = new Map<number, number>();
-  for (const { reviewedAt } of reviews) {
+export function dailyCounts(
+  reviews: readonly Timed<{ reviewedAt: number }>[],
+  now: number,
+  weeks: number,
+): DayCount[] {
+  const byDay = new Map<number, DayCount>();
+  for (const { reviewedAt, duration } of reviews) {
     const day = dayStart(reviewedAt);
-    counts.set(day, (counts.get(day) ?? 0) + 1);
+    const before = byDay.get(day);
+    byDay.set(day, { day, count: (before?.count ?? 0) + 1, duration: (before?.duration ?? 0) + duration });
   }
   const days: DayCount[] = [];
   const today = dayStart(now);
   for (let day = dayStart(weekStart(now), -7 * (weeks - 1)); day <= today; day = dayStart(day, 1)) {
-    days.push({ day, count: counts.get(day) ?? 0 });
+    days.push(byDay.get(day) ?? { day, count: 0, duration: 0 });
   }
   return days;
 }

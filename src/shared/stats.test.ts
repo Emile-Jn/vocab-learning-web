@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { DAY_MS, NEW_CARD, type Card } from './fsrs';
-import { activityLevel, dailyCounts, dailyStreak, knowledgeCounts, knowledgeLevel, reviewMetrics } from './stats';
+import {
+  activityLevel,
+  dailyCounts,
+  dailyStreak,
+  knowledgeCounts,
+  knowledgeLevel,
+  reviewMetrics,
+  timeReviews,
+} from './stats';
 
 const NOW = new Date(2026, 5, 17, 15).getTime(); // A Wednesday.
 const day = (offset: number, hour = 12) => new Date(2026, 5, 17 + offset, hour).getTime();
@@ -29,27 +37,43 @@ describe('dailyStreak', () => {
   });
 });
 
-it('counts words and reviews per period, with weeks starting on Monday', () => {
-  const review = (wordId: string, reviewedAt: number) => ({ wordId, reviewedAt });
+describe('timeReviews', () => {
+  const durations = (...seconds: number[]) =>
+    timeReviews(seconds.map((s) => ({ reviewedAt: NOW + s * 1000 }))).map((r) => r.duration / 1000);
+
+  it('takes the time since the review before, whatever their order', () => {
+    expect(durations(30, 0, 5)).toEqual([7, 5, 25]);
+    expect(durations()).toEqual([]);
+  });
+
+  it('counts a typical review after a break of more than 90 seconds', () => {
+    expect(durations(0, 90, 181, 191)).toEqual([7, 90, 7, 10]);
+  });
+});
+
+it('counts words, reviews and time per period, with weeks starting on Monday', () => {
+  const review = (wordId: string, reviewedAt: number, duration: number) => ({ wordId, reviewedAt, duration });
   const reviews = [
-    review('a', day(0)),
-    review('a', day(0, 13)),
-    review('b', day(-2)), // Monday
-    review('c', day(-3)), // Sunday
+    review('a', day(0), 1),
+    review('a', day(0, 13), 20),
+    review('b', day(-2), 300), // Monday
+    review('c', day(-3), 4000), // Sunday
   ];
   expect(reviewMetrics(reviews, NOW)).toEqual({
     words: { today: 1, week: 2, total: 3 },
     reviews: { today: 2, week: 3, total: 4 },
+    time: { today: 21, week: 321, total: 4321 },
   });
 });
 
 describe('dailyCounts', () => {
   const counts = (weeks: number, ...times: number[]) =>
-    dailyCounts(times.map((reviewedAt) => ({ reviewedAt })), NOW, weeks);
+    dailyCounts(times.map((reviewedAt) => ({ reviewedAt, duration: 10 })), NOW, weeks);
 
   it('has every day from a Monday up to today, and nothing outside', () => {
     const days = counts(2, day(0), day(0, 0), day(-1, 23), day(-9), day(-10), day(1));
     expect(days.map((d) => d.count)).toEqual([1, 0, 0, 0, 0, 0, 0, 0, 1, 2]);
+    expect(days.map((d) => d.duration)).toEqual([10, 0, 0, 0, 0, 0, 0, 0, 10, 20]);
     expect(days[0]?.day).toBe(day(-9, 0));
     expect(days.at(-1)?.day).toBe(day(0, 0));
   });

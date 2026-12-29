@@ -1,42 +1,58 @@
 import { Flame } from 'lucide-react';
 import { useMemo } from 'react';
-import { dailyStreak, KNOWLEDGE_LEVELS, knowledgeCounts, reviewMetrics, type PeriodCounts } from '../../shared/stats';
+import {
+  dailyStreak,
+  KNOWLEDGE_LEVELS,
+  knowledgeCounts,
+  reviewMetrics,
+  timeReviews,
+  type PeriodCounts,
+  type Timed,
+} from '../../shared/stats';
 import type { Review, Word } from '../../shared/types';
 import { useVocab } from '../context';
 import { cardOf, type VocabState } from '../data/store';
 import { useNow } from '../hooks';
-import { useI18n } from '../i18n';
+import { durationFormatter, useI18n } from '../i18n';
 import { ReviewCalendar } from './ReviewCalendar';
 
-const NO_REVIEWS: readonly Review[] = [];
+const NO_REVIEWS: readonly Timed<Review>[] = [];
 
-function Counts({ title, counts }: { title: string; counts: PeriodCounts }) {
+interface CountsProps {
+  title: string;
+  counts: PeriodCounts;
+  format?: (count: number) => string;
+}
+
+function Counts({ title, counts, format = String }: CountsProps) {
   const { t } = useI18n();
   return (
     <div>
       <div className="metrics-title">{title}</div>
       <div className="metrics-row">
         <span>
-          {t('stats.today')} <strong>{counts.today}</strong>
+          {t('stats.today')} <strong>{format(counts.today)}</strong>
         </span>
         <span>
-          {t('stats.week')} <strong>{counts.week}</strong>
+          {t('stats.week')} <strong>{format(counts.week)}</strong>
         </span>
         <span>
-          {t('stats.total')} <strong>{counts.total}</strong>
+          {t('stats.total')} <strong>{format(counts.total)}</strong>
         </span>
       </div>
     </div>
   );
 }
 
-function Metrics({ reviews, now }: { reviews: readonly Review[]; now: number }) {
-  const { t } = useI18n();
+function Metrics({ reviews, now }: { reviews: readonly Timed<Review>[]; now: number }) {
+  const { t, locale } = useI18n();
+  const formatDuration = useMemo(() => durationFormatter(locale), [locale]);
   const metrics = useMemo(() => reviewMetrics(reviews, now), [reviews, now]);
   return (
     <div className="metrics-box">
       <Counts title={t('stats.uniqueWords')} counts={metrics.words} />
       <Counts title={t('stats.revisions')} counts={metrics.reviews} />
+      <Counts title={t('stats.time')} counts={metrics.time} format={formatDuration} />
     </div>
   );
 }
@@ -75,7 +91,12 @@ export function StatsView() {
   const state = useVocab();
   const { languages, reviews } = state;
   const now = useNow();
-  const all = useMemo(() => [...reviews.values()].flat(), [reviews]);
+  const all = useMemo(() => timeReviews([...reviews.values()].flat()), [reviews]);
+  // Timed together, so that the times of the languages add up to the overall time.
+  const timed = useMemo(
+    () => new Map([...reviews.keys()].map((id) => [id, all.filter((review) => review.languageId === id)])),
+    [reviews, all],
+  );
   const streak = useMemo(() => dailyStreak(all, now), [all, now]);
   const tone = streak > 0 ? 'active' : 'inactive';
   const shown = languages.filter((language) => !language.hidden || reviews.get(language.id)?.length);
@@ -104,7 +125,7 @@ export function StatsView() {
                 </span>
               </h4>
               {!language.hidden && words && <Knowledge words={words} state={state} now={now} />}
-              <Metrics reviews={reviews.get(language.id) ?? NO_REVIEWS} now={now} />
+              <Metrics reviews={timed.get(language.id) ?? NO_REVIEWS} now={now} />
             </section>
           );
         })}

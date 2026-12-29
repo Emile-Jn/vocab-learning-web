@@ -1,7 +1,7 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
-import { activityLevel, dailyCounts, type DayCount } from '../../shared/stats';
+import { activityLevel, dailyCounts, type DayCount, type Timed } from '../../shared/stats';
 import type { Review } from '../../shared/types';
-import { useI18n } from '../i18n';
+import { durationFormatter, useI18n } from '../i18n';
 
 /** As many as fit in the sidebar with squares that are still easy to point at. */
 const WEEKS = 18;
@@ -23,7 +23,7 @@ function monthLabels(days: readonly DayCount[]): { week: number; day: number }[]
 }
 
 /** A square for each day of the last months, in a stronger colour the more was reviewed. */
-export function ReviewCalendar({ reviews, now }: { reviews: readonly Review[]; now: number }) {
+export function ReviewCalendar({ reviews, now }: { reviews: readonly Timed<Review>[]; now: number }) {
   const { t, locale } = useI18n();
   const [shownDay, setShownDay] = useState<number | null>(null);
   const days = useMemo(() => dailyCounts(reviews, now, WEEKS), [reviews, now]);
@@ -34,7 +34,13 @@ export function ReviewCalendar({ reviews, now }: { reviews: readonly Review[]; n
     [locale],
   );
 
-  const describe = ({ day, count }: DayCount) => t('stats.calendarDay', { date: dayFormat.format(day), count });
+  const formatDuration = useMemo(() => durationFormatter(locale), [locale]);
+
+  const describe = ({ day, count, duration }: DayCount) => {
+    const date = dayFormat.format(day);
+    if (!count) return t('stats.calendarDay', { date, count });
+    return t('stats.calendarDayTime', { date, count, time: formatDuration(duration) });
+  };
   const shown = days.find(({ day }) => day === shownDay);
   const total = days.reduce((sum, { count }) => sum + count, 0);
   // The Tab key stops once at the calendar, and the arrow keys move inside it.

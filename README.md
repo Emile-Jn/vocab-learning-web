@@ -47,6 +47,13 @@ So a well-known word can still be one to review now, which is counted separately
 revisions in a day, and a quiz has 20 words by default. If they depended on your busiest
 day instead, one huge day would make all the others look idle.
 
+**Time spent is worked out from your answers, not measured.** Each word counts for the
+time since the one before it. If that is more than 90 seconds, you were probably doing
+something else, so the word counts for 7 seconds instead, which is typical. This needs no
+timer, and also covers revisions from before the app showed it. It is an estimate: a word
+you try for more than 90 seconds counts as a break, and typing missed words again at the
+end of a quiz is left out.
+
 **The algorithm decides when to repeat a word.** There are no settings for how well or
 how far ahead you want to remember, because these are hard to judge yourself.
 
