@@ -7,6 +7,31 @@ in with Google or GitHub.
 
 Built with TypeScript, React, Hono and Cloudflare D1. Runs on Cloudflare's free plan.
 
+## Why it works this way
+
+**A right answer counts, even after 20 wrong guesses.** You have to type the exact
+word, so the chance of hitting it by accident is close to zero. If you get there in
+the end, the word was somewhere in your head, and that is what the app needs to know.
+Wrong guesses and near misses could fine-tune the scheduling, but they would not
+change much, so they are not recorded. Only asking for the answer counts as not
+remembering.
+
+The exception is an article such as *der*, *die* or *das*, which you can find by
+trying all three. The app accepts this and still counts the word as remembered.
+
+**New words wait until you know the others well.** A quiz first asks the words you
+have less than a 90% chance of remembering. New words only get the places that are
+left. Otherwise a long list would keep bringing new words, and the ones you have
+already met would not come back until the end of it. There is no daily limit: new
+words soon need repeating, and then hold back the next ones.
+
+**New words are asked before they are shown.** You may know one already. If not, show
+the answer: it stays until you continue, so you can take your time to learn it. For
+words you have seen before, it disappears after a few seconds.
+
+**The algorithm decides when to repeat a word.** There are no settings for how well or
+how far ahead you want to remember, because these are hard to judge yourself.
+
 ## Development
 
 Needs Node 22.18 or later.
