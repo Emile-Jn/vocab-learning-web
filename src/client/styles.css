@@ -340,10 +340,61 @@ input[type="text"]:focus {
   align-items: center;
   justify-content: space-between;
 }
-.deleted-tag {
+.section-note {
   font-size: 0.75rem;
   color: var(--text-muted);
   font-weight: normal;
+}
+
+.knowledge {
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+.knowledge-bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: calc(5px * var(--round));
+  overflow: hidden;
+}
+.knowledge-bar span {
+  flex-basis: 0;
+  min-width: 3px; /* A few words in a long list stay visible. */
+}
+.knowledge-levels {
+  list-style: none;
+  margin: 10px 0;
+  display: grid;
+  gap: 4px;
+}
+.knowledge-levels li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.knowledge-levels strong {
+  margin-left: auto;
+}
+.level-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: calc(3px * var(--round));
+}
+/* One colour that fades with the level, so it fits every theme. */
+.level-known {
+  background: var(--primary-ink);
+}
+.level-familiar {
+  background: color-mix(in srgb, var(--primary-ink) 65%, var(--bg-main));
+}
+.level-shaky {
+  background: color-mix(in srgb, var(--primary-ink) 38%, var(--bg-main));
+}
+.level-unseen {
+  background: var(--tint-strong);
+}
+.knowledge-due {
+  color: var(--text-muted);
 }
 
 .metrics-box {

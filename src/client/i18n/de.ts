@@ -87,6 +87,11 @@ export const de: Messages = {
   'stats.week': 'Diese Woche:',
   'stats.total': 'Bisher:',
   'stats.removed': '(Entfernt)',
+  'stats.known': 'Gut bekannt',
+  'stats.familiar': 'Vertraut',
+  'stats.shaky': 'Unsicher',
+  'stats.unseen': 'Nie gesehen',
+  'stats.due': 'Jetzt fällig: {count}',
 
   'words.none': 'Es gibt noch keine Wörter. Füge zuerst im Bereich „Üben“ eine Sprache hinzu.',
   'words.wordA': 'Wort oder Ausdruck eingeben',

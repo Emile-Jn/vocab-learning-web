@@ -87,6 +87,11 @@ export const it: Messages = {
   'stats.week': 'Questa settimana:',
   'stats.total': 'Finora:',
   'stats.removed': '(Rimossa)',
+  'stats.known': 'Ben note',
+  'stats.familiar': 'Familiari',
+  'stats.shaky': 'Incerte',
+  'stats.unseen': 'Mai viste',
+  'stats.due': 'Da ripassare ora: {count}',
 
   'words.none': 'Non ci sono ancora parole. Aggiungi prima una lingua nella sezione Gioca.',
   'words.wordA': 'Inserisci una parola o espressione',

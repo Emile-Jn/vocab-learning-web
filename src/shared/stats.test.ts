@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { dailyStreak, reviewMetrics } from './stats';
+import { DAY_MS, NEW_CARD, type Card } from './fsrs';
+import { dailyStreak, knowledgeCounts, knowledgeLevel, reviewMetrics } from './stats';
 
 const NOW = new Date(2026, 5, 17, 15).getTime(); // A Wednesday.
 const day = (offset: number, hour = 12) => new Date(2026, 5, 17 + offset, hour).getTime();
@@ -39,5 +40,28 @@ it('counts words and reviews per period, with weeks starting on Monday', () => {
   expect(reviewMetrics(reviews, NOW)).toEqual({
     words: { today: 1, week: 2, total: 3 },
     reviews: { today: 2, week: 3, total: 4 },
+  });
+});
+
+describe('knowledge levels', () => {
+  const card = (stability: number, daysAgo = 0): Card => ({
+    ...NEW_CARD,
+    stability,
+    difficulty: 5,
+    lastReviewAt: NOW - daysAgo * DAY_MS,
+    reviewCount: 1,
+  });
+
+  it('go by how long a word will be remembered', () => {
+    expect(knowledgeLevel(NEW_CARD)).toBe('unseen');
+    expect(knowledgeLevel(card(6.9))).toBe('shaky');
+    expect(knowledgeLevel(card(7))).toBe('familiar');
+    expect(knowledgeLevel(card(29.9))).toBe('familiar');
+    expect(knowledgeLevel(card(30))).toBe('known');
+  });
+
+  it('are counted once per word, with due words apart', () => {
+    const cards = [NEW_CARD, NEW_CARD, card(1), card(1, 2), card(10), card(50), card(50, 60)];
+    expect(knowledgeCounts(cards, NOW)).toEqual({ levels: { known: 2, familiar: 1, shaky: 2, unseen: 2 }, due: 2 });
   });
 });

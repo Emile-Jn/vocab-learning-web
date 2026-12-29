@@ -86,6 +86,11 @@ export const en = {
   'stats.week': 'This week:',
   'stats.total': 'So far:',
   'stats.removed': '(Removed)',
+  'stats.known': 'Well known',
+  'stats.familiar': 'Familiar',
+  'stats.shaky': 'Shaky',
+  'stats.unseen': 'Never seen',
+  'stats.due': 'To review now: {count}',
 
   'words.none': 'There are no words yet. To add words, first add a language in the Play section.',
   'words.wordA': 'Enter word or expression',

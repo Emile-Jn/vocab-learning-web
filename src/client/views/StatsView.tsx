@@ -1,8 +1,9 @@
 import { Flame } from 'lucide-react';
 import { useMemo } from 'react';
-import { dailyStreak, reviewMetrics, type PeriodCounts } from '../../shared/stats';
-import type { Review } from '../../shared/types';
+import { dailyStreak, KNOWLEDGE_LEVELS, knowledgeCounts, reviewMetrics, type PeriodCounts } from '../../shared/stats';
+import type { Review, Word } from '../../shared/types';
 import { useVocab } from '../context';
+import { cardOf, type VocabState } from '../data/store';
 import { useNow } from '../hooks';
 import { useI18n } from '../i18n';
 
@@ -39,9 +40,39 @@ function Metrics({ reviews, now }: { reviews: readonly Review[]; now: number }) 
   );
 }
 
+/** How many words are well known, familiar, shaky or never asked. */
+function Knowledge({ words, state, now }: { words: readonly Word[]; state: VocabState; now: number }) {
+  const { t, locale } = useI18n();
+  const number = new Intl.NumberFormat(locale);
+  const { levels, due } = useMemo(
+    () => knowledgeCounts(words.map((word) => cardOf(state, word.id)), now),
+    [words, state, now],
+  );
+  return (
+    <div className="knowledge">
+      <div className="knowledge-bar" aria-hidden="true">
+        {KNOWLEDGE_LEVELS.filter((level) => levels[level] > 0).map((level) => (
+          <span key={level} className={`level-${level}`} style={{ flexGrow: levels[level] }} />
+        ))}
+      </div>
+      <ul className="knowledge-levels">
+        {KNOWLEDGE_LEVELS.map((level) => (
+          <li key={level}>
+            <span className={`level-swatch level-${level}`} aria-hidden="true" />
+            <span>{t(`stats.${level}`)}</span>
+            <strong>{number.format(levels[level])}</strong>
+          </li>
+        ))}
+      </ul>
+      <div className="knowledge-due">{t('stats.due', { count: due })}</div>
+    </div>
+  );
+}
+
 export function StatsView() {
   const { t } = useI18n();
-  const { languages, reviews } = useVocab();
+  const state = useVocab();
+  const { languages, reviews } = state;
   const now = useNow();
   const all = useMemo(() => [...reviews.values()].flat(), [reviews]);
   const streak = useMemo(() => dailyStreak(all, now), [all, now]);
@@ -60,14 +91,21 @@ export function StatsView() {
           <h3>{t('stats.overall')}</h3>
           <Metrics reviews={all} now={now} />
         </section>
-        {shown.map((language) => (
-          <section key={language.id} className="stats-section">
-            <h4>
-              {language.name} {language.hidden && <span className="deleted-tag">{t('stats.removed')}</span>}
-            </h4>
-            <Metrics reviews={reviews.get(language.id) ?? NO_REVIEWS} now={now} />
-          </section>
-        ))}
+        {shown.map((language) => {
+          const words = state.words.get(language.id);
+          return (
+            <section key={language.id} className="stats-section">
+              <h4>
+                {language.name}{' '}
+                <span className="section-note">
+                  {language.hidden ? t('stats.removed') : t('words.count', { count: words?.length ?? 0 })}
+                </span>
+              </h4>
+              {!language.hidden && words && <Knowledge words={words} state={state} now={now} />}
+              <Metrics reviews={reviews.get(language.id) ?? NO_REVIEWS} now={now} />
+            </section>
+          );
+        })}
       </div>
     </aside>
   );

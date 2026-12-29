@@ -37,6 +37,12 @@ words soon need repeating, and then hold back the next ones.
 the answer: it stays until you continue, so you can take your time to learn it. For
 words you have seen before, it disappears after a few seconds.
 
+**How well a word is known depends on how long you will remember it.** The bar next to
+each language counts a word as well known once it would take a month for your chance of
+remembering it to fall to 90%, as familiar from a week, and as shaky below that. The
+chance right now would say little: it is near 100% for any word you have just answered.
+So a well-known word can still be one to review now, which is counted separately.
+
 **The algorithm decides when to repeat a word.** There are no settings for how well or
 how far ahead you want to remember, because these are hard to judge yourself.
 

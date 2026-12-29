@@ -183,6 +183,16 @@ describe('Play', () => {
     expect(screen.getByRole('button', { name: 'Deutsch' })).toBeInTheDocument();
   });
 
+  it('counts the words by how well they are known', () => {
+    addWords();
+    const [first] = store.getState().words.get('deutsch') ?? [];
+    if (first) store.addReview(first.id, true);
+    renderApp();
+    const counts = screen.getAllByRole('listitem').map((item) => item.textContent);
+    expect(counts).toEqual(['Well known0', 'Familiar0', 'Shaky1', 'Never seen2']);
+    expect(screen.getByText('To review now: 0')).toBeInTheDocument();
+  });
+
   it('says so when a language has no words', async () => {
     store.addLanguage('Latin');
     renderApp();
