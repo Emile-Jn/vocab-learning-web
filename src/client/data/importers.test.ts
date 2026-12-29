@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseBackup, parseWordList, readOldLocalData } from './importers';
+import { parseBackup, parseWordList, parseWordText, readOldLocalData } from './importers';
 
 const NOW = 1_750_000_000_000;
 
@@ -23,6 +23,52 @@ describe('parseWordList', () => {
   it('counts unusable entries instead of failing', () => {
     const entries = [null, 7, 'x', [], {}, { wordA: 'a' }, { wordA: 1, wordB: 2 }, { wordA: ' ', wordB: 'b' }];
     expect(parseWordList(entries, 'x', NOW)).toMatchObject({ invalid: entries.length, data: { words: [] } });
+  });
+});
+
+describe('parseWordText', () => {
+  const pairs = (text: string) => parseWordText(text, 'deutsch', NOW)?.data.words.map((w) => [w.wordA, w.wordB]);
+
+  it('reads the first two columns, skipping empty lines', () => {
+    expect(pairs('un\teins\r\n\r\n\t\r\n deux \tzwei\tnote\n')).toEqual([
+      ['un', 'eins'],
+      ['deux', 'zwei'],
+    ]);
+  });
+
+  it('uses a header with the column names, in any order', () => {
+    const { data } = parseWordText('\uFEFFwordB\tid\tWordA\neins\ta\tun\nzwei\t\tdeux', 'deutsch', NOW) ?? {};
+    expect(data?.words).toMatchObject([
+      { id: 'a', wordA: 'un', wordB: 'eins' },
+      { wordA: 'deux', wordB: 'zwei' },
+    ]);
+    expect(data?.words[1]?.id).toMatch(/^[\da-f-]{36}$/);
+  });
+
+  it('reads cells that a spreadsheet put in quotes', () => {
+    expect(pairs('aller\t"gehen, laufen"\n"dire ""oui"""\t"ja\nsagen"')).toEqual([
+      ['aller', 'gehen, laufen'],
+      ['dire "oui"', 'ja sagen'],
+    ]);
+  });
+
+  it('keeps other quotes as they are', () => {
+    expect(pairs('"oui" dire\tja\n"non\tnein')).toEqual([
+      ['"oui" dire', 'ja'],
+      ['"non', 'nein'],
+    ]);
+  });
+
+  it('counts lines without two sides', () => {
+    expect(parseWordText('un\teins\ndeux\ntrois\t', 'deutsch', NOW)).toMatchObject({ invalid: 2, data: { words: [{}] } });
+  });
+
+  it('reads a JSON list', () => {
+    expect(pairs('[{"wordA":"un","wordB":"eins"}]')).toEqual([['un', 'eins']]);
+  });
+
+  it.each(['', 'un eins', '{"a":1}', '{broken', '[\n\t{\n\t\t"wordA": "un"', 'wordA\twordB\n'])('refuses %j', (text) => {
+    expect(parseWordText(text, 'deutsch', NOW)).toBeNull();
   });
 });
 

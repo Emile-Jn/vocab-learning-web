@@ -39,6 +39,12 @@ const toJson = (value: unknown) => JSON.stringify(value, null, 2);
 export const wordsToJson = (state: VocabState, languageId: string, now: number) =>
   toJson(wordsOf(state, languageId, now));
 
+/** One line per word. A cell that starts with a quote is quoted, so that it isn't mistaken for a quoted cell. */
+const tsvCell = (value: unknown) => {
+  const text = String(value).replace(/[\t\r\n]+/g, ' ');
+  return text.startsWith('"') ? `"${text.replaceAll('"', '""')}"` : text;
+};
+
 export function wordsToTsv(state: VocabState, languageId: string, now: number): string {
   const columns = [
     'id',
@@ -51,7 +57,7 @@ export function wordsToTsv(state: VocabState, languageId: string, now: number): 
     'retrievability',
   ] as const;
   const rows = wordsOf(state, languageId, now).map((word) =>
-    columns.map((column) => String(word[column]).replace(/[\t\r\n]+/g, ' ')).join('\t'),
+    columns.map((column) => tsvCell(word[column])).join('\t'),
   );
   return [columns.join('\t'), ...rows, ''].join('\n');
 }

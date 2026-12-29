@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Changes, SyncResponse } from '../../shared/types';
 import { backupToJson, reviewsToCsv, wordsToJson, wordsToTsv } from './exporters';
+import { parseWordText } from './importers';
 import { parseBackup, parseWordList } from './importers';
 import { MemoryStorage, openStorage } from './storage';
 import { VocabStore } from './store';
@@ -236,6 +237,15 @@ describe('exporting', () => {
     expect(lines).toHaveLength(2);
     expect(lines[1]?.split('\t')).toHaveLength(8);
     expect(lines[1]).toContain('a b');
+  });
+
+  it('writes TSV that reads back as the same words', () => {
+    store.addWord('deutsch', '"oui"', 'ja');
+    const { data } = parseWordText(wordsToTsv(store.getState(), 'deutsch', Date.now()), 'deutsch') ?? {};
+    expect(data?.words).toMatchObject([
+      { id: firstWord().id, wordA: 'a b', wordB: 'eins' },
+      { wordA: '"oui"', wordB: 'ja' },
+    ]);
   });
 
   it('writes logs as CSV', () => {

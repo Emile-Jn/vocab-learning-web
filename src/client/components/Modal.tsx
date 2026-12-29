@@ -7,7 +7,7 @@ interface Props {
   actions: ReactNode;
 }
 
-const FOCUSABLE = 'button:not(:disabled), input:not(:disabled), select, a[href]';
+const FOCUSABLE = 'button:not(:disabled), input:not(:disabled), textarea, select, a[href]';
 
 export function Modal({ title, onClose, children, actions }: Props) {
   const titleId = useId();

@@ -368,16 +368,43 @@ describe('Words', () => {
   });
 
   it.each([
-    ['[{"wordA":"un","wordB":"eins"},{"wordA":3}]', 'Added: 1. Updated: 0. Already there: 0. Invalid: 1.'],
-    ['{"a":1}', 'The file must contain a list of words.'],
-    ['{broken', 'The file is not valid JSON.'],
-  ])('imports a file: %s', async (content, message) => {
+    ['words.json', '[{"wordA":"un","wordB":"eins"},{"wordA":3}]', 'Added: 1. Updated: 0. Already there: 0. Invalid: 1.'],
+    ['words.tsv', 'un\teins\ndeux\tzwei\n', 'Added: 2. Updated: 0. Already there: 0. Invalid: 0.'],
+    ['words.json', '{"a":1}', /^No list of words found/],
+    ['words.txt', new Uint8Array([0xe9, 0x09, 0x61]), /^The text in this file can’t be read/],
+  ])('imports a file: %s, %s', async (name, content, message) => {
     store.addLanguage('Deutsch');
     renderApp();
     await openTab('Words');
-    await click('Import File');
-    await user.upload(screen.getByTestId('file-input'), new File([content], 'words.json', { type: 'application/json' }));
+    await click('Import');
+    await user.upload(screen.getByTestId('file-input'), new File([content], name));
     expect(await screen.findByText(message)).toBeInTheDocument();
+  });
+
+  it('imports pasted text, and keeps it if it is unusable', async () => {
+    store.addLanguage('Deutsch');
+    renderApp();
+    await openTab('Words');
+    await click('Import');
+    const dialog = within(screen.getByRole('dialog'));
+    const field = dialog.getByRole('textbox', { name: 'Words to import' });
+    const submit = dialog.getByRole('button', { name: 'Import' });
+    expect(submit).toBeDisabled();
+
+    await user.click(field);
+    await user.paste('la maison');
+    await user.click(submit);
+    expect(screen.getByText(/^No list of words found/)).toBeInTheDocument();
+    expect(field).toHaveValue('la maison');
+
+    await user.click(field);
+    await user.paste('\tdas Haus\nle chien\tder Hund');
+    await user.click(submit);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(rows().map((row) => row.textContent)).toEqual([
+      expect.stringContaining('la maison → das Haus'),
+      expect.stringContaining('le chien → der Hund'),
+    ]);
   });
 });
 

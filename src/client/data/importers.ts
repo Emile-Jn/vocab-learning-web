@@ -52,6 +52,48 @@ export function parseWordList(list: readonly unknown[], languageId: string, now 
   return { data: { languages: [], words, reviews: [], settings: null }, invalid };
 }
 
+/** One cell and what ends it. Spreadsheets put quotes around cells with commas, quotes or line breaks. */
+const TSV_CELL = /(?:"([^"]*(?:""[^"]*)*)"|([^\t\r\n]*))(\t|\r\n|\r|\n|$)/y;
+
+function parseTsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  TSV_CELL.lastIndex = 0;
+  while (TSV_CELL.lastIndex < text.length) {
+    const [, quoted, plain = '', end] = TSV_CELL.exec(text) ?? [];
+    row.push(quoted === undefined ? plain : quoted.replaceAll('""', '"').replace(/[\t\r\n]+/g, ' '));
+    if (end === '\t') continue;
+    rows.push(row);
+    row = [];
+  }
+  if (row.length) rows.push(row);
+  return rows.filter((cells) => cells.some((cell) => cell.trim()));
+}
+
+/**
+ * Reads a file or pasted text: a JSON list, or tab-separated lines. Lines hold
+ * the two sides first, unless a header names the columns, as in our own export.
+ * Returns null if there are no words in it.
+ */
+export function parseWordText(text: string, languageId: string, now = Date.now()): ParsedImport | null {
+  try {
+    const list: unknown = JSON.parse(text);
+    return Array.isArray(list) ? parseWordList(list, languageId, now) : null;
+  } catch {
+    // Not JSON, so read it as lines.
+  }
+  if (!text.includes('\t')) return null;
+  const rows = parseTsv(text.replace(/^\uFEFF/, ''));
+  const header = rows[0]?.map((cell) => cell.trim().toLowerCase()) ?? [];
+  const [id, a, b] = ['id', 'worda', 'wordb'].map((name) => header.indexOf(name)) as [number, number, number];
+  const entries =
+    a >= 0 && b >= 0
+      ? rows.slice(1).map((cells) => ({ id: cells[id]?.trim(), wordA: cells[a], wordB: cells[b] }))
+      : rows.map(([wordA, wordB]) => ({ wordA, wordB }));
+  const parsed = parseWordList(entries, languageId, now);
+  return parsed.data.words.length ? parsed : null;
+}
+
 /** Old logs have no ID. Deriving one means importing the same file twice adds nothing. */
 const legacyReviewId = (wordId: string, time: number) => `log:${time}:${wordId}`.slice(0, MAX_ID_LENGTH);
 

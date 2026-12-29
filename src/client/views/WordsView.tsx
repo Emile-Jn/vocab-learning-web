@@ -3,15 +3,14 @@ import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { DAY_MS, nextInterval, retention, TARGET_RETENTION } from '../../shared/fsrs';
 import type { Word } from '../../shared/types';
 import { WEIGHTS } from '../../shared/weights';
-import { FileButton } from '../components/FileButton';
 import { LanguageTabs } from '../components/LanguageTabs';
 import { Modal } from '../components/Modal';
 import { useSession, useToast, useVocab } from '../context';
 import { download, wordsToJson, wordsToTsv } from '../data/exporters';
-import { parseWordList } from '../data/importers';
 import { cardOf, type VocabState } from '../data/store';
 import { useNow, usePaged } from '../hooks';
 import { useI18n } from '../i18n';
+import { ImportWords } from './ImportWords';
 
 const NO_WORDS: readonly Word[] = [];
 
@@ -114,7 +113,6 @@ function AddWord({ languageId }: { languageId: string }) {
 export function WordsView() {
   const { t } = useI18n();
   const { store } = useSession();
-  const toast = useToast();
   const state = useVocab();
   const now = useNow();
   const [chosenId, setChosenId] = useState<string | null>(null);
@@ -136,20 +134,6 @@ export function WordsView() {
   if (!language) {
     return <div className="empty-state glass">{t('words.none')}</div>;
   }
-
-  const importFile = async (file: File) => {
-    setImporting(false);
-    let list: unknown;
-    try {
-      list = JSON.parse(await file.text());
-    } catch {
-      return toast(t('words.importUnreadable'), 'error');
-    }
-    if (!Array.isArray(list)) return toast(t('words.importNotList'), 'error');
-    const { data, invalid } = parseWordList(list, language.id);
-    const { added, updated, skipped } = store.merge(data, 'incoming');
-    toast(t('words.importDone', { added, updated, skipped, invalid }));
-  };
 
   return (
     <div className="view-content">
@@ -215,24 +199,7 @@ export function WordsView() {
         </button>
       )}
 
-      {importing && (
-        <Modal
-          title={t('words.importTitle')}
-          onClose={() => setImporting(false)}
-          actions={
-            <>
-              <button className="btn btn-secondary" onClick={() => setImporting(false)}>
-                {t('common.cancel')}
-              </button>
-              <FileButton className="btn btn-primary" onFile={importFile}>
-                {t('words.chooseFile')}
-              </FileButton>
-            </>
-          }
-        >
-          <p>{t('words.importText')}</p>
-        </Modal>
-      )}
+      {importing && <ImportWords languageId={language.id} onClose={() => setImporting(false)} />}
       {deleting && (
         <Modal
           title={t('words.deleteTitle')}

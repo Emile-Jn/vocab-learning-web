@@ -2,12 +2,19 @@ import { useRef, type ReactNode } from 'react';
 
 interface Props {
   className?: string;
+  /** The file types to offer. */
+  accept?: string;
   onFile: (file: File) => void;
   children: ReactNode;
 }
 
-/** A button that opens the file picker for a JSON file. */
-export function FileButton({ className = 'btn btn-secondary', onFile, children }: Props) {
+/** A button that opens the file picker for a JSON file, or other types in `accept`. */
+export function FileButton({
+  className = 'btn btn-secondary',
+  accept = '.json,application/json',
+  onFile,
+  children,
+}: Props) {
   const input = useRef<HTMLInputElement>(null);
   return (
     <>
@@ -17,7 +24,7 @@ export function FileButton({ className = 'btn btn-secondary', onFile, children }
       <input
         ref={input}
         type="file"
-        accept=".json,application/json"
+        accept={accept}
         hidden
         data-testid="file-input"
         onChange={(event) => {
