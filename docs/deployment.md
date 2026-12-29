@@ -119,12 +119,30 @@ They take effect within a minute or two. Until then, some sign-ins can fail with
    Measured on 28 December 2026: `/api/sync` 3 to 10 ms, and up to 16 ms after a break. Signing in takes 7 to 39 ms in a
    freshly started copy of the Worker. None of the recorded requests was refused.
 
+## 6. Publish on every push
+
+In the dashboard, open the Worker `vocab-learning` → Settings → Builds → Git
+repository → **Connect**, and choose the GitHub repository with these settings:
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Build command | `npm run check && npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Enable Preview builds | off |
+| Path (under Advanced settings) | `/` |
+
+Every push to `main` then runs all checks, builds and publishes. If a check
+fails, the site stays on the previous version. The result is shown next to the
+commit on GitHub, and in the dashboard under Deployments.
+
 ## Later
 
 | Task | Command |
 |---|---|
-| Publish a new version | `npm run deploy` |
-| Update the tables, if `migrations/` has new files (before deploying) | `npm run db:migrate:remote` |
+| Publish a new version | `git push` on `main` |
+| Publish without pushing | `npm run deploy` |
+| Update the tables, if `migrations/` has new files (before pushing) | `npm run db:migrate:remote` |
 | Go back to the previous version | `npx wrangler rollback` |
 | Back up the whole database | `npx wrangler d1 export vocab-learning --remote --output=./vocab_backup.sql` |
 

@@ -33,7 +33,7 @@ It only exists here, not in production builds.
 |---|---|
 | `npm run check` | Types, lint and all tests |
 | `npm run preview` | Runs the production build locally |
-| `npm run deploy` | Checks, builds and publishes |
+| `npm run deploy` | Checks, builds and publishes by hand. Pushing to `main` does the same |
 | `npm run train -- backup.json` | Fits the scheduling weights to an exported backup |
 
 ## Where things are
