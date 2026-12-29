@@ -80,6 +80,9 @@ export const it: Messages = {
   'quiz.switch': 'Cambia lingua (S)',
 
   'stats.streak': 'Giorni di fila:',
+  'stats.calendar': 'Ripassi al giorno',
+  'stats.calendarTotal': '{count|ripasso|ripassi} in {weeks} settimane',
+  'stats.calendarDay': '{date}: {count|ripasso|ripassi}',
   'stats.overall': 'Totale',
   'stats.uniqueWords': 'Parole diverse ripassate:',
   'stats.revisions': 'Numero di ripassi:',

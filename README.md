@@ -43,6 +43,10 @@ remembering it to fall to 90%, as familiar from a week, and as shaky below that.
 chance right now would say little: it is near 100% for any word you have just answered.
 So a well-known word can still be one to review now, which is counted separately.
 
+**The colours in the calendar have fixed steps.** They change at 1, 20, 40 and 80
+revisions in a day, and a quiz has 20 words by default. If they depended on your busiest
+day instead, one huge day would make all the others look idle.
+
 **The algorithm decides when to repeat a word.** There are no settings for how well or
 how far ahead you want to remember, because these are hard to judge yourself.
 

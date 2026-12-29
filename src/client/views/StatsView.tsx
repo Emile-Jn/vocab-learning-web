@@ -6,6 +6,7 @@ import { useVocab } from '../context';
 import { cardOf, type VocabState } from '../data/store';
 import { useNow } from '../hooks';
 import { useI18n } from '../i18n';
+import { ReviewCalendar } from './ReviewCalendar';
 
 const NO_REVIEWS: readonly Review[] = [];
 
@@ -86,6 +87,7 @@ export function StatsView() {
         <span className={`streak-number ${tone}`}>{streak}</span>
         <Flame className={`streak-icon ${tone}`} size={28} aria-hidden="true" />
       </div>
+      <ReviewCalendar reviews={all} now={now} />
       <div className="stats-scrollable">
         <section className="stats-section">
           <h3>{t('stats.overall')}</h3>

@@ -80,6 +80,9 @@ export const fr: Messages = {
   'quiz.switch': 'Changer de langue (S)',
 
   'stats.streak': 'Jours d’affilée :',
+  'stats.calendar': 'Révisions par jour',
+  'stats.calendarTotal': '{count|révision|révisions} en {weeks} semaines',
+  'stats.calendarDay': '{date} : {count|révision|révisions}',
   'stats.overall': 'Total',
   'stats.uniqueWords': 'Mots différents révisés :',
   'stats.revisions': 'Nombre de révisions :',

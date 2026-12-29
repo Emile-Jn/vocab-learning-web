@@ -79,6 +79,9 @@ export const en = {
   'quiz.switch': 'Switch Language (S)',
 
   'stats.streak': 'Daily streak:',
+  'stats.calendar': 'Revisions per day',
+  'stats.calendarTotal': '{count|revision|revisions} in {weeks} weeks',
+  'stats.calendarDay': '{date}: {count|revision|revisions}',
   'stats.overall': 'Overall',
   'stats.uniqueWords': 'Unique words revised:',
   'stats.revisions': 'Number of revisions:',

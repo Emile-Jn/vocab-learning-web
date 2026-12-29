@@ -264,6 +264,26 @@ describe('Play', () => {
   });
 });
 
+describe('Calendar', () => {
+  it('shows the revisions of a day when pointed at or reached with the arrow keys', async () => {
+    addKnownWords(2);
+    renderApp();
+    const days = within(screen.getByRole('group', { name: 'Revisions per day' })).getAllByRole('button');
+    const [yesterday, today] = days.slice(-2) as [HTMLElement, HTMLElement];
+    expect(screen.getByText('2 revisions in 18 weeks')).toBeInTheDocument();
+
+    await user.hover(today);
+    expect(screen.getByText(/: 2 revisions$/)).toBeInTheDocument();
+    await user.unhover(today);
+    expect(screen.getByText('2 revisions in 18 weeks')).toBeInTheDocument();
+
+    act(() => today.focus());
+    await user.keyboard('{ArrowUp}');
+    expect(yesterday).toHaveFocus();
+    expect(screen.getByText(/: 0 revisions$/)).toBeInTheDocument();
+  });
+});
+
 describe('Languages', () => {
   it('adds one, explaining what is wrong with a bad name', async () => {
     renderApp();

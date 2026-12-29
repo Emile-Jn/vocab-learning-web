@@ -80,6 +80,9 @@ export const de: Messages = {
   'quiz.switch': 'Sprache wechseln (S)',
 
   'stats.streak': 'Tage in Folge:',
+  'stats.calendar': 'Wiederholungen pro Tag',
+  'stats.calendarTotal': '{count|Wiederholung|Wiederholungen} in {weeks} Wochen',
+  'stats.calendarDay': '{date}: {count|Wiederholung|Wiederholungen}',
   'stats.overall': 'Gesamt',
   'stats.uniqueWords': 'Verschiedene Wörter wiederholt:',
   'stats.revisions': 'Anzahl der Wiederholungen:',

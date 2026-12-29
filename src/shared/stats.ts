@@ -47,6 +47,38 @@ export function reviewMetrics(reviews: readonly { wordId: string; reviewedAt: nu
   };
 }
 
+export interface DayCount {
+  /** When the day starts, in local time. */
+  day: number;
+  count: number;
+}
+
+/** Reviews on each day of the last weeks, from a Monday up to today. */
+export function dailyCounts(reviews: readonly { reviewedAt: number }[], now: number, weeks: number): DayCount[] {
+  const counts = new Map<number, number>();
+  for (const { reviewedAt } of reviews) {
+    const day = dayStart(reviewedAt);
+    counts.set(day, (counts.get(day) ?? 0) + 1);
+  }
+  const days: DayCount[] = [];
+  const today = dayStart(now);
+  for (let day = dayStart(weekStart(now), -7 * (weeks - 1)); day <= today; day = dayStart(day, 1)) {
+    days.push({ day, count: counts.get(day) ?? 0 });
+  }
+  return days;
+}
+
+/** Reviews in a day from which each colour starts. A quiz has 20 words unless changed in the settings. */
+const ACTIVITY_FROM = [1, 20, 40, 80];
+
+/**
+ * How busy a day was, from 0 for no reviews to 4. The steps are fixed, because
+ * next to the busiest day so far, one huge day would make all others look idle.
+ */
+export function activityLevel(count: number): number {
+  return ACTIVITY_FROM.filter((from) => count >= from).length;
+}
+
 /** From best known to never asked. */
 export const KNOWLEDGE_LEVELS = ['known', 'familiar', 'shaky', 'unseen'] as const;
 export type KnowledgeLevel = (typeof KNOWLEDGE_LEVELS)[number];
