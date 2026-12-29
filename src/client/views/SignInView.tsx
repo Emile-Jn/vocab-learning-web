@@ -1,4 +1,3 @@
-import { Sparkles } from 'lucide-react';
 import { SignInButtons } from '../components/SignInButtons';
 import { useI18n } from '../i18n';
 
@@ -7,7 +6,6 @@ export function SignInView({ failed, onGuest }: { failed: boolean; onGuest: () =
   return (
     <main className="signin-view">
       <div className="signin-card glass">
-        <Sparkles className="branding-icon" size={32} aria-hidden="true" />
         <h1>{t('signin.title')}</h1>
         <p>{t('signin.subtitle')}</p>
         {failed && (
