@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useSession, useVocab } from '../context';
 import { useSounds } from '../hooks';
 import { useI18n, type I18n } from '../i18n';
-import { checkAnswer, type AnswerResult } from '../quiz/answer';
-import { answerCorrectly, hideAnswer, showAnswer, type Quiz, type QuizStep } from '../quiz/quiz';
+import { checkAnswer, isClose, type AnswerResult } from '../quiz/answer';
+import { answerCorrectly, hideAnswer, noteCloseGuess, showAnswer, type Quiz, type QuizStep } from '../quiz/quiz';
 
 const FEEDBACK_MS = 1_500;
 const SHORTCUT = /Mac|iP(hone|ad|od)/.test(navigator.userAgent) ? '⌘J' : 'Ctrl+J';
@@ -22,7 +22,7 @@ const feedbackText = (t: I18n['t'], result: Exclude<AnswerResult, 'empty'>) => t
 export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: Props) {
   const { t } = useI18n();
   const { store } = useSession();
-  const { settings, wordById } = useVocab();
+  const { settings, wordById, words } = useVocab();
   const playSound = useSounds(settings.soundOn);
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<{ result: Exclude<AnswerResult, 'empty'>; id: number } | null>(null);
@@ -36,13 +36,19 @@ export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: P
   const answerHeld = quiz.hintUntil === 'continue';
 
   const apply = (step: QuizStep) => {
-    if (step.log) store.addReview(step.log.wordId, step.log.correct);
+    if (step.log) store.addReview(step.log.wordId, step.log.correct, step.log.close);
     onChange(step.quiz);
+  };
+
+  const check = (answer: string): AnswerResult => {
+    if (!word) return 'empty';
+    const others = (words.get(word.languageId) ?? []).filter((other) => other.id !== word.id);
+    return checkAnswer(answer, word.wordB, others.map((other) => other.wordB));
   };
 
   const submit = () => {
     if (!word || answerVisible) return;
-    const result = checkAnswer(input, word.wordB);
+    const result = check(input);
     if (result === 'empty') return;
     setFeedback((previous) => ({ result, id: (previous?.id ?? 0) + 1 }));
     if (result === 'correct') {
@@ -51,15 +57,18 @@ export function QuizCard({ quiz, languageName, onChange, onRestart, onLeave }: P
       apply(answerCorrectly(quiz));
     } else {
       playSound('wrong');
+      if (isClose(result)) onChange(noteCloseGuess(quiz));
       inputRef.current?.select();
     }
   };
 
   const reveal = () => {
     if (answerVisible) return;
+    // What was typed counts, even if it was never submitted.
+    const guessed = isClose(check(input)) ? noteCloseGuess(quiz) : quiz;
     setInput('');
     setFeedback(null);
-    apply(showAnswer(quiz, settings.wordSpacing, Date.now() + settings.hintSeconds * 1000));
+    apply(showAnswer(guessed, settings.wordSpacing, Date.now() + settings.hintSeconds * 1000));
   };
 
   useEffect(() => {

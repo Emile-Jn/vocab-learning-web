@@ -26,7 +26,7 @@ describe('syncUser', () => {
     const sent = changes({
       languages: [language()],
       words: [word()],
-      reviews: [review(), review({ id: 'r2', correct: false })],
+      reviews: [review(), review({ id: 'r2', correct: false }), review({ id: 'r3', correct: false, close: true })],
       settings: settingsRecord(1000),
     });
     await sync(sent);
@@ -74,6 +74,12 @@ describe('syncUser', () => {
     };
     await syncUser(env.DB, user, v.parse(syncRequestSchema, JSON.parse(JSON.stringify(request))));
     expect((await sync()).changes.settings).toEqual({ value: { ...value, theme: 'obsidian' }, updatedAt: 2000 });
+  });
+
+  it('accepts reviews from before close misses were recorded', async () => {
+    const request = { cursor: 0, changes: changes({ reviews: [review({ correct: false, close: undefined })] }) };
+    await syncUser(env.DB, user, v.parse(syncRequestSchema, JSON.parse(JSON.stringify(request))));
+    expect((await sync()).changes.reviews).toEqual([review({ correct: false, close: false })]);
   });
 
   it('keeps the newest settings', async () => {

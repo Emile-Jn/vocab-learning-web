@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   cardFromReviews,
+  CLOSE_CREDIT,
   DAY_MS,
   DEFAULT_WEIGHTS,
   forgettingCurve,
@@ -10,6 +11,7 @@ import {
   retention,
   reviewPriority,
   step,
+  stepOutcome,
   type Card,
 } from './fsrs';
 import { WEIGHTS } from './weights';
@@ -61,6 +63,33 @@ describe('memory state', () => {
     const state = { stability: 10, difficulty: 5 };
     expect(step(state, 0.5, 1)).toEqual(step(state, 0, 1));
     expect(step(state, 1.5, 1)).not.toEqual(step(state, 0, 1));
+  });
+});
+
+describe('a close miss', () => {
+  const close = { correct: false, close: true };
+  const states = [null, ...[0.5, 3, 10, 100].map((stability) => ({ stability, difficulty: 5 }))];
+
+  it.each(states)('lies between wrong and right, nearer to wrong, from %j', (state) => {
+    for (const days of [0, 1, 10, 200]) {
+      const [wrong, middle, right] = [step(state, days, 1), stepOutcome(state, days, close), step(state, days, 3)];
+      const share = Math.log(middle.stability / wrong.stability) / Math.log(right.stability / wrong.stability);
+      expect(share).toBeCloseTo(CLOSE_CREDIT, 6);
+      expect(middle.difficulty).toBeLessThan(wrong.difficulty);
+      expect(middle.difficulty).toBeGreaterThan((wrong.difficulty + right.difficulty) / 2);
+    }
+  });
+
+  it('still shortens the interval of a word reviewed when due', () => {
+    const state = { stability: 10, difficulty: 5 };
+    expect(stepOutcome(state, 10, close).stability).toBeCloseTo(3.05, 2);
+    expect(stepOutcome(state, 10, close).difficulty).toBeCloseTo(7.5, 1);
+  });
+
+  it('counts as a miss, and changes nothing for a right answer', () => {
+    expect(cardFromReviews([{ reviewedAt: NOW, ...close }])).toMatchObject({ reviewCount: 1, correctCount: 0 });
+    const right = { reviewedAt: NOW, correct: true };
+    expect(cardFromReviews([{ ...right, close: true }])).toEqual(cardFromReviews([right]));
   });
 });
 

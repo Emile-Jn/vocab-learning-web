@@ -72,6 +72,7 @@ export const fr: Messages = {
   'quiz.case': 'Attention aux majuscules !',
   'quiz.spacesAndCase': 'Attention aux espaces et aux majuscules !',
   'quiz.accents': 'Vérifiez les accents !',
+  'quiz.close': 'Presque !',
   'quiz.done': 'Quiz terminé !',
   'quiz.outOf': 'sur {total}',
   'quiz.scoreNote': 'Mots trouvés sans voir la réponse',

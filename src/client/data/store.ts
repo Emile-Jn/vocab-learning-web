@@ -176,10 +176,11 @@ export class VocabStore {
     this.commit({ ...noChanges(), words: [{ ...word, deleted: true, updatedAt: this.nextTime(word) }] });
   }
 
-  addReview(wordId: string, correct: boolean): void {
+  addReview(wordId: string, correct: boolean, close = false): void {
     const word = this.wordMap.get(wordId);
     if (!word) return;
-    const review = { id: crypto.randomUUID(), wordId, languageId: word.languageId, reviewedAt: Date.now(), correct };
+    const { languageId } = word;
+    const review = { id: crypto.randomUUID(), wordId, languageId, reviewedAt: Date.now(), correct, close };
     this.commit({ ...noChanges(), reviews: [review] });
   }
 

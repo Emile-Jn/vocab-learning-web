@@ -63,6 +63,7 @@ export const review = (partial: Partial<Review> = {}): Review => ({
   languageId: 'deutsch',
   reviewedAt: 2000,
   correct: true,
+  close: false,
   ...partial,
 });
 

@@ -18,7 +18,15 @@ interface WordRow {
   deleted: number;
   seq: number;
 }
-interface ReviewRow { id: string; word_id: string; language_id: string; reviewed_at: number; correct: number; seq: number }
+interface ReviewRow {
+  id: string;
+  word_id: string;
+  language_id: string;
+  reviewed_at: number;
+  correct: number;
+  close: number;
+  seq: number;
+}
 interface SettingsRow { value: string; updated_at: number; seq: number }
 
 const NEXT_SEQ = '(SELECT seq FROM sync_state WHERE user_id = ?1)';
@@ -43,8 +51,9 @@ const PUSH_WORDS = `
   WHERE excluded.updated_at > words.updated_at`;
 
 const PUSH_REVIEWS = `
-  INSERT INTO reviews (user_id, id, word_id, language_id, reviewed_at, correct, seq)
-  SELECT ?1, value->>'id', value->>'wordId', value->>'languageId', value->>'reviewedAt', value->>'correct', ${NEXT_SEQ}
+  INSERT INTO reviews (user_id, id, word_id, language_id, reviewed_at, correct, close, seq)
+  SELECT ?1, value->>'id', value->>'wordId', value->>'languageId', value->>'reviewedAt', value->>'correct',
+    coalesce(value->>'close', 0), ${NEXT_SEQ}
   FROM json_each(?2) WHERE true
   ON CONFLICT (user_id, id) DO NOTHING`;
 
@@ -137,6 +146,7 @@ export async function syncUser(
         languageId: r.language_id,
         reviewedAt: r.reviewed_at,
         correct: r.correct === 1,
+        close: r.close === 1,
       })),
       settings: settingsRow
         ? { value: normaliseSettings(JSON.parse(settingsRow.value)), updatedAt: settingsRow.updated_at }

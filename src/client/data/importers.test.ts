@@ -47,7 +47,7 @@ describe('parseBackup', () => {
     ]);
     expect(data?.words).toHaveLength(1);
     expect(data?.reviews).toMatchObject([
-      { wordId: 'a', languageId: 'deutsch', correct: true, reviewedAt: Date.UTC(2026, 0, 2, 3, 4, 5) },
+      { wordId: 'a', languageId: 'deutsch', correct: true, close: false, reviewedAt: Date.UTC(2026, 0, 2, 3, 4, 5) },
     ]);
     expect(invalid).toBe(1);
   });

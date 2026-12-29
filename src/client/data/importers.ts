@@ -70,6 +70,7 @@ function parseLogs(list: readonly unknown[], languageId: string): { reviews: Rev
       languageId,
       reviewedAt: time,
       correct: entry.wasCorrect,
+      close: entry.wasClose === true,
     });
   }
   return { reviews, invalid };

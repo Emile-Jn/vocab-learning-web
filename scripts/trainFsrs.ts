@@ -11,15 +11,16 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DAY_MS, DEFAULT_WEIGHTS, forgettingCurve, step, type MemoryState, type Rating } from '../src/shared/fsrs.ts';
+import { DAY_MS, DEFAULT_WEIGHTS, forgettingCurve, stepOutcome, type MemoryState } from '../src/shared/fsrs.ts';
 
 interface Backup {
-  logs?: Record<string, { wordID: string; dateTime: string; wasCorrect: boolean }[]>;
+  logs?: Record<string, { wordID: string; dateTime: string; wasCorrect: boolean; wasClose?: boolean }[]>;
 }
 
 interface TimedReview {
   days: number;
-  rating: Rating;
+  correct: boolean;
+  close: boolean;
 }
 
 const OUTPUT = join(import.meta.dirname, '..', 'src', 'shared', 'fsrsWeights.json');
@@ -34,12 +35,13 @@ function readHistories(backup: Backup): TimedReview[][] {
     for (const wordLogs of Map.groupBy(logs, (log) => log.wordID).values()) {
       if (wordLogs.length < 2) continue;
       const sorted = wordLogs
-        .map((log) => ({ time: Date.parse(log.dateTime), correct: log.wasCorrect }))
+        .map((log) => ({ time: Date.parse(log.dateTime), correct: log.wasCorrect, close: log.wasClose === true }))
         .sort((a, b) => a.time - b.time);
       histories.push(
-        sorted.map(({ time, correct }, i) => ({
+        sorted.map(({ time, correct, close }, i) => ({
           days: Math.max(0, time - (sorted[i - 1]?.time ?? time)) / DAY_MS,
-          rating: correct ? 3 : 1,
+          correct,
+          close,
         })),
       );
     }
@@ -53,13 +55,13 @@ function loss(weights: readonly number[], histories: readonly TimedReview[][]): 
   let count = 0;
   for (const history of histories) {
     let state: MemoryState | null = null;
-    for (const { days, rating } of history) {
+    for (const { days, correct, close } of history) {
       if (state) {
         const recall = Math.min(Math.max(forgettingCurve(days, state.stability, weights), 1e-6), 1 - 1e-6);
-        total -= Math.log(rating === 3 ? recall : 1 - recall);
+        total -= Math.log(correct ? recall : 1 - recall);
         count++;
       }
-      state = step(state, days, rating, weights);
+      state = stepOutcome(state, days, { correct, close }, weights);
     }
   }
   return total / count;

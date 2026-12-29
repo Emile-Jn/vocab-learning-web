@@ -72,6 +72,7 @@ export const it: Messages = {
   'quiz.case': 'Attenzione alle maiuscole!',
   'quiz.spacesAndCase': 'Attenzione agli spazi e alle maiuscole!',
   'quiz.accents': 'Controlla gli accenti!',
+  'quiz.close': 'Quasi!',
   'quiz.done': 'Quiz completato!',
   'quiz.outOf': 'su {total}',
   'quiz.scoreNote': 'Parole indovinate senza vedere la risposta',

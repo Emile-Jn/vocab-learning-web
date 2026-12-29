@@ -12,12 +12,20 @@ Built with TypeScript, React, Hono and Cloudflare D1. Runs on Cloudflare's free 
 **A right answer counts, even after 20 wrong guesses.** You have to type the exact
 word, so the chance of hitting it by accident is close to zero. If you get there in
 the end, the word was somewhere in your head, and that is what the app needs to know.
-Wrong guesses and near misses could fine-tune the scheduling, but they would not
-change much, so they are not recorded. Only asking for the answer counts as not
-remembering.
+Wrong guesses on the way there would not change the scheduling much, so they are not
+recorded. Only asking for the answer counts as not remembering.
 
 The exception is an article such as *der*, *die* or *das*, which you can find by
 trying all three. The app accepts this and still counts the word as remembered.
+
+**A close miss counts for something.** If you ask for the answer after a guess that was
+nearly right, you knew more than someone who drew a blank. It is still a miss, but the
+word comes back a little later and is not marked as so difficult: a quarter of the way
+from a wrong answer to a right one. That quarter is an estimate, not fitted to data.
+
+Close means at most one mistake for every four letters, and never more than three. The
+article, accents, capitals and spaces are ignored. Another word from your list is
+a mix-up, so it does not count. The app says "Almost!" so you can try again first.
 
 **New words wait until you know the others well.** A quiz first asks the words you
 have less than a 90% chance of remembering. New words only get the places that are

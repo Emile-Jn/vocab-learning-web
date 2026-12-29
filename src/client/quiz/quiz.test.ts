@@ -6,6 +6,7 @@ import {
   createQuiz,
   hideAnswer,
   loadQuiz,
+  noteCloseGuess,
   removeMissing,
   saveQuiz,
   selectWords,
@@ -44,7 +45,7 @@ describe('a quiz', () => {
   it('gives full marks when every answer is right', () => {
     const { quiz, logs } = play(['right', 'right', 'right', 'right', 'right']);
     expect(quiz).toMatchObject({ queue: [], total: 5, completed: 5, score: 5 });
-    expect(logs).toEqual(words.map((w) => ({ wordId: w.id, correct: true })));
+    expect(logs).toEqual(words.map((w) => ({ wordId: w.id, correct: true, close: false })));
   });
 
   it('repeats a word whose answer was shown, three words later', () => {
@@ -57,8 +58,27 @@ describe('a quiz', () => {
   it('gives no point for a word whose answer was shown, and logs it once', () => {
     const { quiz, logs } = play(['hint', 'right', 'right', 'right', 'right', 'right', 'right']);
     expect(quiz).toMatchObject({ queue: [], completed: 5, score: 4 });
-    expect(logs.filter((log) => log?.wordId === 'a')).toEqual([{ wordId: 'a', correct: false }]);
+    expect(logs.filter((log) => log?.wordId === 'a')).toEqual([{ wordId: 'a', correct: false, close: false }]);
     expect(logs).toHaveLength(5);
+  });
+
+  it('logs a close guess as a miss that was close, for that word only', () => {
+    const start = createQuiz('x', words, known, keepOrder);
+    const { logs } = play(['hint', 'hint', 'right', 'hint'], noteCloseGuess(start));
+    expect(logs).toEqual([
+      { wordId: 'a', correct: false, close: true },
+      { wordId: 'b', correct: false, close: false },
+    ]);
+  });
+
+  it('forgets a close guess once the word is answered', () => {
+    const { logs } = play(['right'], noteCloseGuess(createQuiz('x', words, known, keepOrder)));
+    expect(logs).toEqual([{ wordId: 'a', correct: true, close: false }]);
+  });
+
+  it('ignores close guesses once the word is logged', () => {
+    const { quiz } = play(['hint']);
+    expect(noteCloseGuess(quiz)).toBe(quiz);
   });
 
   it('only counts the word as completed at the repeat', () => {
@@ -152,6 +172,13 @@ describe('saving', () => {
     saveQuiz('me', quiz);
     expect(loadQuiz('me')).toEqual(quiz);
     expect(loadQuiz('someone-else')).toBeNull();
+  });
+
+  it('restores a close guess', () => {
+    saveQuiz('me', noteCloseGuess(createQuiz('x', words, known)));
+    const quiz = loadQuiz('me');
+    if (!quiz) throw new Error('No quiz');
+    expect(showAnswer(quiz, 3, 1000).log?.close).toBe(true);
   });
 
   it('forgets a finished quiz', () => {

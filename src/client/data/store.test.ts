@@ -117,13 +117,15 @@ describe('importing', () => {
   it('restores a backup into an empty app, and adds nothing the second time', async () => {
     store.addWord('deutsch', 'un', 'eins');
     store.addReview(firstWord().id, true);
+    store.addReview(firstWord().id, false, true);
     store.addLanguage('Latin');
     store.setLanguageHidden('latin', true);
     const parsed = parseBackup(JSON.parse(backupToJson(store.getState(), Date.now())));
     if (!parsed) throw new Error('Not a backup');
 
     const other = await VocabStore.open(new MemoryStorage());
-    expect(other.merge(parsed.data, 'incoming')).toMatchObject({ added: 1, reviewsAdded: 1 });
+    expect(other.merge(parsed.data, 'incoming')).toMatchObject({ added: 1, reviewsAdded: 2 });
+    expect(other.getState().reviews).toEqual(store.getState().reviews);
     expect(other.getState().languages.map((l) => l.hidden)).toEqual([false, true]);
     expect([...other.getState().cards]).toEqual([...store.getState().cards]);
     expect(other.merge(parsed.data, 'incoming')).toMatchObject({ added: 0, updated: 0, reviewsAdded: 0 });
@@ -238,7 +240,7 @@ describe('exporting', () => {
 
   it('writes logs as CSV', () => {
     const lines = reviewsToCsv(store.getState().reviews.get('deutsch') ?? []).trimEnd().split('\n');
-    expect(lines[0]).toBe('wordID,dateTime,wasCorrect');
-    expect(lines[1]).toMatch(/,\d{4}-\d\d-\d\dT.*Z,true$/);
+    expect(lines[0]).toBe('wordID,dateTime,wasCorrect,wasClose');
+    expect(lines[1]).toMatch(/,\d{4}-\d\d-\d\dT.*Z,true,false$/);
   });
 });

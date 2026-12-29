@@ -44,7 +44,7 @@ Every table is keyed by user, and every query filters on the signed-in user's ID
 | `user`, `session`, `account`, `verification` | `id` | Managed by Better Auth |
 | `languages` | `(user_id, id)` | Name, hidden flag. `id` is the lower-cased name, so the same language added on two devices merges |
 | `words` | `(user_id, id)` | Both sides of the pair, deleted flag |
-| `reviews` | `(user_id, id)` | Word, time, correct or not. Never edited |
+| `reviews` | `(user_id, id)` | Word, time, correct or not, and whether a miss was close. Never edited |
 | `settings` | `user_id` | One JSON object |
 | `sync_state` | `user_id` | Per-user change counter |
 

@@ -28,6 +28,7 @@ const exportReview = (review: Review) => ({
   wordID: review.wordId,
   dateTime: new Date(review.reviewedAt).toISOString(),
   wasCorrect: review.correct,
+  wasClose: review.close ?? false,
 });
 
 const wordsOf = (state: VocabState, languageId: string, now: number) =>
@@ -59,8 +60,8 @@ export const reviewsToJson = (reviews: readonly Review[]) => toJson(reviews.map(
 
 export const reviewsToCsv = (reviews: readonly Review[]) =>
   [
-    'wordID,dateTime,wasCorrect',
-    ...reviews.map(exportReview).map((r) => `${r.wordID},${r.dateTime},${r.wasCorrect}`),
+    'wordID,dateTime,wasCorrect,wasClose',
+    ...reviews.map(exportReview).map((r) => `${r.wordID},${r.dateTime},${r.wasCorrect},${r.wasClose}`),
     '',
   ].join('\n');
 

@@ -3,7 +3,9 @@
  * implementations (open-spaced-repetition/fsrs-rs and py-fsrs).
  *
  * The app only records right or wrong, mapped to the FSRS ratings 3 (Good) and
- * 1 (Again). Hard and Easy never occur, so their terms are left out.
+ * 1 (Again). Hard and Easy never occur, so their terms are left out. Hard means
+ * remembered with effort, so it does not fit a wrong answer that came close: see
+ * CLOSE_CREDIT.
  */
 
 export type Weights = readonly number[];
@@ -24,6 +26,8 @@ export interface Card extends MemoryState {
 export interface ReviewOutcome {
   reviewedAt: number;
   correct: boolean;
+  /** True if the answer was wrong but close. Missing in reviews from before this was recorded. */
+  close?: boolean;
 }
 
 /** Published FSRS-6 default parameters. */
@@ -40,6 +44,8 @@ export const DAY_MS = 86_400_000;
 
 /** A word is due once its probability of recall falls below this. */
 export const TARGET_RETENTION = 0.9;
+/** How far a close miss lies from wrong (0) to right (1). An estimate, not fitted to data. */
+export const CLOSE_CREDIT = 0.25;
 /** Days ahead at which the gain from a review is measured. */
 const PLANNING_HORIZON = 7;
 
@@ -108,6 +114,24 @@ export function step(state: MemoryState | null, days: number, rating: Rating, w:
   };
 }
 
+/** The memory state after a review, where a close miss does less damage than a plain one. */
+export function stepOutcome(
+  state: MemoryState | null,
+  days: number,
+  { correct, close }: Pick<ReviewOutcome, 'correct' | 'close'>,
+  w: Weights = DEFAULT_WEIGHTS,
+): MemoryState {
+  if (correct) return step(state, days, 3, w);
+  const wrong = step(state, days, 1, w);
+  if (!close) return wrong;
+  const right = step(state, days, 3, w);
+  return {
+    // Stability spans orders of magnitude, so it is mixed by ratio.
+    stability: wrong.stability * Math.pow(right.stability / wrong.stability, CLOSE_CREDIT),
+    difficulty: wrong.difficulty + (right.difficulty - wrong.difficulty) * CLOSE_CREDIT,
+  };
+}
+
 const daysSince = (from: number, to: number) => Math.max(0, (to - from) / DAY_MS);
 
 /** Works out a word's memory state from its reviews, in any order. */
@@ -117,7 +141,7 @@ export function cardFromReviews(reviews: readonly ReviewOutcome[], w: Weights = 
   let correctCount = 0;
   for (const review of [...reviews].sort((a, b) => a.reviewedAt - b.reviewedAt)) {
     const days = lastReviewAt === null ? 0 : daysSince(lastReviewAt, review.reviewedAt);
-    state = step(state, days, review.correct ? 3 : 1, w);
+    state = stepOutcome(state, days, review, w);
     lastReviewAt = review.reviewedAt;
     if (review.correct) correctCount++;
   }

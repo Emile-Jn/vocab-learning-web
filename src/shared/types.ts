@@ -27,6 +27,8 @@ export interface Review {
   languageId: string;
   reviewedAt: number;
   correct: boolean;
+  /** True if the answer was wrong but close. Missing in reviews from before this was recorded. */
+  close?: boolean;
 }
 
 export type InterfaceLocale = 'en' | 'fr' | 'de' | 'it' | 'es';

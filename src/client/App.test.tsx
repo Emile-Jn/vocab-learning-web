@@ -101,6 +101,43 @@ describe('Play', () => {
     expect(screen.getByText('Quiz Completed!')).toBeInTheDocument();
   });
 
+  it('says when a guess is close, and records it if the answer is shown after all', async () => {
+    addWords(1);
+    const { unmount } = renderApp();
+    await click('Deutsch');
+    await user.type(answerInput(), 'das Hau{Enter}');
+    expect(screen.getByText('Almost!')).toBeInTheDocument();
+    await user.clear(answerInput());
+    await user.type(answerInput(), 'xyz{Enter}');
+    unmount();
+    renderApp();
+    await click(/Show Answer/);
+    expect(allReviews()).toMatchObject([{ correct: false, close: true }]);
+  });
+
+  it('counts a close guess that was typed but not submitted', async () => {
+    addWords(1);
+    renderApp();
+    await click('Deutsch');
+    await user.type(answerInput(), 'das Hau');
+    await click(/Show Answer/);
+    expect(allReviews()).toMatchObject([{ correct: false, close: true }]);
+  });
+
+  it('does not treat a mix-up with another word as close', async () => {
+    addWords(1);
+    store.addWord('deutsch', 'la souris', 'die Maus');
+    for (const word of store.getState().words.get('deutsch') ?? []) store.addReview(word.id, true);
+    store.updateSettings({ listSize: 5 });
+    renderApp();
+    await click('Deutsch');
+    const other = screen.queryByText('la maison') ? 'die Maus' : 'das Haus';
+    await user.type(answerInput(), `${other}{Enter}`);
+    expect(screen.getByText('Try again!')).toBeInTheDocument();
+    await click(/Show Answer/);
+    expect(allReviews().filter((r) => !r.correct)).toMatchObject([{ close: false }]);
+  });
+
   it('ignores Enter on an empty answer', async () => {
     addWords(1);
     renderApp();

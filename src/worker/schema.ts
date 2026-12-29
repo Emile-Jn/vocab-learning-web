@@ -35,7 +35,15 @@ const word = v.object({
   deleted: v.boolean(),
 });
 
-const review = v.object({ id, wordId: id, languageId: id, reviewedAt: time, correct: v.boolean() });
+const review = v.object({
+  id,
+  wordId: id,
+  languageId: id,
+  reviewedAt: time,
+  correct: v.boolean(),
+  // Optional, so devices with reviews from before this was recorded can still sync.
+  close: v.optional(v.boolean(), false),
+});
 
 const settings = v.object({
   value: v.object({

@@ -10,6 +10,8 @@ export interface QuizItem {
   hinted: boolean;
   /** True if the word had never been reviewed when the quiz started. */
   isNew: boolean;
+  /** Set once a guess came close to the answer. */
+  close?: true;
 }
 
 export interface Quiz {
@@ -27,7 +29,7 @@ export interface Quiz {
 /** The quiz after an action, and the outcome to log for the current word, if any. */
 export interface QuizStep {
   quiz: Quiz;
-  log: { wordId: string; correct: boolean } | null;
+  log: { wordId: string; correct: boolean; close: boolean } | null;
 }
 
 export type Random = () => number;
@@ -99,8 +101,15 @@ export function answerCorrectly(quiz: Quiz): QuizStep {
       completed: quiz.completed + (current.hinted ? 0 : 1),
       score: quiz.score + (firstTry ? 1 : 0),
     },
-    log: firstTry ? { wordId: current.wordId, correct: true } : null,
+    log: firstTry ? { wordId: current.wordId, correct: true, close: false } : null,
   };
+}
+
+/** The user's guess came close. This only matters if they end up asking for the answer. */
+export function noteCloseGuess(quiz: Quiz): Quiz {
+  const [current, ...rest] = quiz.queue;
+  if (!current || current.logged || current.close || quiz.hintUntil !== null) return quiz;
+  return { ...quiz, queue: [{ ...current, close: true }, ...rest] };
 }
 
 /**
@@ -117,7 +126,7 @@ export function showAnswer(quiz: Quiz, spacing: number, visibleUntil: number): Q
   queue.splice(Math.max(1, spacing), 0, { ...current, logged: true, hinted: false });
   return {
     quiz: { ...quiz, queue, hintUntil },
-    log: current.logged ? null : { wordId: current.wordId, correct: false },
+    log: current.logged ? null : { wordId: current.wordId, correct: false, close: current.close ?? false },
   };
 }
 

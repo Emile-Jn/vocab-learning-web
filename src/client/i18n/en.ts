@@ -71,6 +71,7 @@ export const en = {
   'quiz.case': 'Case sensitive!',
   'quiz.spacesAndCase': 'Careful with spaces and case sensitivity!',
   'quiz.accents': 'Check the accents!',
+  'quiz.close': 'Almost!',
   'quiz.done': 'Quiz Completed!',
   'quiz.outOf': 'out of {total}',
   'quiz.scoreNote': 'Words you got right without seeing the answer',

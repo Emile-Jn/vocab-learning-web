@@ -72,6 +72,7 @@ export const de: Messages = {
   'quiz.case': 'Achte auf Groß- und Kleinschreibung!',
   'quiz.spacesAndCase': 'Achte auf Leerzeichen und Groß-/Kleinschreibung!',
   'quiz.accents': 'Prüfe die Akzente!',
+  'quiz.close': 'Fast richtig!',
   'quiz.done': 'Quiz beendet!',
   'quiz.outOf': 'von {total}',
   'quiz.scoreNote': 'Wörter, die du ohne Hilfe gewusst hast',
