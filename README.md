@@ -47,6 +47,16 @@ So a well-known word can still be one to review now, which is counted separately
 revisions in a day, and a quiz has 20 words by default. If they depended on your busiest
 day instead, one huge day would make all the others look idle.
 
+**The arrows make yesterday a goal.** Today is compared with all of yesterday, so its arrow
+stays red until you have done as much, and pointing at it shows what is left. The last
+7 days are compared with the 7 before, and always run up to now: a week from Monday would
+start over at 0, and look behind until its last day. A difference of up to 5% shows as equal.
+
+**The levels are compared with 7 days ago, for the words you have now.** Adding or deleting
+words is therefore no change by itself. Only the arrow of the well-known words has a colour,
+because the others can move for good and bad reasons: there are fewer familiar words when
+some are forgotten, but also when some become well known.
+
 **Time spent is worked out from your answers, not measured.** Each word counts for the
 time since the one before it. If that is more than 90 seconds, you were probably doing
 something else, so the word counts for 7 seconds instead, which is typical. This needs no

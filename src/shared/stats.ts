@@ -1,4 +1,4 @@
-import { isDue, type Card } from './fsrs';
+import { cardFromReviews, DAY_MS, isDue, type Card, type ReviewOutcome } from './fsrs';
 import { WEIGHTS } from './weights';
 
 function dayStart(time: number, offsetDays = 0): number {
@@ -11,6 +11,8 @@ function weekStart(time: number): number {
   const day = new Date(time).getDay();
   return dayStart(time, day === 0 ? -6 : 1 - day);
 }
+
+export const weekAgo = (time: number) => time - 7 * DAY_MS;
 
 /** Days in a row with a review, ending today, or yesterday if today has none yet. */
 export function dailyStreak(reviews: readonly { reviewedAt: number }[], now: number): number {
@@ -50,7 +52,11 @@ const totalDuration = (reviews: readonly { duration: number }[]) => reviews.redu
 
 export interface PeriodCounts {
   today: number;
+  yesterday: number;
+  /** The last 7 days, to the minute, so that there is always a full period to compare. */
   week: number;
+  /** The 7 days before those. */
+  weekBefore: number;
   total: number;
 }
 
@@ -65,16 +71,40 @@ export function reviewMetrics(
   reviews: readonly Timed<{ wordId: string; reviewedAt: number }>[],
   now: number,
 ): ReviewMetrics {
+  const between = (from: number, to = Infinity) => reviews.filter((r) => r.reviewedAt >= from && r.reviewedAt < to);
   const today = dayStart(now);
-  const week = weekStart(now);
-  const todays = reviews.filter((r) => r.reviewedAt >= today);
-  const weeks = reviews.filter((r) => r.reviewedAt >= week);
-  const unique = (list: readonly { wordId: string }[]) => new Set(list.map((r) => r.wordId)).size;
-  return {
-    words: { today: unique(todays), week: unique(weeks), total: unique(reviews) },
-    reviews: { today: todays.length, week: weeks.length, total: reviews.length },
-    time: { today: totalDuration(todays), week: totalDuration(weeks), total: totalDuration(reviews) },
+  const week = weekAgo(now);
+  const periods = {
+    today: between(today),
+    yesterday: between(dayStart(now, -1), today),
+    week: between(week),
+    weekBefore: between(weekAgo(week), week),
+    total: reviews,
   };
+  const count = (measure: (list: typeof reviews) => number): PeriodCounts => ({
+    today: measure(periods.today),
+    yesterday: measure(periods.yesterday),
+    week: measure(periods.week),
+    weekBefore: measure(periods.weekBefore),
+    total: measure(periods.total),
+  });
+  return {
+    words: count((list) => new Set(list.map((r) => r.wordId)).size),
+    reviews: count((list) => list.length),
+    time: count(totalDuration),
+  };
+}
+
+export type Trend = 'up' | 'down' | 'same';
+
+/** Up to this share of the earlier amount, a difference counts as none. */
+const SAME_WITHIN = 0.05;
+
+/** How an amount compares with an earlier one, or null if there is nothing to compare. */
+export function trend(current: number, before: number): Trend | null {
+  if (!current && !before) return null;
+  if (Math.abs(current - before) <= before * SAME_WITHIN) return 'same';
+  return current > before ? 'up' : 'down';
 }
 
 export interface DayCount {
@@ -148,4 +178,25 @@ export function knowledgeCounts(cards: readonly Card[], now: number): KnowledgeC
     if (isDue(card, now, WEIGHTS)) due++;
   }
   return { levels, due };
+}
+
+export interface WordHistory {
+  card: Card;
+  reviews: readonly ReviewOutcome[];
+}
+
+/**
+ * How many more or fewer words each level has than at an earlier time. This follows
+ * the words there are now, so adding or deleting some is no change by itself.
+ */
+export function knowledgeChanges(words: readonly WordHistory[], since: number): Record<KnowledgeLevel, number> {
+  const changes = { known: 0, familiar: 0, shaky: 0, unseen: 0 };
+  for (const { card, reviews } of words) {
+    // Only a review changes the level of a word.
+    if (card.lastReviewAt === null || card.lastReviewAt < since) continue;
+    const earlier = reviews.filter((r) => r.reviewedAt < since);
+    changes[knowledgeLevel(cardFromReviews(earlier, WEIGHTS))]--;
+    changes[knowledgeLevel(card)]++;
+  }
+  return changes;
 }

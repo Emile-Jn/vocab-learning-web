@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DAY_MS } from '../shared/fsrs';
 import { Dashboard, SessionRoot } from './App';
 import { ToastProvider } from './components/Toasts';
 import { parseWordList } from './data/importers';
@@ -188,8 +189,8 @@ describe('Play', () => {
     const [first] = store.getState().words.get('deutsch') ?? [];
     if (first) store.addReview(first.id, true);
     renderApp();
-    const counts = screen.getAllByRole('listitem').map((item) => item.textContent);
-    expect(counts).toEqual(['Well known0', 'Familiar0', 'Shaky1', 'Never seen2']);
+    const counts = screen.getAllByRole('listitem').map((item) => item.querySelector('strong')?.textContent);
+    expect(counts).toEqual(['0', '0', '1', '2']);
     expect(screen.getByText('To review now: 0')).toBeInTheDocument();
   });
 
@@ -289,7 +290,54 @@ it('shows the time spent, overall and for each language', () => {
   renderApp();
   const times = screen.getAllByText('Time spent (approx.):').map((title) => title.parentElement);
   expect(times).toHaveLength(2);
-  for (const time of times) expect(time).toHaveTextContent('Today: 1mThis week: 1mSo far: 1m');
+  for (const time of times) expect(time).toHaveTextContent('Today: 1m7 days: 1mSo far: 1m');
+});
+
+describe('Comparisons', () => {
+  /** Adds reviews a number of days ago, each of another word. */
+  const addReviews = (count: number, daysAgo: number) => {
+    const at = Date.now() - daysAgo * DAY_MS;
+    const now = vi.spyOn(Date, 'now').mockReturnValue(at);
+    for (const word of (store.getState().words.get('deutsch') ?? []).slice(0, count)) store.addReview(word.id, true);
+    now.mockRestore();
+  };
+
+  it('shows what is left to reach yesterday when pointed at', async () => {
+    addWords(3);
+    addReviews(3, 1);
+    addReviews(1, 0);
+    renderApp();
+    const [arrow] = screen.getAllByRole('button', { name: '2 more to reach yesterday’s 3' });
+    expect(arrow).toHaveClass('trend-down');
+    expect(screen.getAllByText('Unique words revised:')).toHaveLength(2);
+
+    await user.hover(arrow as HTMLElement);
+    expect(screen.getByText('2 more to reach yesterday’s 3')).toBeInTheDocument();
+    expect(screen.getAllByText('Unique words revised:')).toHaveLength(1);
+    await user.unhover(arrow as HTMLElement);
+    expect(screen.getAllByText('Unique words revised:')).toHaveLength(2);
+  });
+
+  it('compares the last 7 days with the 7 before, only overall', () => {
+    addWords(3);
+    addReviews(1, 8);
+    addReviews(3, 2);
+    renderApp();
+    // Words and revisions, but not again for the language.
+    expect(screen.getAllByRole('button', { name: '2 more (7 days before: 1)' })).toHaveLength(2);
+    expect(screen.queryByRole('button', { name: /yesterday/ })).not.toBeInTheDocument();
+  });
+
+  it('shows how the levels of a language changed', () => {
+    addWords(3);
+    addReviews(1, 8);
+    addReviews(3, 2);
+    renderApp();
+    const unseen = screen.getByText('Never seen').closest('li');
+    expect(within(unseen as HTMLElement).getByRole('img', { name: '2 fewer than 7 days ago' })).toHaveTextContent('2');
+    const known = screen.getByText('Well known').closest('li');
+    expect(within(known as HTMLElement).getByRole('img', { name: 'As many as 7 days ago' })).toHaveTextContent('');
+  });
 });
 
 describe('Languages', () => {

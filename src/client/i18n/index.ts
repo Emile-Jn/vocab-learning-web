@@ -48,6 +48,11 @@ export function translator(locale: InterfaceLocale): Translate {
     );
 }
 
+const wholeMinutes = (ms: number) => (ms > 0 ? Math.max(1, Math.round(ms / 60_000)) : 0);
+
+/** The time as it is shown, so that a difference fits the two times next to it. */
+export const roundDuration = (ms: number) => wholeMinutes(ms) * 60_000;
+
 /**
  * Formats milliseconds, such as "1h 5m". Any time at all is at least a minute,
  * and from 10 hours on, the minutes are left out.
@@ -58,7 +63,7 @@ export function durationFormatter(locale: InterfaceLocale): (ms: number) => stri
   const hourFormat = unit('hour');
   const minuteFormat = unit('minute');
   return (ms) => {
-    const minutes = ms > 0 ? Math.max(1, Math.round(ms / 60_000)) : 0;
+    const minutes = wholeMinutes(ms);
     if (minutes < 60) return minuteFormat.format(minutes);
     if (minutes >= 600) return hourFormat.format(Math.round(minutes / 60));
     const hours = hourFormat.format(Math.floor(minutes / 60));

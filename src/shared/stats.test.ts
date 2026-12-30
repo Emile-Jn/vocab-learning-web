@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_MS, NEW_CARD, type Card } from './fsrs';
+import { cardFromReviews, DAY_MS, NEW_CARD, type Card } from './fsrs';
 import {
   activityLevel,
   dailyCounts,
   dailyStreak,
+  knowledgeChanges,
   knowledgeCounts,
   knowledgeLevel,
   reviewMetrics,
   timeReviews,
+  trend,
+  weekAgo,
 } from './stats';
+import { WEIGHTS } from './weights';
 
 const NOW = new Date(2026, 5, 17, 15).getTime(); // A Wednesday.
 const day = (offset: number, hour = 12) => new Date(2026, 5, 17 + offset, hour).getTime();
@@ -51,19 +55,31 @@ describe('timeReviews', () => {
   });
 });
 
-it('counts words, reviews and time per period, with weeks starting on Monday', () => {
+it('counts words, reviews and time per period, and in the periods before', () => {
   const review = (wordId: string, reviewedAt: number, duration: number) => ({ wordId, reviewedAt, duration });
   const reviews = [
     review('a', day(0), 1),
     review('a', day(0, 13), 20),
-    review('b', day(-2), 300), // Monday
-    review('c', day(-3), 4000), // Sunday
+    review('b', day(-1, 0), 300),
+    review('c', weekAgo(NOW), 4000),
+    review('c', weekAgo(NOW) - 1, 50_000),
+    review('a', weekAgo(weekAgo(NOW)), 600_000),
+    review('d', weekAgo(weekAgo(NOW)) - 1, 7_000_000),
   ];
   expect(reviewMetrics(reviews, NOW)).toEqual({
-    words: { today: 1, week: 2, total: 3 },
-    reviews: { today: 2, week: 3, total: 4 },
-    time: { today: 21, week: 321, total: 4321 },
+    words: { today: 1, yesterday: 1, week: 3, weekBefore: 2, total: 4 },
+    reviews: { today: 2, yesterday: 1, week: 4, weekBefore: 2, total: 7 },
+    time: { today: 21, yesterday: 300, week: 4321, weekBefore: 650_000, total: 7_654_321 },
   });
+});
+
+it('sees a trend from a difference of more than 5%', () => {
+  expect(trend(94, 100)).toBe('down');
+  expect([95, 100, 105].map((count) => trend(count, 100))).toEqual(['same', 'same', 'same']);
+  expect(trend(106, 100)).toBe('up');
+  expect(trend(1, 0)).toBe('up');
+  expect(trend(0, 1)).toBe('down');
+  expect(trend(0, 0)).toBeNull();
 });
 
 describe('dailyCounts', () => {
@@ -109,5 +125,23 @@ describe('knowledge levels', () => {
   it('are counted once per word, with due words apart', () => {
     const cards = [NEW_CARD, NEW_CARD, card(1), card(1, 2), card(10), card(50), card(50, 60)];
     expect(knowledgeCounts(cards, NOW)).toEqual({ levels: { known: 2, familiar: 1, shaky: 2, unseen: 2 }, due: 2 });
+  });
+
+  it('are compared with an earlier time, for the words there are now', () => {
+    const word = (...reviews: [daysAgo: number, correct: boolean][]) => {
+      const outcomes = reviews.map(([daysAgo, correct]) => ({ reviewedAt: NOW - daysAgo * DAY_MS, correct }));
+      return { card: cardFromReviews(outcomes, WEIGHTS), reviews: outcomes };
+    };
+    const changes = (...words: ReturnType<typeof word>[]) => knowledgeChanges(words, weekAgo(NOW));
+    const none = { known: 0, familiar: 0, shaky: 0, unseen: 0 };
+
+    const learned = word([200, true], [150, true], [60, true]);
+    const forgotten = word([200, true], [150, true], [60, true], [1, false]);
+    expect(knowledgeLevel(learned.card)).toBe('known');
+    expect(knowledgeLevel(forgotten.card)).toBe('shaky');
+
+    expect(changes(word(), learned)).toEqual(none);
+    expect(changes(forgotten)).toEqual({ ...none, known: -1, shaky: 1 });
+    expect(changes(word([1, false]), word([2, false]))).toEqual({ ...none, unseen: -2, shaky: 2 });
   });
 });

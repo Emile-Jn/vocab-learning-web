@@ -449,7 +449,19 @@ textarea:focus {
 .level-unseen {
   background: var(--tint-strong);
 }
-.knowledge-due {
+.level-change {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 42px; /* Keeps the arrows below each other. */
+  color: var(--text-muted);
+}
+.knowledge-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 10px;
   color: var(--text-muted);
 }
 
@@ -466,14 +478,48 @@ textarea:focus {
 .metrics-title {
   color: var(--text-muted);
   margin-bottom: 4px;
+  position: relative;
+  min-height: 1.25rem;
+  line-height: 1.25rem;
+}
+/* Moves nothing, as an arrow that left the pointer would flicker. A second line goes above. */
+.metrics-comparison {
+  position: absolute;
+  inset: auto 0 0;
+  font-size: 0.8rem;
+  /* The colours it is on, but opaque. */
+  background:
+    linear-gradient(var(--tint-soft), var(--tint-soft)),
+    linear-gradient(var(--surface-soft), var(--surface-soft)),
+    var(--bg-main);
 }
 .metrics-row {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
-.metrics-row strong {
-  white-space: nowrap; /* Keeps "1h 5m" together. */
+.metrics-row strong,
+.metrics-value {
+  white-space: nowrap; /* Keeps "1h 5m" together, and with its arrow. */
+}
+
+.trend {
+  padding: 4px;
+  margin: -4px -4px -4px -1px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  vertical-align: middle;
+  cursor: default;
+}
+.trend svg {
+  display: block;
+}
+.trend-up {
+  color: var(--correct);
+}
+.trend-down {
+  color: var(--incorrect);
 }
 
 .quiz-main {
